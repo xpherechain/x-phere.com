@@ -1,0 +1,22 @@
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<channel>
+<title>
+<![CDATA[ Xphere ]]>
+</title>
+<description>
+<![CDATA[ Xpherience Beyond Universe ]]>
+</description>
+<link>https://www.x-phere.com</link>
+<image>
+<url>https://x-phere.com/./favicon.ico</url>
+<title>Xphere</title>
+<link>https://www.x-phere.com</link>
+</image>
+<generator>https://rss.app</generator>
+<lastBuildDate>Fri, 12 Apr 2024 06:57:09 GMT</lastBuildDate>
+<atom:link href="https://rss.app/feeds/9H81qLsEYTdVX6Wu.xml" rel="self" type="application/rss+xml"/>
+<language>
+<![CDATA[ en ]]>
+</language>
+</channel>
+</rss>

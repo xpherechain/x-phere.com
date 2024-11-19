@@ -1,0 +1,10 @@
+# ZIGAP
+
+User-agent : *
+Disallow : /
+
+User-agent : Googlebot
+User-agent : Yeti
+Allow : /
+
+Sitemap: https://www.x-phere.com/sitemap.xml
