@@ -53,23 +53,22 @@ function moveTo(taget){
 
 //버튼감지
 document.addEventListener("DOMContentLoaded", function() {
-    const homeButton = document.querySelector('.gnb-menu li:nth-child(1) a');
-    const partnerButton = document.querySelector('.gnb-menu li:nth-child(2) a');
-    const ecoSection = document.getElementById('eco');
+    if (document.body.dataset.page === 'main') {
+        const homeButton = document.querySelector('.gnb-menu li:nth-child(1) a');
+        const partnerButton = document.querySelector('.gnb-menu li:nth-child(2) a');
+        const ecoSection = document.getElementById('eco');
 
-    // `eco` 섹션의 시작 위치를 기준으로 활성화 설정
-    window.addEventListener('scroll', function() {
-        const scrollPosition = window.scrollY + window.innerHeight / 2; // 스크롤 기준 위치를 화면 중간으로 설정
-        const ecoSectionTop = ecoSection.offsetTop;
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            const ecoSectionTop = ecoSection.offsetTop;
 
-        if (scrollPosition < ecoSectionTop) {
-            // 최상단부터 `eco` 섹션 전까지 `home` 버튼 활성화
-            homeButton.classList.add('active');
-            partnerButton.classList.remove('active');
-        } else {
-            // `eco` 섹션부터 페이지 하단까지 `partnerButton` 활성화
-            homeButton.classList.remove('active');
-            partnerButton.classList.add('active');
-        }
-    });
+            if (scrollPosition < ecoSectionTop) {
+                homeButton.classList.add('active');
+                partnerButton.classList.remove('active');
+            } else {
+                homeButton.classList.remove('active');
+                partnerButton.classList.add('active');
+            }
+        });
+    }
 });
