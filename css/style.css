@@ -197,6 +197,7 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 .top-text p {position: relative; color: #fff; padding-left: 20px; margin-top: 20px; border-left: solid 1px #fff;}
 .top-text p span {font-size: 22px; display: block; line-height: 1.0;}
 .top-text p span:nth-child(1) {margin-bottom: 10px;}
+.top-text p br {display: none;}
 .top-video.pc {}
 .top-video.mo {display: none;}
 .top-video video {display: block; width: 100%;}
@@ -222,6 +223,7 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 	.top-text p {padding-left: 0; border-left: none; margin-top: 30px; padding-top: 30px; position: relative;}
 	.top-text p:before {content: ''; display: block; width: 50px; height: 1px; background: #fff; position: absolute; top: 0; left: 50%; margin-left: -25px;}
 	.top-text p span {font-size: 20px;}
+	.top-text p br {display: block;}
 	.top-video.pc {display: none;}
 	.top-video.mo {display: block; padding: 60% 0;}
 	.top-video.mo video {width: 150%; margin-left: -25%;}
@@ -333,7 +335,7 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 .why-title:before {content: ''; display: block; width: 130px; height: 130px; margin: 0 auto; background: url('../images/why_symbol.png')no-repeat center center / cover;}
 .why-title h3 {font-size: 80px; font-weight: 400; color: #444;}
 .why-title h3 span {display: inline-block; background: -webkit-linear-gradient(360deg, #FFEED4 0%,#FF9738 10%,#E7453A 50%,#A90120 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
-.why-title p {font-size: 22px; color: #aaa; margin-top: 10px;}
+.why-title p {font-size: 22px; color: #aaa; margin-top: 10px; padding: 0 10%;}
 .why-bg {width: 100%; padding-bottom: 111.8%; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%); background: url('../images/why_bg.png')no-repeat center center / cover;}
 
 @media (max-width:1280px) {
@@ -344,6 +346,7 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 
 @media (max-width:992px) {
 	.why-title h3 {font-size: 54px;}
+	.why-title p {padding: 0;}
 	.why-title p br {display: none;}
 }
 
@@ -516,7 +519,7 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 .video-player.pc {}
 .video-player.mo {display: none;}
 .video-player video {display: block; width: 150%; margin-left: -25%; margin-bottom: -15%;}
-.video-typo {padding-bottom: 34%; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; background: url('../images/video_typo.png')no-repeat center bottom / 100% auto;}
+.video-typo {padding-bottom: 34%; position: absolute; left: 0; right: 0; bottom: 0; background: url('../images/video_typo.png')no-repeat center bottom / 100% auto;}
 
 @media (max-width:1680px) {
 
@@ -583,9 +586,8 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 }
 
 @media (max-width:768px) {
-	.eco-title h3 span {line-height: 1.2;}
-	.eco-title h3 span br {display: block;}
-	.eco-title p {margin-top: 24px;}
+	.eco-title h3 span {line-height: 1.2; font-size: 30px;}
+	.eco-title p {margin-top: 16px;}
 	.eco-btn {display: block; margin-top: 48px;}
 	.eco-btn li {margin-bottom: 16px; display: flex; justify-content: center;}
 	.eco-btn li:last-child {margin-bottom: 0;}
@@ -596,6 +598,144 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 
 }
 
+
+
+/* key Features */
+.section#key {padding-top: 10%;}
+.key-title {text-align: center; font-size: 80px; color: #fff; font-weight: 300;}
+.key-title span {font-weight: 600;}
+.key-list {display: flex; flex-wrap: wrap; margin-top: 20px; position: relative;}
+.key-list:before {content: ''; display: block; width: 15%; padding-bottom: 15%; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%); background: url('../images/key_symbol.png')no-repeat center center / cover;}
+.key-list li {width: 50%; padding: 60px 0; position: relative;}
+.key-list li:nth-child(odd) {padding-right: 18%;}
+.key-list li:nth-child(even) {padding-left: 18%;}
+.key-list li img {display: block; width: 65px; margin: 0 auto;}
+.key-list li h5 {display: block; text-align: center; font-size: 30px; margin-top: 20px; font-weight: 600; background: #FFE4CB; background: linear-gradient(to right, #FFB7B8 0%, #FF8B8B 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+.key-list li p {font-size: 24px; color: #fff; font-weight: 200; margin-top: 20px;}
+.key-list li:before {content: ''; display: block; height: 2px; background: #fff; position: absolute;}
+.key-list li:nth-child(1):before {width: 20%; bottom: 0; right: 15%; transform: rotate(45deg); -webkit-transform: rotate(45deg);}
+.key-list li:nth-child(2):before {width: 20%; bottom: 0; left: 15%; transform: rotate(-45deg); -webkit-transform: rotate(-45deg);}
+.key-list li:nth-child(3):before {width: 15%; top: 50%; margin-top: -1px; right: 20%;}
+.key-list li:nth-child(4):before {width: 15%; top: 50%; margin-top: -1px; left: 20%;}
+.key-list li:nth-child(5):before {width: 20%; top: 0; right: 15%; transform: rotate(-45deg); -webkit-transform: rotate(-45deg);}
+.key-list li:nth-child(6):before {width: 20%; top: 0; left: 15%; transform: rotate(45deg); -webkit-transform: rotate(45deg);}
+
+@media (max-width:1680px) {
+	.key-title {font-size: 64px;}
+	.key-list li {padding: 40px 0;}
+	.key-list li h5 {font-size: 24px;}
+	.key-list li p {font-size: 20px; margin-top: 10px;}
+}
+
+@media (max-width:1420px) {
+	.key-title {font-size: 54px;}
+	.key-list li {padding: 30px 0;}
+	.key-list li img {width: 50px;}
+	.key-list li h5 {font-size: 20px;}
+	.key-list li p {font-size: 16px;}
+}
+
+@media (max-width:1280px) {
+	.section#key {padding-top: 0;}
+	.key-title {font-size: 40px;}
+	.key-list li {padding: 20px 0;}
+	.key-list li img {width: 40px;}
+	.key-list li h5 {font-size: 18px; margin-top: 10px;}
+	.key-list li p {font-size: 14px; margin-top: 5px;}
+}
+
+@media (max-width:992px) {
+	.key-title {font-size: 34px;}
+}
+
+@media (max-width:768px) {
+	.key-title {font-size: 26px;}
+	.key-title span {display: block; font-size: 40px;}
+	.key-list {display: block; margin-top: 60px;}
+	.key-list:before {display: none;}
+	.key-list li {width: 100%; padding: 0; margin-bottom: 60px;}
+	.key-list li:last-child {margin-bottom: 0;}
+	.key-list li:nth-child(odd) {padding-right: 0%;}
+	.key-list li:nth-child(even) {padding-left: 0%;}
+	.key-list li:before {display: none;}
+	.key-list li h5 {font-size: 18px; margin-top: 10px;}
+	.key-list li p {font-size: 14px; margin-top: 5px; text-align: center;}
+
+}
+
+
+
+
+/* next evolution */
+.next-title h3 span {font-weight: 200; font-size: 76px;}
+.next-title h3 span strong {font-weight: 600;}
+.next-tb {margin-top: 80px;}
+.next-tb th,
+.next-tb td {color: #fff; font-size: 24px; text-align: left;}
+.next-tb th {padding: 30px 30px 15px;}
+.next-tb th strong {display: block; padding: 5px 20px; margin: 0 -10px; background: rgba(255,255,255,0.1);}
+.next-tb td {padding: 15px 30px;}
+.next-tb th:nth-child(1),
+.next-tb td:nth-child(1) {background: rgba(255,255,255,0.1); width: 30%;}
+.next-tb th:nth-child(2),
+.next-tb td:nth-child(2) {background: rgba(255,255,255,0.0); width: 35%;}
+.next-tb th:nth-child(3),
+.next-tb td:nth-child(3) {background: rgba(92,65,59,0.7); width: 35%;}
+.next-tb tr:last-child td {padding-bottom: 30px;}
+
+@media (max-width:1680px) {
+	.next-title h3 span {font-size: 64px;}
+	.next-tb {margin-top: 60px;}
+	.next-tb th,
+	.next-tb td {font-size: 20px;}
+	.next-tb th {padding: 20px 15px 5px;}
+	.next-tb th strong {padding: 5px 10px; margin: 0;}
+	.next-tb td {padding: 15px;}
+	.next-tb tr:last-child td {padding-bottom: 20px;}
+}
+
+@media (max-width:1420px) {
+	.next-title h3 span {font-size: 56px;}
+	.next-tb {margin-top: 40px;}
+	.next-tb th,
+	.next-tb td {font-size: 18px;}
+	.next-tb th {padding: 15px 10px 5px;}
+	.next-tb td {padding: 10px 15px;}
+	.next-tb tr:last-child td {padding-bottom: 15px;}
+}
+
+@media (max-width:1280px) {
+	.next-title h3 span strong {display: block; line-height: 1;}
+	.next-tb {margin-top: 30px;}
+	.next-tb th,
+	.next-tb td {font-size: 16px;}
+
+}
+
+@media (max-width:992px) {
+	.next-title h3 span {font-size: 54px;}
+}
+
+@media (max-width:768px) {
+	.next-title h3 span strong {font-size: 40px;}
+	.next-title h3 span {font-size: 26px;}
+	.next-title p {margin-top: 16px;}
+	.next-title p span {display: block;}
+	.next-tb thead {display: none;}
+	.next-tb,	
+	.next-tb tbody,
+	.next-tb tr,
+	.next-tb td {display: block; width: 100%;}
+	.next-tb tr {padding: 24px; margin-bottom: 16px; border-radius: 16px; background: rgba(255,255,255,0.1);}
+	.next-tb tr:last-child {margin-bottom: 0;}
+	.next-tb td {font-size: 14px; padding: 0;}
+	.next-tb td:nth-child(1) {width: 100%; background: none; font-size: 20px;}
+	.next-tb td:nth-child(2) {width: 100%; background: none; margin-top: 16px;}
+	.next-tb td:nth-child(2):before {content: 'Xphere 1.0'; display: block; color: #888; font-size: 15px; font-weight: 600;}
+	.next-tb td:nth-child(3) {width: 100%; background: none; margin-top: 16px;}
+	.next-tb td:nth-child(3):before {content: 'Xphere 2.0'; display: block; font-size: 15px; font-weight: 600; background: #FFE4CB; background: linear-gradient(to right, #FFB7B8 0%, #FF8B8B 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+	.next-tb tr:last-child td {padding-bottom: 0;}
+}
 
 
 
@@ -665,9 +805,9 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 .dev-group dt {text-align: center;}
 .dev-group dt h3 {font-size: 40px; color: #fff; font-weight: 500;}
 .dev-group dt p {font-size: 20px; font-weight: 100; color: #fff;}
-.dev-group dd {width: 100%; max-width: 880px; margin: 0 auto; padding-top: 50px;}
-.dev-group dd ul {display: flex; margin: 0 -20px;}
-.dev-group dd ul li {width: 50%; padding: 0 20px;}
+.dev-group dd {width: 100%; max-width: 1340px; margin: 0 auto; padding-top: 50px;}
+.dev-group dd ul {display: flex; margin: 0 -20px; justify-content: center;}
+.dev-group dd ul li {width: 33.3333%; padding: 0 20px;}
 .dev-group dd ul li div {padding: 50px 40px; border: solid 1px #292929; -webkit-border-radius: 20px; border-radius: 20px; background: #1B1B1B; background: linear-gradient(to bottom, #1B1B1B 0%, #000000 54%, #000000 100%);}
 .dev-group dd ul li h5 {display: flex; align-items: center;}
 .dev-group dd ul li h5 img {display: block; width: 60px;}
