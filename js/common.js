@@ -52,7 +52,7 @@ function moveTo(taget){
 
 
 //버튼감지
-document.addEventListener("DOMContentLoaded", function() {
+/*document.addEventListener("DOMContentLoaded", function() {
     if (document.body.dataset.page === 'main') {
         const homeButton = document.querySelector('.gnb-menu li:nth-child(1) a');
         const partnerButton = document.querySelector('.gnb-menu li:nth-child(2) a');
@@ -71,4 +71,4 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         });
     }
-});
+});*/
