@@ -1124,8 +1124,8 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 
 #uno-roadmap {}
 .uno-roadmap__list {width: 100%; max-width: 1320px; margin: 0 auto; position: relative; padding-top: 80px; display: flex;}
-.uno-roadmap__list:before {content: ''; display: block; height: 1px; background: #444; position: absolute; left: 0; right: 0; top: 170px;}
-.uno-roadmap__list dl {width: 33.3333%; text-align: center;}
+.uno-roadmap__list:before {content: ''; display: block; height: 1px; background: #444; position: absolute; left: -20%; right: -20%; top: 170px;}
+.uno-roadmap__list dl {width: 33.3333%; text-align: center; position: relative;}
 .uno-roadmap__list dl dt {font-size: 30px; font-weight: 700; line-height: 30px; margin-bottom: 60px; position: relative;}
 .uno-roadmap__list dl dt span {display: inline-block; line-height: 30px; background: linear-gradient(to right, #FFEED4 0%, #FF9738 9%, #E7453A 47%, #CF1512 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
 .uno-roadmap__list dl dt:after {content: ''; display: block; width: 25px; height: 25px; position: absolute; left: 50%; margin-left: -12px; top: 100%; margin-top: 48px; background: #8E8E8E; background: linear-gradient(to bottom right, #8E8E8E 0%, #111111 80%); border-radius: 50%;}
@@ -1135,8 +1135,9 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 
 #uno-join {background: linear-gradient(to bottom, #000 0%, #4C1818 100%);}
 .uno-join__txt {text-align: center; margin-top: 30px; font-size: 24px; color: #fff; font-weight: 300;}
-.uno-join__mail{margin-top: 200px; display: flex; justify-content: center;}
-
+.uno-join__txt br {display: none;}
+.uno-join__mail {margin-top: 200px; display: flex; justify-content: center;}
+.uno-join__mail a {margin-top: 0;}
 
 @media (max-width:1680px) {
 	.uno-top__title h3 {font-size: 80px;}
@@ -1147,9 +1148,29 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 	.uno-role__list li dl {padding: 40px 30px 90px;}
 	.uno-role__list li dl dt {font-size: 24px;}
 	.uno-role__list li dl dd {font-size: 18px; margin-top: 20px;}
-
-
-
+	.uno-benefit__list li dl {padding: 40px 30px 50px;}
+	.uno-benefit__list li dl dt {font-size: 26px;}
+	.uno-benefit__list li dl dd {font-size: 20px; margin-top: 20px;}
+	.uno-reward__list dl {padding: 40px 30px;}
+	.uno-reward__list dl dt {font-size: 26px;}
+	.uno-reward__list dl dd {margin-top: 20px;}
+	.uno-reward__list dl dd ul li {margin-right: 20px;}
+	.uno-reward__list dl dd ul li p {font-size: 18px;}
+	.uno-reward__list dl dd ul li p strong {font-size: 50px;}
+	.uno-respose__list li dl {padding: 40px;}
+	.uno-respose__list li dl dt {font-size: 26px; margin-bottom: 20px;}
+	.uno-respose__list li dl dd {font-size: 20px;}
+	.uno-respose__list li dl dd:before {margin-top: 14px;}
+	.uno-eco__list li p {height: 180px; font-size: 22px;}	
+	.uno-early__list li dl {padding: 40px;}
+	.uno-early__list li dl dt {font-size: 26px;}
+	.uno-early__list li dl dd {margin-top: 20px; font-size: 20px;}
+	.uno-roadmap__list:before {top: 168px;}
+	.uno-roadmap__list dl dt {font-size: 28px; line-height: 28px;}
+	.uno-roadmap__list dl dt span {line-height: 28px;}
+	.uno-roadmap__list dl dd {font-size: 20px;}
+	.uno-join__txt {font-size: 22px;}
+	.uno-join__mail{margin-top: 160px;}
 }
 
 @media (max-width:1420px) {
@@ -1159,6 +1180,32 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 	.uno-title.lg {font-size: 60px;}
 	.uno-what__list {padding-top: 60px;}
 	.uno-role__list {padding-top: 60px;}
+	.uno-benefit__list {padding-top: 60px;}
+	.uno-benefit__list li dl dt {font-size: 22px;}
+	.uno-benefit__list li dl dd {font-size: 18px;}
+	.uno-reward__list {padding-top: 60px;}
+	.uno-reward__list dl {padding: 30px;}
+	.uno-reward__list dl dt {font-size: 22px;}
+	.uno-reward__list dl dd ul li h5 {font-size: 14px;}
+	.uno-reward__list dl dd ul li p strong {font-size: 44px;}
+	.uno-reward__txt {font-size: 18px;}
+	.uno-respose__list {padding-top: 60px;}
+	.uno-respose__list li dl {padding: 30px;}
+	.uno-respose__list li dl dt {font-size: 22px; margin-bottom: 10px;}
+	.uno-respose__list li dl dd {font-size: 18px;}
+	.uno-respose__list li dl dd:before {margin-top: 12px;}
+	.uno-eco__list {padding-top: 60px;}
+	.uno-eco__list li p {height: 160px; font-size: 20px;}	
+	.uno-early__list {padding-top: 60px;}
+	.uno-early__list li dl {padding: 30px;}
+	.uno-early__list li dl dt {font-size: 22px;}
+	.uno-early__list li dl dd {margin-top: 10px; font-size: 18px;}
+	.uno-roadmap__list:before {top: 166px;}
+	.uno-roadmap__list dl dt {font-size: 26px; line-height: 26px;}
+	.uno-roadmap__list dl dt span {line-height: 26px;}
+	.uno-roadmap__list dl dd {font-size: 18px;}
+	.uno-join__txt {font-size: 20px; margin-top: 10px;}
+	.uno-join__mail{margin-top: 100px;}
 }
 
 @media (max-width:1280px) {
@@ -1174,6 +1221,42 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 	.uno-role__list li dl {padding: 30px 20px 80px;}
 	.uno-role__list li dl dt {font-size: 20px;}
 	.uno-role__list li dl dd {font-size: 16px; margin-top: 15px;}
+	.uno-benefit__list {padding-top: 40px; margin: -10px;}
+	.uno-benefit__list li {padding: 10px;}
+	.uno-benefit__list li dl {padding: 30px;}
+	.uno-benefit__list li dl dt {font-size: 20px;}
+	.uno-benefit__list li dl dd {font-size: 16px; margin-top: 10px;}
+	.uno-reward__list {margin: 0 -10px; padding-top: 40px;}
+	.uno-reward__list > div {padding: 0 10px;}
+	.uno-reward__list dl {padding: 25px;}
+	.uno-reward__list dl dt {font-size: 20px;}
+	.uno-reward__list dl dd {margin-top: 10px;}
+	.uno-reward__list dl dd ul li h5 {font-size: 13px;}
+	.uno-reward__list dl dd ul li p strong {font-size: 38px;}
+	.uno-reward__txt {margin-top: 30px; font-size: 16px;}
+	.uno-process__list {padding-top: 40px;}
+	.uno-process__list li {padding: 0 40px; height: 100px; margin-bottom: 20px;}
+	.uno-process__list li h5 {width: 160px; font-size: 20px;}
+	.uno-process__list li p {font-size: 20px;}
+	.uno-respose__list {padding-top: 40px; margin: 0 -10px;}
+	.uno-respose__list li {padding: 0 10px;}
+	.uno-respose__list li dl dt {font-size: 20px;}
+	.uno-respose__list li dl dd {font-size: 16px;}
+	.uno-respose__list li dl dd:before {margin-top: 10px;}
+	.uno-eco__list {padding-top: 40px; margin: -10px;}
+	.uno-eco__list li {padding: 10px;}
+	.uno-eco__list li p {height: 140px; font-size: 18px;}
+	.uno-early__list {padding-top: 40px; margin: 0 -10px;}
+	.uno-early__list li {padding: 0 10px;}
+	.uno-early__list li dl dt {font-size: 20px;}
+	.uno-early__list li dl dd {font-size: 16px;}
+	.uno-roadmap__list:before {top: 164px;}
+	.uno-roadmap__list dl dt {font-size: 24px; line-height: 24px;}
+	.uno-roadmap__list dl dt span {line-height: 24px;}
+	.uno-roadmap__list dl dd {font-size: 16px;}
+	.uno-roadmap__txt {margin-top: 100px; font-size: 18px;}
+	.uno-join__txt {font-size: 18px;}
+	.uno-join__mail{margin-top: 60px;}
 }
 
 @media (max-width:992px) {
@@ -1187,16 +1270,52 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 	.uno-what__list li {padding: 5px;}
 	.uno-what__list li p {font-size: 16px; padding: 40px 30px; border-radius: 20px;}
 	.uno-what__list li p:before {width: 15px; height: 11px; top: 20px;}
-
 	.uno-role__list {margin: 0 -5px;}
 	.uno-role__list li {padding: 0 5px;}
 	.uno-role__list li dl {padding: 20px 20px 80px; border-radius: 20px;}
 	.uno-role__list li dl:before {transform: scale(0.7); transform-origin: right bottom;}
 	.uno-role__list li dl dt {font-size: 20px;}
-	.uno-role__list li dl dd {font-size: 16px; margin-top: 15px;}
-
-	
-    
+	.uno-role__list li dl dd {font-size: 16px; margin-top: 15px;}	
+	.uno-benefit__list {margin: -5px;}
+	.uno-benefit__list li {padding: 5px;}
+	.uno-benefit__list li dl {padding: 20px; border-radius: 20px;}
+	.uno-benefit__list li dl dt {font-size: 18px;}
+	.uno-benefit__list li dl dd {font-size: 14px;}
+	.uno-reward__list dl dt {font-size: 18px;}
+	.uno-reward__list dl dd ul li {margin-right: 15px;}
+	.uno-reward__list dl dd ul li h5 {font-size: 11px;}
+	.uno-reward__list dl dd ul li p {font-size: 14px;}
+	.uno-reward__list dl dd ul li p strong {font-size: 32px;}
+	.uno-reward__txt {font-size: 14px;}
+	#uno-process {padding-top: 0;}
+	.uno-process__list {padding-top: 40px;}
+	.uno-process__list li {padding: 0 30px; height: 100px; margin-bottom: 10px; border-radius: 20px;}
+	.uno-process__list li h5 {width: 140px; font-size: 18px;}
+	.uno-process__list li p {font-size: 16px;}
+	.uno-respose__list {margin: 0 -5px;}
+	.uno-respose__list li {padding: 0 5px;}
+	.uno-respose__list li dl {border-radius: 20px;}
+	.uno-respose__list li dl dt {font-size: 18px;}
+	.uno-respose__list li dl dd {font-size: 14px;}
+	.uno-eco__list {margin: -5px;}
+	.uno-eco__list li {padding: 5px;}
+	.uno-eco__list li p {height: 100px; font-size: 16px; border-radius: 20px;}
+	.uno-early__list {margin: 0 -5px;}
+	.uno-early__list li {padding: 0 5px;}
+	.uno-early__list li dl {border-radius: 20px; padding: 20px;}
+	.uno-early__list li dl dt {font-size: 18px;}
+	.uno-early__list li dl dd {font-size: 14px;}
+	.uno-roadmap__list {padding-top: 60px;}
+	.uno-roadmap__list:before {top: 127px;}
+	.uno-roadmap__list dl dt {font-size: 20px; line-height: 20px; margin-bottom: 30px;}
+	.uno-roadmap__list dl dt span {line-height: 20px;}
+	.uno-roadmap__list dl dt:after {width: 19px; height: 19px; margin-left: -9px; margin-top: 38px;}
+	.uno-roadmap__list dl dd {padding-top: 100px; font-size: 14px;}
+	.uno-roadmap__list dl dd:before {height: 50px; top: 40px;}
+	.uno-roadmap__txt {margin-top: 80px; font-size: 16px;}
+	#uno-join {height: 100vh; margin-bottom: 0;}
+	.uno-join__txt {font-size: 16px;}
+	.uno-join__mail{margin-top: 40px;}   
 }
 
 @media (max-width:768px) {
@@ -1209,11 +1328,48 @@ h1#title {position: absolute; width: 0; height: 0; text-indent: -9999px; left: -
 	.uno-what__list {margin: 0; display: block; padding-top: 30px;}
 	.uno-what__list li {padding: 0; width: 100%; margin-bottom: 10px;}
 	.uno-what__list li:last-child {margin-bottom: 0;}
-
 	.uno-role__list {margin: 0; display: block; padding-top: 30px;}
 	.uno-role__list li {padding: 0; width: 100%; margin-bottom: 10px;}
 	.uno-role__list li:last-child {margin-bottom: 0;}
-
+	.uno-benefit__list {margin: -0; display: block; padding-top: 30px;}
+	.uno-benefit__list li {padding: 0; width: 100%; margin-bottom: 10px;}
+	.uno-benefit__list li:last-child {margin-bottom: 0;}
+	.uno-reward__list {margin: 0; display: block; padding-top: 30px;}
+	.uno-reward__list > div {padding: 0; width: 100%; margin-bottom: 10px;}
+	.uno-reward__list > div:last-child {margin-bottom: 0;}
+	.uno-reward__list dl dd ul li {margin-right: 20px;}
+	.uno-reward__txt {font-size: 13px; margin-top: 20px;}
+	.uno-process__list {padding-top: 30px;}
+	.uno-process__list li {padding: 20px; height: auto; display: block;}
+	.uno-process__list li h5 {width: 100%;}
+	.uno-process__list li p {font-size: 14px; margin-top: 5px;}
+	.uno-respose__list {margin: 0; display: block; padding-top: 30px;}
+	.uno-respose__list li {padding: 0; width: 100%; margin-bottom: 10px;}
+	.uno-respose__list li:last-child {margin-bottom: 0;}
+	.uno-respose__list li dl {padding: 20px;}
+	.uno-eco__list {margin: 0; display: block; padding-top: 30px;}
+	.uno-eco__list li {padding: 0; width: 100%; margin-bottom: 10px;}
+	.uno-eco__list li:last-child {margin-bottom: 0;}
+	.uno-eco__list li p {height: 80px; padding: 0 20px; font-size: 14px;}
+	.uno-early__list {margin: 0; display: block; padding-top: 30px;}
+	.uno-early__list li {padding: 0; width: 100%; margin-bottom: 10px;}
+	.uno-early__list li:last-child {margin-bottom: 0;}
+	.uno-roadmap__list {padding-top: 15px; display: block;}
+	.uno-roadmap__list:before {display: none;}
+	.uno-roadmap__list dl {padding: 15px 0; width: 100%; text-align: left; display: flex; align-items: center;}
+	.uno-roadmap__list dl:last-child {margin-bottom: 0;}
+	.uno-roadmap__list dl:before {content: ''; display: block; width: 1px; background: #444; position: absolute; top: 0; bottom: 0; left: 4px;}
+	.uno-roadmap__list dl:first-child:before {top: 50%;}
+	.uno-roadmap__list dl:last-child:before {bottom: 50%;}
+	.uno-roadmap__list dl dt {font-size: 18px; width: 150px; padding-left: 20px; line-height: 1.4; margin-bottom: 0; flex-shrink: 0;}
+	.uno-roadmap__list dl dt:after {width: 9px; height: 9px; margin-left: 0; left: 0; top: 50%; margin-top: -4px;}
+	.uno-roadmap__list dl dd {font-size: 13px; flex-grow: 1; padding-top: 0;}
+	.uno-roadmap__list dl dd::before {display: none;}
+	.uno-roadmap__list dl dd br {display: none;}
+	.uno-roadmap__txt {margin-top: 30px; font-size: 12px;}
+	.uno-join__txt {font-size: 14px; margin-top: 0;}
+	.uno-join__txt br {display: block;}
+	.uno-join__mail {margin-top: 30px;}
 }
 
 
