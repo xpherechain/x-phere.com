@@ -5070,7 +5070,7 @@ h1#title {
   flex-wrap: wrap;
   flex-direction: column;
   margin-top: 20px;
-  max-width: 850px;
+  max-width: 980px;
   margin: 0 auto;
 }
 .grant-card-wrapper-mb {
@@ -5632,7 +5632,7 @@ h1#title {
     height: 260px;
     object-fit: cover;
     border-radius: 18px;
-    margin: 0 auto;
+    /* margin: 0 auto; */
     margin-bottom: 50px;
   }
   .grant-line {
