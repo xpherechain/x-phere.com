@@ -4981,7 +4981,7 @@ h1#title {
 .grant-title-line {
   text-align: left;
   margin-top: 50px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
   font-size: 35px;
   font-weight: 400;
   background: linear-gradient(
@@ -5021,10 +5021,13 @@ h1#title {
   margin-top: 35px;
 }
 .grant-text-line {
-  font-size: 22px;
   margin-top: 5px;
   text-align: left;
   color: #fff;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 34px;
 }
 
 /* // TODO. What ... */
@@ -5159,7 +5162,12 @@ h1#title {
   font-style: normal;
   font-weight: 500;
   line-height: 50px;
-  background: linear-gradient(to right, #e7453a 38.5%, #d7183b 60%, #a90120 100%);
+  background: linear-gradient(
+    to right,
+    #e7453a 38.5%,
+    #d7183b 60%,
+    #a90120 100%
+  );
   border-radius: 30px;
   text-decoration: none;
   cursor: pointer;
