@@ -5,6 +5,18 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/pregrant",
+        "destination": "/grant",
+        "type": 301
+      },
+      {
+        "source": "/pregrant.html",
+        "destination": "/grant.html",
+        "type": 301
+      }
     ]
   }
 }
