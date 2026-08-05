@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Firebase CLI — deploy cache and debug logs
+.firebase/
+*.log
+
+# Secrets — never commit service accounts or environment files
+.env
+.env.*
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# Node — the site has no build step; ignore tooling leftovers
+node_modules/
+package-lock.json

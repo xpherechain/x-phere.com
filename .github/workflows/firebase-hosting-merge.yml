@@ -1,0 +1,23 @@
+name: Deploy to Firebase Hosting on merge
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ✅ 먼저 코드 체크아웃
+      - uses: actions/checkout@v3
+
+      # ✅ Firebase 호스팅 배포
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          entrypoint: ./
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_XPHERE_C13F8 }}
+          channelId: live
+          projectId: xphere-c13f8
