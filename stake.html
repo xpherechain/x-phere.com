@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XP Staking — Union Vault | XPHERE Foundation</title>
+<meta name="description" content="Stake native XP in the XP Union Vault — the XPHERE Foundation's non-custodial staking vault. Rewards come from what the Union validator node actually earns: up to 60% streams to stakers, at least 40% is permanently burned. 0% fees, 7-day cooldown.">
+<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
+<!-- @head -->
+<!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
+     Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
+<link rel="canonical" href="https://x-phere.com/stake.html">
+<meta property="og:url" content="https://x-phere.com/stake.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPHERE">
+<meta property="og:title" content="XP Staking — Union Vault | XPHERE Foundation">
+<meta property="og:description" content="Stake native XP in the XP Union Vault — the XPHERE Foundation's non-custodial staking vault.">
+<meta name="twitter:title" content="XP Staking — Union Vault | XPHERE Foundation">
+<meta name="twitter:description" content="Stake native XP in the XP Union Vault — the XPHERE Foundation's non-custodial staking vault.">
+<meta property="og:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPHERE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta name="theme-color" content="#f6f4f2">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/brand/favicon-ceramic-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script>/* theme boot: ?theme= > saved choice > system; set before first paint (no flash) */
+(function(){var d=document.documentElement,t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')t=q;else t=localStorage.getItem('xp-theme');}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';/* 11/26 Mello: light is the default; ?theme= or the visitor's saved toggle still win */
+d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-m');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f6f4f2':'#0b0909';})();</script>
+<!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
+<script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
+if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
+<link rel="stylesheet" href="assets/css/core.css">
+<noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
+<!-- /@head -->
+<link rel="stylesheet" href="assets/css/stake.css">
+<link rel="stylesheet" href="assets/css/icons.css">
+</head>
+<body class="pg-stake">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTJFG43B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- @header -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="index.html" aria-label="XPHERE home"><img class="th-d" src="assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="112" height="24"><img class="th-l" src="assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="112" height="24"></a>
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="union.html">Union</a>
+      <a href="stake.html" class="on" aria-current="page">Stake</a>
+      <a href="ecosystem.html">Ecosystem</a>
+      <div class="dd">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Develop <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="grant.html">Grant</a>
+          <a href="https://github.com/xpherechain">GitHub</a>
+          <a href="whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <div class="dd dd-com">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Community <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="https://x.com/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a>
+          <a href="https://t.me/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a>
+          <a href="https://discord.gg/xphere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a>
+        </div>
+      </div>
+      <div class="dd dd-docs">
+        <a class="dd-t" href="docs.html" aria-haspopup="true" aria-expanded="false">Docs <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></a>
+        <div class="dd-p">
+          <a class="di dd-all" href="docs.html">All docs <animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+          <div class="dg"><span class="dh">Build</span><a class="di" href="docs/developer-guide.html">Developer Guide</a><a class="di" href="docs/references.html">References &amp; RPC</a><a class="di" href="docs/testnet-faucet.html">Testnet Faucet</a></div>
+          <div class="dg"><span class="dh">Participate</span><a class="di" href="docs/staking.html">Staking (Union Vault)</a><a class="di" href="docs/mining.html">Mining</a><a class="di" href="docs/nodes.html">Run a Node</a><a class="di" href="docs/union-membership.html">Union Membership</a></div>
+          <div class="dg"><span class="dh">Ecosystem</span><a class="di" href="docs/grant-program.html">Grant Program</a><a class="di" href="docs/ecosystem-directory.html">Ecosystem Directory</a></div>
+          <div class="dg"><span class="dh">Resources</span><a class="di" href="docs/faq.html">FAQ</a><a class="di" href="docs/glossary.html">Glossary</a><a class="di" href="docs/tokenomics.html">Tokenomics</a><a class="di" href="docs/security.html">Security</a><a class="di" href="docs/network-upgrades.html">Network Upgrades</a><a class="di" href="docs/governance.html">Governance</a></div>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-end">
+      <button class="tt" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
+        <span class="tt-track" aria-hidden="true">
+          <svg class="tt-hint tt-hint-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.7 6.7l1.1 1.1M16.2 16.2l1.1 1.1M6.7 17.3l1.1-1.1M16.2 7.8l1.1-1.1"/></svg>
+          <svg class="tt-hint tt-hint-moon" viewBox="0 0 24 24"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.2 7.2 0 1 0 9.2 9.2z"/></svg>
+          <span class="tt-thumb">
+            <svg class="tt-orb" viewBox="0 0 24 24">
+              <defs><mask id="ttMask"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="19" cy="6" r="6.2" fill="#000"/></mask></defs>
+              <g class="tt-rays"><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g>
+              <circle class="tt-core" cx="12" cy="12" r="5.4" mask="url(#ttMask)"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main" class="page">
+
+<!-- ================= HERO: copy + live vault flow (own canvas, red family; the official XP Union Vault mark at the split) ================= -->
+<section class="phero sk-hero">
+  <div class="wrap">
+    <div class="sk-hero-grid">
+      <div class="sk-hero-copy">
+        <span class="eyebrow">XP Union Vault</span>
+        <h1 class="h1" data-gen>Stake XP.<br>The rest burns.</h1>
+        <p class="lede">The Union Vault is the Foundation's non-custodial staking vault. It takes what the Foundation's Union validator node <em>actually earns</em> and splits it two ways: up&nbsp;to&nbsp;60% streams to stakers, and at&nbsp;least&nbsp;40% is permanently burned. No new issuance funds these rewards.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="https://stake.x-phere.com"><span>Open the Union Vault</span><animate-icons name="arrow-up-right" size="15"></animate-icons></a>
+          <a class="btn btn-ghost btn-lg" href="docs/staking.html"><span>Read the staking docs</span><animate-icons name="arrow-right" size="15"></animate-icons></a>
+        </div>
+      </div>
+
+      <!-- data graphic: every real Mainnet block sends one pulse through the vault and divides 60 / 40; live vault burn total (visual duplicate of the copy) -->
+      <div class="vf" aria-hidden="true">
+        <div class="vf-stage" id="vfStage" data-xp-blocks>
+          <canvas class="vf-cv" id="vfCv"></canvas>
+          <img class="vf-mark th-d" src="assets/media/eco-vault-ondark.svg" alt="" width="56" height="56">
+          <img class="vf-mark th-l" src="assets/media/eco-vault-onlight.svg" alt="" width="56" height="56">
+          <span class="live vf-live" data-xp-live>Live</span>
+          <span class="vf-in">Deposit native XP</span>
+          <span class="vf-out vf-s"><b>60%</b><span>Stakers</span></span>
+          <span class="vf-out vf-b"><b>40%+</b><span>Burned</span><em><span data-xp-stat="burn">—</span> XP</em></span>
+          <div class="xtip vf-tip" id="vfTip"></div>
+        </div>
+        <div class="vf-foot">
+          <div><span>Settlement</span><b>1-day epoch</b></div>
+          <div><span>Platform fees</span><b>0%</b></div>
+          <div><span>Unstaking</span><b>7-day cooldown</b></div>
+        </div>
+      </div>
+    </div>
+
+    <dl class="sk-figs" id="skFigs">
+      <div class="fg" data-k="chain"><dt><span class="ico-slot fg-ic" aria-hidden="true"><span class="lot" data-lot="stake-a-chain" data-set="a"></span></span>Chain ID</dt><dd>20250217</dd></div>
+      <div class="fg" data-k="block"><dt><span class="ico-slot fg-ic" aria-hidden="true"><span class="lot xg" data-xn="block"><animate-icons name="box" size="30" is-animated="false"></animate-icons></span></span>Block height</dt><dd data-xp-stat="block">—</dd></div>
+      <div class="fg" data-k="council"><dt><span class="ico-slot fg-ic" aria-hidden="true"><span class="lot xg" data-xn="validators"><animate-icons name="network" size="30" is-animated="false"></animate-icons></span></span>Council validators</dt><dd data-xp-stat="council">—</dd></div>
+      <div class="fg" data-k="gas"><dt><span class="ico-slot fg-ic" aria-hidden="true"><span class="lot xg xg-st"><svg viewBox="0 0 24 24" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m10.463 13l-1.394 1.812a.33.33 0 0 0 .2.526l1.461.31a.33.33 0 0 1 .177.553L9.177 18M4 10h12"/><path d="M4 21V9c0-2.828 0-4.243.879-5.121C5.757 3 7.172 3 10 3s4.243 0 5.121.879C16 4.757 16 6.172 16 9v12z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 21h16m-2-7h1.667c.31 0 .465 0 .592.034a1 1 0 0 1 .707.707c.034.127.034.282.034.592V16.5a1.5 1.5 0 0 0 3 0v-6.289c0-.601 0-.902-.086-1.185s-.252-.534-.586-1.034l-.773-1.16A1.870 1.870 0 0 0 19 6"/></g></svg></span></span>Base fee</dt><dd data-xp-stat="gas">—</dd></div>
+      <span class="sk-pr" aria-hidden="true"><span class="sk-pulse" data-xp-pulse></span></span>
+    </dl>
+    <p class="sk-cap"><span class="live" data-xp-live>Live</span><span><span class="sk-net">· XPHERE Mainnet</span> — read directly from the public Mainnet RPC in your browser. Verify anything here yourself on <a class="ulink" href="https://xpscan.io">XPScan</a>.</span></p>
+  </div>
+</section>
+
+<!-- ================= MECHANISM (head: stacked) ================= -->
+<section class="sec sk-mech" id="mechanism">
+  <div class="wrap">
+    <div class="hd">
+      <div class="hd-t"><span class="eyebrow">Mechanism</span> <h2 class="h2" data-gen>How the vault works</h2></div>
+      <p class="lede">Four steps, all on-chain. Your principal never leaves your control,<br class="br-d"> is never re-staked, and is never redeployed elsewhere.</p>
+    </div>
+    <div class="mc" id="mc">
+    <div class="mc-stage" aria-hidden="true"><div class="mc-frame" id="mcStage"></div></div>
+    <ol class="sk-steps" data-rv-off>
+      <li class="lh"><i class="sk-rail" aria-hidden="true"></i><span class="ico-slot st-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-deposit"></span><span class="lot xg" style="--xk:.8"><animate-icons name="banknote-arrow-down" size="76" is-animated="false"></animate-icons></span></span><span class="n">01</span><h3>Deposit native XP</h3><p>Stake the native token directly — no wrapping, no bridging, no lock-up on deposit. The vault implements ERC-4626 with asynchronous redemption; internally 1 XP is accounted as 1,000 shares.</p></li>
+      <li class="lh"><i class="sk-rail" aria-hidden="true"></i><span class="ico-slot st-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-settle"></span><span class="lot" data-lot="stake-settle"></span></span><span class="n">02</span><h3>The node earns, then settles daily</h3><p>The Foundation's Union validator node earns block rewards and transaction-fee shares like any other Union member. Once per 1-day epoch, anyone can call settlement — it is permissionless, so the vault does not depend on the Foundation to keep paying.</p></li>
+      <li class="lh"><i class="sk-rail" aria-hidden="true"></i><span class="ico-slot st-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-split"></span><span class="lot" data-lot="stake-split"></span></span><span class="n">03</span><h3>Up&nbsp;to&nbsp;60% streams to stakers, 40%+ burns</h3><p>The settled amount is split: up&nbsp;to&nbsp;60% is allocated to stakers and streamed continuously over the following 24 hours, and the remainder — always at&nbsp;least&nbsp;40% — is sent to the burn address and permanently removed from supply. Your share of the staker allocation is scaled by vault utilisation, and yield from unfilled capacity is burned rather than redistributed.</p></li>
+      <li class="lh"><i class="sk-rail" aria-hidden="true"></i><span class="ico-slot st-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-cooldown"></span><span class="lot" data-lot="stake-cooldown"></span></span><span class="n">04</span><h3>Request, wait 7 days, claim 100%</h3><p>Redemption is a request followed by a 7-day cooldown, then a claim of your full principal. Rewards never expire — claim them whenever you want. The vault charges 0%; you pay network gas only.</p></li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARAMETERS (head: centred) — the page's scale moment: the reward split ================= -->
+<section class="sec band sk-par" id="parameters" data-expand>
+  <div class="wrap">
+    <div class="hd hd-c">
+      <div class="hd-t"><span class="eyebrow">Parameters</span> <h2 class="h2" data-gen>Everything, stated plainly</h2></div>
+    </div>
+    <div class="sk-split">
+      <div class="sk-split-k">Reward split</div>
+      <div class="sk-bar" id="skBar"><span class="s"><b>60%</b> Stakers</span><span class="bn"><b>40%+</b> Burned</span></div>
+      <p>Up&nbsp;to&nbsp;60% to stakers · at&nbsp;least&nbsp;40% burned</p>
+    </div>
+    <dl class="sk-dl" data-rv-off>
+      <div><dt>Asset</dt><dd>Native XP — no wrapped or synthetic token required</dd></div>
+      <div><dt>Network</dt><dd>XPHERE Mainnet · Chain ID 20250217</dd></div>
+      <div><dt>Capacity</dt><dd><b>70,000,000 XP</b><small>Guarded launch. Current capacity is 70,000,000 XP — two full Union slots.</small></dd></div>
+      <div><dt>Settlement</dt><dd>1-day epoch, permissionless<small>Anyone can trigger settlement — the vault does not rely on the Foundation to distribute.</small></dd></div>
+      <div><dt>Accrual</dt><dd>Streamed continuously across the 24 hours after settlement</dd></div>
+      <div><dt>Unstaking</dt><dd>Request → 7-day cooldown → claim 100% of principal</dd></div>
+      <div><dt>Platform fees</dt><dd><b>0%</b> — you pay network gas only</dd></div>
+      <div><dt>Reward expiry</dt><dd>None. Claim whenever you like.</dd></div>
+      <div><dt>Custody</dt><dd>Non-custodial<small>Principal stays fully withdrawable and is never re-staked or redeployed.</small></dd></div>
+      <div><dt>Upgradeability</dt><dd>Not upgradeable — no proxy<small>Operational parameter changes pass through a 48-hour on-chain timelock.</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= REAL YIELD & DEFLATION (head: side, sticky) ================= -->
+<section class="sec sk-yld" id="yield">
+  <div class="wrap sk-yld-grid">
+    <div class="hd hd-side">
+      <div class="hd-t"><span class="eyebrow">Yield</span> <h2 class="h2" data-gen>Real yield,<br>deflation you can audit</h2></div>
+      <span class="hl-stage pg-hl sk-hl" data-hl="xp-burn"></span>
+    </div>
+    <div class="sk-yld-body">
+      <div class="sk-yield">
+        <article class="lh"><span class="ico-slot yl-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-realyield"></span><span class="lot xg"><animate-icons name="sprout" size="64" is-animated="false"></animate-icons></span></span><h3>Real yield, not new issuance</h3><p>Rewards are paid out of revenue the validator node has already earned — block rewards and its share of transaction fees. The vault never mints XP to pay you. That is why the APR moves with the node's actual earnings and your own stake size, and not with how many other people are staking.</p></article>
+        <article class="lh"><span class="ico-slot yl-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-audit"></span><span class="lot" data-lot="stake-burn"></span></span><h3>Deflation you can audit</h3><p>At least 40% of every day's rewards go to <code class="ic">0x…dEaD</code> and never come back. That sits alongside two other burns: 50% of every transaction fee, and everything earned by the Foundation's interim validator nodes while they hold seats not yet taken by Union members. The Foundation publishes the daily burn record, and every settlement is a transaction you can open on the explorer.</p></article>
+      </div>
+      <div class="sk-links">
+        <a href="https://stake.x-phere.com/status.html"><h3>Live vault status <animate-icons name="arrow-up-right" size="16"></animate-icons></h3><p>Solvency, governance state and current parameters.</p></a>
+        <a href="https://stake.x-phere.com/burn.html"><h3>Burn records <animate-icons name="arrow-up-right" size="16"></animate-icons></h3><p>Every daily burn, cross-checkable on XPScan.</p></a>
+        <a href="docs/staking-fees-and-risks.html"><h3>Fees &amp; risks <animate-icons name="arrow-up-right" size="16"></animate-icons></h3><p>The full risk profile, in the documentation.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VERIFY: CONTRACTS (head: two columns) ================= -->
+<section class="sec band sk-ver" id="contracts">
+  <div class="wrap">
+    <div class="hd hd-2">
+      <div class="hd-t"><span class="eyebrow">Verify</span> <h2 class="h2" data-gen>Mainnet contracts</h2></div>
+      <p class="lede">Confirm these addresses here or in the documentation before you sign anything. The vault is immutable at the addresses below.</p>
+    </div>
+    <ul class="sk-addr" data-rv-off>
+      <li><span class="k">XPStakingVault</span><code>0xaE4435bB474716E130be2aC8e6C244f171451064</code><button class="cp" type="button" data-cp="0xaE4435bB474716E130be2aC8e6C244f171451064"><animate-icons class="cp-i" name="copy" size="13"></animate-icons><span class="cp-t">Copy</span></button></li>
+      <li><span class="k">RewardDistributor</span><code>0x24C5912B63a8B41DA80EBDC2115949fcbb41Fddf</code><button class="cp" type="button" data-cp="0x24C5912B63a8B41DA80EBDC2115949fcbb41Fddf"><animate-icons class="cp-i" name="copy" size="13"></animate-icons><span class="cp-t">Copy</span></button></li>
+      <li><span class="k">WXP</span><code>0x780E8c0443F6d702De0c72650648C7CAA591e8f0</code><button class="cp" type="button" data-cp="0x780E8c0443F6d702De0c72650648C7CAA591e8f0"><animate-icons class="cp-i" name="copy" size="13"></animate-icons><span class="cp-t">Copy</span></button></li>
+      <li><span class="k">Timelock <small>48 hour minimum delay</small></span><code>0x0737B4EEB4dA0920cE7CeE2D1eF64E0f57211F4E</code><button class="cp" type="button" data-cp="0x0737B4EEB4dA0920cE7CeE2D1eF64E0f57211F4E"><animate-icons class="cp-i" name="copy" size="13"></animate-icons><span class="cp-t">Copy</span></button></li>
+      <li class="bnr"><span class="k">Burn address</span><code>0x000000000000000000000000000000000000dEaD</code><button class="cp" type="button" data-cp="0x000000000000000000000000000000000000dEaD"><animate-icons class="cp-i" name="copy" size="13"></animate-icons><span class="cp-t">Copy</span></button></li>
+    </ul>
+    <p class="sk-ref">Full contract reference: <a class="ulink" href="docs/staking-contracts.html">docs.x-phere.com/staking/contracts</a></p>
+  </div>
+</section>
+
+<!-- ================= RISK & SAFETY (head: stacked) ================= -->
+<section class="sec sk-saf" id="safety">
+  <div class="wrap">
+    <div class="hd">
+      <div class="hd-t"><span class="eyebrow">Safety</span> <h2 class="h2" data-gen>Before you stake</h2></div>
+    </div>
+    <div class="sk-risk" data-rv-off>
+      <article class="rk lh"><div class="rk-h"><span class="ico-slot rk-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-apr"></span><span class="lot xg" style="--xk:.8"><animate-icons name="trending-up-down" size="56" is-animated="false"></animate-icons></span></span><h3>APR is not guaranteed</h3></div><div class="rk-b"><p>Vault rewards come from what the validator node actually earns, so the rate moves with real network activity. It can fall. Past distributions do not predict future ones, and staking carries risk. Read the <a class="ulink" href="docs/staking-fees-and-risks.html">fees and risks</a> page before you deposit.</p></div></article>
+      <article class="rk lh"><div class="rk-h"><span class="ico-slot rk-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-scam"></span><span class="lot" data-lot="stake-scam"></span></span><h3>Avoid staking scams</h3></div><div class="rk-b">
+        <ul class="rk-list"><li>The only official vault is <a class="ulink" href="https://stake.x-phere.com">stake.x-phere.com</a>. Anything else is not ours.</li><li>Verify the contract address against this page or the docs before signing.</li><li>The Foundation never asks for your seed phrase or private key, and never DMs you a "guaranteed APR" offer.</li><li>Report impersonation to <a class="ulink" href="mailto:security@x-phere.com">security@x-phere.com</a>.</li></ul></div></article>
+      <article class="rk lh"><div class="rk-h"><span class="ico-slot rk-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-nomin"></span><span class="lot" data-lot="stake-nomin"></span></span><h3>You do not need 35,000,000&nbsp;XP to&nbsp;stake</h3></div><div class="rk-b"><p>That threshold applies only to <a class="ulink" href="union.html">Union validator membership</a>, which is a separate, permissioned programme requiring dedicated server infrastructure. Staking in the Union Vault has no minimum of that kind and requires no node.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA: the XP Union Vault mark (its own gradient), copy on the same axis ================= -->
+<section class="sec band sk-join" id="join" data-expand>
+  <div class="wrap sk-cta">
+    <div class="sk-cta-copy">
+      <div class="hd-t"><span class="eyebrow">XP Union Vault</span> <h2 class="h2" data-gen>Put your XP to work —<br><span class="grad">and shrink supply</span></h2></div>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="https://stake.x-phere.com"><span>Open the Union Vault</span><animate-icons name="arrow-right" size="15"></animate-icons></a>
+        <a class="btn btn-ghost btn-lg" href="docs/staking-user-guide.html"><span>Step-by-step user guide</span></a>
+      </div>
+      <p class="sk-disc">Staking involves risk and rewards are not guaranteed. Nothing on this page is financial advice. Always verify the official domain and contract addresses&nbsp;—&nbsp;<a class="ulink" href="security.html">security &amp; official domains</a>.</p>
+    </div>
+    <div class="sk-cta-mark" aria-hidden="true"><img class="th-d" src="assets/media/eco-vault-ondark.svg" alt="" width="200" height="200"><img class="th-l" src="assets/media/eco-vault-onlight.svg" alt="" width="200" height="200"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- @footer -->
+<footer class="ft" id="footer">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <a class="ft-logo" href="index.html" aria-label="XPHERE home"><img class="th-d" src="assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="124" height="27"><img class="th-l" src="assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="124" height="27"></a>
+        <a class="ftr-mail" href="mailto:contact@x-phere.com"><span>contact@x-phere.com</span><animate-icons name="mail" size="18" aria-hidden="true"></animate-icons></a>
+        <div class="ftr-cta">
+          <a class="btn btn-primary" href="https://stake.x-phere.com"><span>Stake XP</span><animate-icons name="arrow-right" size="14" aria-hidden="true"></animate-icons></a>
+          <a class="btn btn-ghost" href="https://xpscan.io"><span>Explorer</span><animate-icons name="arrow-up-right" size="14" aria-hidden="true"></animate-icons></a>
+        </div>
+        <a class="ftr-sec" href="security.html"><span class="ftr-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="ftr-sec-t">Security &amp; official domains</span><animate-icons name="arrow-right" size="14" aria-hidden="true"></animate-icons></a>
+      </div>
+      <div class="ft-x" id="ftStage" aria-hidden="true">
+        <canvas class="fo-cv fo-back"></canvas>
+        <div class="ft-mark" id="ftMark"><i class="ft-shadow"></i><img src="assets/brand/mark-ceramic.webp" alt="" width="320" height="291" loading="lazy" decoding="async"></div>
+        <canvas class="fo-cv fo-front"></canvas>
+      </div>
+    </div>
+    <nav class="ftr-map" aria-label="Footer" data-stagger="60">
+      <ul class="ftr-col ftr-pri">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="union.html">Union</a></li>
+        <li><a href="stake.html" aria-current="page">Stake</a></li>
+        <li><a href="ecosystem.html">Ecosystem</a></li>
+      </ul>
+      <div class="ftr-col">
+        <span class="ftr-h">Develop</span>
+        <ul>
+          <li><a href="grant.html">Grant</a></li>
+          <li><a href="https://github.com/xpherechain">GitHub<svg class="ftr-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="ftr-col">
+        <span class="ftr-h">Community</span>
+        <ul class="ftr-soc">
+          <li><a href="https://x.com/Xphere_official" target="_blank" rel="noopener" title="X"><svg class="ftr-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a></li>
+          <li><a href="https://t.me/Xphere_official" target="_blank" rel="noopener" title="Telegram"><svg class="ftr-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a></li>
+          <li><a href="https://discord.gg/xphere" target="_blank" rel="noopener" title="Discord"><svg class="ftr-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a></li>
+        </ul>
+      </div>
+      <div class="ftr-col ftr-docs">
+        <button class="ftr-dt" type="button" aria-expanded="false" aria-controls="ftDocs"><span>Docs</span><animate-icons class="chev" name="chevron-down" size="14" aria-hidden="true"></animate-icons></button>
+        <a class="ftr-all" href="docs.html">All docs<animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+      </div>
+      <div class="ftr-dp" id="ftDocs" data-rv-off>
+        <div class="ftr-dp-in"><div class="ftr-dp-card">
+          <div class="ftr-dg"><span class="ftr-h">Build</span><ul><li><a href="docs/developer-guide.html">Developer Guide</a></li><li><a href="docs/references.html">References &amp; RPC</a></li><li><a href="docs/testnet-faucet.html">Testnet Faucet</a></li></ul></div>
+          <div class="ftr-dg"><span class="ftr-h">Participate</span><ul><li><a href="docs/staking.html">Staking (Union Vault)</a></li><li><a href="docs/mining.html">Mining</a></li><li><a href="docs/nodes.html">Run a Node</a></li><li><a href="docs/union-membership.html">Union Membership</a></li></ul></div>
+          <div class="ftr-dg"><span class="ftr-h">Ecosystem</span><ul><li><a href="docs/grant-program.html">Grant Program</a></li><li><a href="docs/ecosystem-directory.html">Ecosystem Directory</a></li></ul></div>
+          <div class="ftr-dg"><span class="ftr-h">Resources</span><ul><li><a href="docs/faq.html">FAQ</a></li><li><a href="docs/glossary.html">Glossary</a></li><li><a href="docs/tokenomics.html">Tokenomics</a></li><li><a href="docs/security.html">Security</a></li><li><a href="docs/network-upgrades.html">Network Upgrades</a></li><li><a href="docs/governance.html">Governance</a></li></ul></div>
+        </div></div>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap ft-ledger" aria-hidden="true"><canvas id="ftStream"></canvas></div>
+  <div class="wrap ft-base">
+    <p class="ft-copy mono">© All rights reserved - XPHERE Foundation</p>
+  </div>
+</footer>
+<!-- /@footer -->
+
+<!-- @scripts -->
+<!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
+<script async src="assets/vendor/animateicons-lucide.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/block-stream.js"></script>
+<script src="assets/js/core.js"></script>
+<script defer src="assets/js/ft-orbit.js"></script>
+<!-- /@scripts -->
+<script src="assets/js/vendor/lottie_light.min.js"></script>
+<script src="assets/lottie/icons-a.js"></script>
+<script src="assets/lottie/icons-stake.js"></script>
+<script src="assets/js/stake-lot.js"></script>
+<script src="assets/js/stake.js"></script>
+<!-- 11/30: Hairline line figures, engine @lucasmarkes/hairline (MIT) -->
+<script defer src="assets/js/hairline.js"></script>
+<script defer src="assets/js/hairline-stake.js"></script>
+</body>
+</html>

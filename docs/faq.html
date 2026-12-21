@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequently Asked Questions | XPHERE Docs</title>
+<meta name="description" content="Frequently asked questions about XPHERE, a Layer 1 blockchain with a PBFT Main Chain (1-second finality) and an xpHash Proof of Work Proof Chain.">
+<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
+<!-- @head -->
+<!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
+     Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
+<link rel="canonical" href="https://x-phere.com/docs/faq.html">
+<meta property="og:url" content="https://x-phere.com/docs/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPHERE">
+<meta property="og:title" content="Frequently Asked Questions | XPHERE Docs">
+<meta property="og:description" content="Frequently asked questions about XPHERE, a Layer 1 blockchain with a PBFT Main Chain (1-second finality) and an xpHash Proof of Work Proof Chain.">
+<meta name="twitter:title" content="Frequently Asked Questions | XPHERE Docs">
+<meta name="twitter:description" content="Frequently asked questions about XPHERE, a Layer 1 blockchain with a PBFT Main Chain (1-second finality) and an xpHash Proof of Work Proof Chain.">
+<meta property="og:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPHERE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta name="theme-color" content="#f6f4f2">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/brand/favicon-ceramic-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<script>/* theme boot: ?theme= > saved choice > system; set before first paint (no flash) */
+(function(){var d=document.documentElement,t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')t=q;else t=localStorage.getItem('xp-theme');}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';/* 11/26 Mello: light is the default; ?theme= or the visitor's saved toggle still win */
+d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-m');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f6f4f2':'#0b0909';})();</script>
+<!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
+<script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
+if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="../assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
+<link rel="stylesheet" href="../assets/css/core.css">
+<noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://x-phere.com/docs/faq.html#faq","url":"https://x-phere.com/docs/faq.html","mainEntity":[{"@type":"Question","name":"What is XPHERE?","acceptedAnswer":{"@type":"Answer","text":"XPHERE is a Layer 1 blockchain with a Dual-Chain Architecture: a Main Chain running optimized PBFT consensus (1-second finality), and a Proof Chain securing the network via PoW (xpHash). See the Whitepaper."}},{"@type":"Question","name":"Is XPHERE EVM-compatible?","acceptedAnswer":{"@type":"Answer","text":"Yes. XPHERE targets Cancun-level EVM equivalence. Any contract that compiles for Ethereum mainnet runs on XPHERE without modification. See EVM Compatibility."}},{"@type":"Question","name":"What is the native token?","acceptedAnswer":{"@type":"Answer","text":"On Mainnet it is XP, with 18 decimals — used for gas, staking, and protocol governance. On Testnet the native token is XPT, also 18 decimals. XPT has no monetary value and cannot be moved to Mainnet."}},{"@type":"Question","name":"What are the Chain IDs?","acceptedAnswer":{"@type":"Answer","text":"Check either against the live node: curl -s -X POST https://testnet.x-phere.com \\ -H \"Content-Type: application/json\" \\ --data '{\"jsonrpc\":\"2.0\",\"method\":\"eth_chainId\",\"params\":[],\"id\":1}' # {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x1e808f\"} See Network Info for the full parameter list."}},{"@type":"Question","name":"Does XPScan show Testnet?","acceptedAnswer":{"@type":"Answer","text":"No. XPScan publishes Mainnet data — its own footer states Chain ID: 20250217 — and no XPScan testnet instance is published. For Testnet, use the Tamsa Testnet Explorer at xpt.tamsa.io."}},{"@type":"Question","name":"Which wallets support XPHERE?","acceptedAnswer":{"@type":"Answer","text":"Any EVM-compatible wallet (MetaMask, Rabby, Trust Wallet, etc.) plus the native Zigap wallet. See Wallet Setup."}},{"@type":"Question","name":"How do I get testnet tokens?","acceptedAnswer":{"@type":"Answer","text":"Testnet tokens are XPT, not XP. Request them from the faucet: 10 XPT per address, once every 24 hours, free. Add the Testnet first (Chain ID 1998991 / 0x1e808f, symbol XPT, RPC https://testnet.x-phere.com), then check the resulting balance on xpt.tamsa.io. See Testnet Faucet."}},{"@type":"Question","name":"How do I bridge from Ethereum?","acceptedAnswer":{"@type":"Answer","text":"There is no Foundation-operated bridge available yet, so there is currently no supported route for moving assets from Ethereum to XPHERE. See Bridge for what will be published when one exists. To acquire XP today, use an exchange that lists it."}},{"@type":"Question","name":"What hardware do I need?","acceptedAnswer":{"@type":"Answer","text":"An IceRiver XP0 xpHash ASIC — the only hardware currently supported for live mining. The legacy CPU software miner is deprecated and cannot produce valid xpHash blocks. See Mining and System Requirements."}},{"@type":"Question","name":"What's the xpHash hard fork?","acceptedAnswer":{"@type":"Answer","text":"A consensus upgrade to the Proof Chain PoW algorithm, already active on both networks (mainnet block 1,740,000, testnet block 327,400). Mining now requires the IceRiver XP0 ASIC. See xpHash Fork."}},{"@type":"Question","name":"How are rewards calculated?","acceptedAnswer":{"@type":"Answer","text":"A reward is minted every 60 blocks and split 20% Foundation / 40% Miner / 40% Union, and the emission reduces 26.28% per year. Transaction fees are distributed separately — see the next question. Worked figures are in Mining Rewards."}},{"@type":"Question","name":"How are transaction fees split?","acceptedAnswer":{"@type":"Answer","text":"Transaction fees are not entirely burned. Every fee is split four ways: The 50% burn is the figure most often quoted (see Tokenomics); the other half is distributed to the Union, the miner, and the Foundation. Miners therefore earn from network usage as well as from block issuance — see Mining Rewards and XPHERE Union."}},{"@type":"Question","name":"Where do I stake XP?","acceptedAnswer":{"@type":"Answer","text":"In the XP Union Vault at stake.x-phere.com — the Foundation's non-custodial staking vault. See XP Staking (Union Vault)."}},{"@type":"Question","name":"Where does the yield come from?","acceptedAnswer":{"@type":"Answer","text":"From validator rewards the Foundation's Union node actually earned — not from new issuance. Each day, 60% × (staked ÷ cap) of the inflow goes to stakers and everything else is burned. See How It Works."}},{"@type":"Question","name":"Do I need to run a node or hold 35,000,000 XP?","acceptedAnswer":{"@type":"Answer","text":"No. That threshold applies to Union validator membership, which is permissioned and separate. The vault has no node and no membership requirement — see Union Staking for the difference."}},{"@type":"Question","name":"What does it cost, and how do I withdraw?","acceptedAnswer":{"@type":"Answer","text":"0% fees — you pay gas only. Withdrawing is a request → 7-day cooldown → claim of 100% of your principal. See Fees & Risks."}},{"@type":"Question","name":"Is the APR guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. It varies with the node's earnings, and staking a smart contract carries risk. See Fees & Risks."}},{"@type":"Question","name":"How do I avoid staking scams?","acceptedAnswer":{"@type":"Answer","text":"Only ever stake at https://stake.x-phere.com, and check contract addresses against Contracts & Verification. The Foundation never asks for seed phrases or private keys and never DMs first. Ignore any \"guaranteed APR\" offer not published on the portal or the official channels."}},{"@type":"Question","name":"What is the XPHERE Union?","acceptedAnswer":{"@type":"Answer","text":"The XPHERE Union is the network's core validator group. Members validate the blocks produced on the Proof Chain and record them on the Main Chain, take part in governance, and manage reward distribution. The Union receives 40% of every minted block reward and 20% of transaction fees. See XPHERE Union."}},{"@type":"Question","name":"How do I join the Union?","acceptedAnswer":{"@type":"Answer","text":"Membership is permissioned: each slot requires a 35,000,000 XP stake and is admitted by the Foundation after evaluation. Registration runs in five steps — apply with an initial 1,000,000 XP stake, evaluation by the Foundation and existing members, stake the remaining 34,000,000 XP to complete registration, initial technical support from the Foundation, then ongoing stable operation. Enquiries go to contact@x-phere.com. See XPHERE Union."}},{"@type":"Question","name":"How many Union members are there?","acceptedAnswer":{"@type":"Answer","text":"Read on-chain on 2026-11-27: 26 active slots against a target of 31, held by 12 members, with exactly 35,000,000 XP staked per slot. Slot counts change — check the current state on the Tamsa Explorer, XPScan, or the public API https://api.tamsa.io/api/v1/unions?page=1&count=100. See Members."}},{"@type":"Question","name":"Where do I start as a developer?","acceptedAnswer":{"@type":"Answer","text":"Developer Quickstart — deploys your first contract in 10 minutes."}},{"@type":"Question","name":"Does Hardhat work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Just add XPHERE as a network in hardhat.config.ts. See Smart Contracts."}},{"@type":"Question","name":"Is there a public RPC?","acceptedAnswer":{"@type":"Answer","text":"Yes — see Public RPC Endpoints. For production, run your own Endpoint Node."}},{"@type":"Question","name":"Can I subscribe to events via WebSocket?","acceptedAnswer":{"@type":"Answer","text":"Yes. wss://rpc.x-phere.com/ws (mainnet) and wss://testnet.x-phere.com/ws/ (testnet — note the trailing slash; the path without it answers 301 to /ws/, which not every WebSocket client follows)."}},{"@type":"Question","name":"Is there a grant program?","acceptedAnswer":{"@type":"Answer","text":"Yes — the XPHERE Grant Program supports builders, developers, and teams launching dApps, building infrastructure, or growing the community. Applications are reviewed on a rolling basis, and selected applicants are contacted within 14 business days. Grant amounts, tiers, and milestone structures have not been published. See Grant Program."}},{"@type":"Question","name":"Do I need to re-sync after the xpHash fork?","acceptedAnswer":{"@type":"Answer","text":"No. The fork is in-place; existing chaindata remains valid. See xpHash Fork — Node Operators."}},{"@type":"Question","name":"How are network upgrades announced?","acceptedAnswer":{"@type":"Answer","text":"Upgrades activate at a deterministic block height, announced on the official channels — Telegram, X,, Discord, and GitHub releases — and reflected in these docs. The Foundation has not published a fixed advance-notice period or upgrade calendar, so act on the announcement itself rather than an assumed notice window. See Network Upgrades."}},{"@type":"Question","name":"Has XPHERE been audited?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Main Chain client (xchain, the Layer 1 protocol implementation in Golang) was audited by Hacken and completed on 3 March 2025, with 3 findings. The record is published on Hacken's own site at hacken.io/audits/xphere, so it can be verified independently. See Security → Audits for scope and limitations."}},{"@type":"Question","name":"How do I report a vulnerability?","acceptedAnswer":{"@type":"Answer","text":"Email security@x-phere.com with the subject [SECURITY]. Do not open a public GitHub issue or post publicly before a fix exists. See Security for scope, what to include, and the list of verified official domains and contract addresses."}}]}</script>
+</head>
+<body class="pg-docs dx-faq">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTJFG43B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- @header -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="../index.html" aria-label="XPHERE home"><img class="th-d" src="../assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="112" height="24"><img class="th-l" src="../assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="112" height="24"></a>
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../union.html">Union</a>
+      <a href="../stake.html">Stake</a>
+      <a href="../ecosystem.html">Ecosystem</a>
+      <div class="dd">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Develop <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="../grant.html">Grant</a>
+          <a href="https://github.com/xpherechain">GitHub</a>
+          <a href="../whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <div class="dd dd-com">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Community <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="https://x.com/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a>
+          <a href="https://t.me/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a>
+          <a href="https://discord.gg/xphere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a>
+        </div>
+      </div>
+      <div class="dd dd-docs">
+        <a class="dd-t on" href="../docs.html" aria-haspopup="true" aria-expanded="false">Docs <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></a>
+        <div class="dd-p">
+          <a class="di dd-all" href="../docs.html">All docs <animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+          <div class="dg"><span class="dh">Build</span><a class="di" href="developer-guide.html">Developer Guide</a><a class="di" href="references.html">References &amp; RPC</a><a class="di" href="testnet-faucet.html">Testnet Faucet</a></div>
+          <div class="dg"><span class="dh">Participate</span><a class="di" href="staking.html">Staking (Union Vault)</a><a class="di" href="mining.html">Mining</a><a class="di" href="nodes.html">Run a Node</a><a class="di" href="union-membership.html">Union Membership</a></div>
+          <div class="dg"><span class="dh">Ecosystem</span><a class="di" href="grant-program.html">Grant Program</a><a class="di" href="ecosystem-directory.html">Ecosystem Directory</a></div>
+          <div class="dg"><span class="dh">Resources</span><a class="di" href="faq.html" aria-current="page">FAQ</a><a class="di" href="glossary.html">Glossary</a><a class="di" href="tokenomics.html">Tokenomics</a><a class="di" href="security.html">Security</a><a class="di" href="network-upgrades.html">Network Upgrades</a><a class="di" href="governance.html">Governance</a></div>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-end">
+      <button class="tt" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
+        <span class="tt-track" aria-hidden="true">
+          <svg class="tt-hint tt-hint-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.7 6.7l1.1 1.1M16.2 16.2l1.1 1.1M6.7 17.3l1.1-1.1M16.2 7.8l1.1-1.1"/></svg>
+          <svg class="tt-hint tt-hint-moon" viewBox="0 0 24 24"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.2 7.2 0 1 0 9.2 9.2z"/></svg>
+          <span class="tt-thumb">
+            <svg class="tt-orb" viewBox="0 0 24 24">
+              <defs><mask id="ttMask"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="19" cy="6" r="6.2" fill="#000"/></mask></defs>
+              <g class="tt-rays"><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g>
+              <circle class="tt-core" cx="12" cy="12" r="5.4" mask="url(#ttMask)"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<div class="dx-prog" aria-hidden="true"><i></i></div>
+<div class="dx" id="dx">
+  <aside class="dx-side" id="dxSide" data-lenis-prevent><div class="dx-side-in"><div class="dx-grp">Resources</div><nav aria-label="Docs" class="dx-nav"><a class="dx-top on" aria-current="page" href="faq.html">FAQ</a><a class="dx-top" href="glossary.html">Glossary</a><a class="dx-top" href="union-staking.html">Union Staking</a><a class="dx-top" href="tokenomics.html">Tokenomics</a><a class="dx-top" href="governance.html">Governance</a><a class="dx-top" href="security.html">Security</a><a class="dx-top" href="network-upgrades.html">Network Upgrades</a><a class="dx-top" href="bridge.html">Bridge</a></nav></div></aside>
+  <main id="main" class="dx-main">
+    <div class="dx-crumb"><span>Docs</span><i aria-hidden="true">/</i><span>Resources</span><i aria-hidden="true">/</i><span>FAQ</span></div>
+    <h1 class="dx-h1">Frequently Asked Questions</h1>
+    <div class="dx-doc prose">
+<h2 id="general">General</h2>
+<h3 id="what-is-xphere">What is XPHERE?</h3>
+<p>XPHERE is a Layer 1 blockchain with a <strong>Dual-Chain Architecture</strong>: a Main Chain running optimized PBFT consensus (1-second finality), and a Proof Chain securing the network via PoW (xpHash). See the <a href="../whitepaper.html">Whitepaper</a>.</p>
+<h3 id="is-xphere-evm-compatible">Is XPHERE EVM-compatible?</h3>
+<p>Yes. XPHERE targets <strong>Cancun-level EVM equivalence</strong>. Any contract that compiles for Ethereum mainnet runs on XPHERE without modification. See <a href="evm-compatibility.html">EVM Compatibility</a>.</p>
+<h3 id="what-is-the-native-token">What is the native token?</h3>
+<p>On Mainnet it is <strong><code class="nw">XP</code></strong>, with 18 decimals — used for gas, staking, and protocol governance.
+On Testnet the native token is <strong><code class="nw">XPT</code></strong>, also 18 decimals. XPT has no monetary value and cannot be moved to Mainnet.</p>
+<h3 id="what-are-the-chain-ids">What are the Chain IDs?</h3>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Network</th><th>Decimal</th><th>Hex</th><th>Native symbol</th><th>Explorer</th></tr></thead><tbody><tr><td>Mainnet</td><td><code class="nw">20250217</code></td><td><code class="nw">0x134fe69</code></td><td><code class="nw">XP</code></td><td><a class="lk" href="https://xpscan.io" target="_blank" rel="noopener noreferrer">xpscan.io<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a>, <a class="lk" href="https://xp.tamsa.io" target="_blank" rel="noopener noreferrer">xp.tamsa.io<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr><tr><td>Testnet</td><td><code class="nw">1998991</code></td><td><code class="nw">0x1e808f</code></td><td><code class="nw">XPT</code></td><td><a class="lk" href="https://xpt.tamsa.io" target="_blank" rel="noopener noreferrer">xpt.tamsa.io<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr></tbody></table></div></div>
+<p>Check either against the live node:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">curl <span class="token flag">-s</span> <span class="token flag">-X</span> POST https://testnet.x-phere.com \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">-H</span> <span class="token string">"Content-Type: application/json"</span> \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">--data</span> <span class="token string">'{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}'</span></span><br></div><div class="ln"><span class="token comment"># {"jsonrpc":"2.0","id":1,"result":"0x1e808f"}</span><br></div></code></pre></div>
+<p>See <a href="network-info.html">Network Info</a> for the full parameter list.</p>
+<h3 id="does-xpscan-show-testnet">Does XPScan show Testnet?</h3>
+<p>No. XPScan publishes <strong>Mainnet</strong> data — its own footer states <code class="nw">Chain ID: 20250217</code> — and no XPScan testnet instance is published. For Testnet, use the Tamsa Testnet Explorer at <a href="https://xpt.tamsa.io" target="_blank" rel="noopener noreferrer">xpt.tamsa.io</a>.</p>
+<h2 id="wallets">Wallets</h2>
+<h3 id="which-wallets-support-xphere">Which wallets support XPHERE?</h3>
+<p>Any EVM-compatible wallet (MetaMask, Rabby, Trust Wallet, etc.) plus the native <a href="https://about.zigap.io" target="_blank" rel="noopener noreferrer">Zigap</a> wallet. See <a href="wallet-setup.html">Wallet Setup</a>.</p>
+<h3 id="how-do-i-get-testnet-tokens">How do I get testnet tokens?</h3>
+<p>Testnet tokens are <strong>XPT</strong>, not XP. Request them from the <a href="https://faucet.x-phere.com" target="_blank" rel="noopener noreferrer">faucet</a>: <strong>10 XPT per address, once every 24 hours</strong>, free. Add the Testnet first (Chain ID <code class="nw">1998991</code> / <code class="nw">0x1e808f</code>, symbol <code class="nw">XPT</code>, RPC <code>https://testnet.x-phere.com</code>), then check the resulting balance on <a href="https://xpt.tamsa.io" target="_blank" rel="noopener noreferrer">xpt.tamsa.io</a>. See <a href="testnet-faucet.html">Testnet Faucet</a>.</p>
+<h3 id="how-do-i-bridge-from-ethereum">How do I bridge from Ethereum?</h3>
+<p>There is no Foundation-operated bridge available yet, so there is currently no supported route for
+moving assets from Ethereum to XPHERE. See <a href="bridge.html">Bridge</a> for what will be published when one
+exists. To acquire XP today, use an exchange that lists it.</p>
+<h2 id="mining">Mining</h2>
+<h3 id="what-hardware-do-i-need">What hardware do I need?</h3>
+<p>An <strong>IceRiver XP0</strong> xpHash ASIC — the only hardware currently supported for live mining. The legacy CPU software miner is <strong>deprecated</strong> and cannot produce valid xpHash blocks. See <a href="mining.html">Mining</a> and <a href="mining-requirements.html">System Requirements</a>.</p>
+<h3 id="whats-the-xphash-hard-fork">What&#x27;s the xpHash hard fork?</h3>
+<p>A consensus upgrade to the Proof Chain PoW algorithm, <strong>already active</strong> on both networks (mainnet block <code class="nw">1,740,000</code>, testnet block <code class="nw">327,400</code>). Mining now requires the IceRiver XP0 ASIC. See <a href="mining-xphash-fork.html">xpHash Fork</a>.</p>
+<h3 id="how-are-rewards-calculated">How are rewards calculated?</h3>
+<p>A reward is minted every 60 blocks and split <strong>20% Foundation / 40% Miner / 40% Union</strong>, and the emission reduces 26.28% per year. Transaction fees are distributed separately — see the next question. Worked figures are in <a href="mining-rewards.html">Mining Rewards</a>.</p>
+<h3 id="how-are-transaction-fees-split">How are transaction fees split?</h3>
+<p>Transaction fees are <strong>not</strong> entirely burned. Every fee is split four ways:</p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Recipient</th><th>Share</th></tr></thead><tbody><tr><td>Burn</td><td><strong>50%</strong></td></tr><tr><td>Union</td><td><strong>20%</strong></td></tr><tr><td>Miner</td><td><strong>20%</strong></td></tr><tr><td>Foundation</td><td><strong>10%</strong></td></tr></tbody></table></div></div>
+<p>The 50% burn is the figure most often quoted (see <a href="tokenomics.html">Tokenomics</a>); the other half is distributed to the Union, the miner, and the Foundation. Miners therefore earn from network <em>usage</em> as well as from block issuance — see <a href="mining-rewards.html">Mining Rewards</a> and <a href="union-membership.html">XPHERE Union</a>.</p>
+<h2 id="staking">Staking</h2>
+<h3 id="where-do-i-stake-xp">Where do I stake XP?</h3>
+<p>In the <strong>XP Union Vault</strong> at <strong><a href="https://stake.x-phere.com" target="_blank" rel="noopener noreferrer">stake.x-phere.com</a></strong> — the Foundation&#x27;s non-custodial staking vault. See <a href="staking.html">XP Staking (Union Vault)</a>.</p>
+<h3 id="where-does-the-yield-come-from">Where does the yield come from?</h3>
+<p>From validator rewards the Foundation&#x27;s <strong>Union node actually earned</strong> — not from new issuance. Each day, <code class="nw">60% × (staked ÷ cap)</code> of the inflow goes to stakers and <strong>everything else is burned</strong>. See <a href="staking-how-it-works.html">How It Works</a>.</p>
+<h3 id="do-i-need-to-run-a-node-or-hold-35000000-xp">Do I need to run a node or hold 35,000,000 XP?</h3>
+<p>No. That threshold applies to <strong>Union validator membership</strong>, which is permissioned and separate. The vault has no node and no membership requirement — see <a href="union-staking.html">Union Staking</a> for the difference.</p>
+<h3 id="what-does-it-cost-and-how-do-i-withdraw">What does it cost, and how do I withdraw?</h3>
+<p><strong>0% fees</strong> — you pay gas only. Withdrawing is a <strong>request → 7-day cooldown → claim</strong> of <strong>100% of your principal</strong>. See <a href="staking-fees-and-risks.html">Fees &amp; Risks</a>.</p>
+<h3 id="is-the-apr-guaranteed">Is the APR guaranteed?</h3>
+<p><strong>No.</strong> It varies with the node&#x27;s earnings, and staking a smart contract carries risk. See <a href="staking-fees-and-risks.html">Fees &amp; Risks</a>.</p>
+<h3 id="how-do-i-avoid-staking-scams">How do I avoid staking scams?</h3>
+<p>Only ever stake at <code class="nw">https://stake.x-phere.com</code>, and check contract addresses against <a href="staking-contracts.html">Contracts &amp; Verification</a>. The Foundation never asks for seed phrases or private keys and never DMs first. Ignore any &quot;guaranteed APR&quot; offer not published on the portal or the <a href="#community">official channels</a>.</p>
+<h2 id="union">Union</h2>
+<h3 id="what-is-the-xphere-union">What is the XPHERE Union?</h3>
+<p>The <strong>XPHERE Union</strong> is the network&#x27;s core validator group. Members validate the blocks produced on the Proof Chain and record them on the Main Chain, take part in governance, and manage reward distribution. The Union receives <strong>40% of every minted block reward</strong> and <strong>20% of transaction fees</strong>. See <a href="union-membership.html">XPHERE Union</a>.</p>
+<h3 id="how-do-i-join-the-union">How do I join the Union?</h3>
+<p>Membership is <strong>permissioned</strong>: each slot requires a <strong>35,000,000 XP</strong> stake and is admitted by the Foundation after evaluation. Registration runs in five steps — apply with an initial <strong>1,000,000 XP</strong> stake, evaluation by the Foundation and existing members, stake the remaining <strong>34,000,000 XP</strong> to complete registration, initial technical support from the Foundation, then ongoing stable operation. Enquiries go to <a href="mailto:contact@x-phere.com" target="_blank" rel="noopener noreferrer">contact@x-phere.com</a>. See <a href="union-membership.html">XPHERE Union</a>.</p>
+<h3 id="how-many-union-members-are-there">How many Union members are there?</h3>
+<p>Read on-chain on <strong>2026-11-27</strong>: <strong>26 active slots</strong> against a target of <strong>31</strong>, held by 12 members, with exactly 35,000,000 XP staked per slot. Slot counts change — check the current state on the <a href="https://xp.tamsa.io/main/unions" target="_blank" rel="noopener noreferrer">Tamsa Explorer</a>, <a href="https://xpscan.io/unions" target="_blank" rel="noopener noreferrer">XPScan</a>, or the public API <code>https://api.tamsa.io/api/v1/unions?page=1&amp;count=100</code>. See <a href="union-members.html">Members</a>.</p>
+<h2 id="development">Development</h2>
+<h3 id="where-do-i-start-as-a-developer">Where do I start as a developer?</h3>
+<p><a href="developer-guide.html">Developer Quickstart</a> — deploys your first contract in 10 minutes.</p>
+<h3 id="does-hardhat-work">Does Hardhat work?</h3>
+<p>Yes. Just add XPHERE as a network in <code class="nw">hardhat.config.ts</code>. See <a href="smart-contracts.html">Smart Contracts</a>.</p>
+<h3 id="is-there-a-public-rpc">Is there a public RPC?</h3>
+<p>Yes — see <a href="public-endpoints.html">Public RPC Endpoints</a>. For production, run your own <a href="nodes-install-xen.html">Endpoint Node</a>.</p>
+<h3 id="can-i-subscribe-to-events-via-websocket">Can I subscribe to events via WebSocket?</h3>
+<p>Yes. <code class="nw">wss://rpc.x-phere.com/ws</code> (mainnet) and <code>wss://testnet.x-phere.com/ws/</code> (testnet — note the trailing slash; the path without it answers <code class="nw">301</code> to <code class="nw">/ws/</code>, which not every WebSocket client follows).</p>
+<h2 id="ecosystem">Ecosystem</h2>
+<h3 id="is-there-a-grant-program">Is there a grant program?</h3>
+<p>Yes — the <strong>XPHERE Grant Program</strong> supports builders, developers, and teams launching dApps, building infrastructure, or growing the community. Applications are reviewed on a <strong>rolling basis</strong>, and selected applicants are contacted within <strong>14 business days</strong>. Grant amounts, tiers, and milestone structures have <strong>not</strong> been published. See <a href="grant-program.html">Grant Program</a>.</p>
+<h2 id="nodes">Nodes</h2>
+<h3 id="whats-the-difference-between-endpoint-node-validator-node-and-mining-node">What&#x27;s the difference between Endpoint Node, Validator Node, and Mining Node?</h3>
+<ul>
+<li><strong>Endpoint Node (XEN)</strong> — Read-only JSON-RPC interface. Anyone can run one.</li>
+<li><strong>Validator Node</strong> — Main Chain PBFT consensus participant. Permissioned: run by admitted <a href="union-membership.html">Union</a> members.</li>
+<li><strong>Mining Node</strong> — Proof Chain miner, running the IceRiver XP0 xpHash ASIC. Anyone can run one for rewards.</li>
+</ul>
+<p>See <a href="nodes.html">Node Guide</a>.</p>
+<h3 id="do-i-need-to-re-sync-after-the-xphash-fork">Do I need to re-sync after the xpHash fork?</h3>
+<p>No. The fork is in-place; existing chaindata remains valid. See <a href="mining-xphash-fork.html">xpHash Fork — Node Operators</a>.</p>
+<h3 id="how-are-network-upgrades-announced">How are network upgrades announced?</h3>
+<p>Upgrades activate at a <strong>deterministic block height</strong>, announced on the official channels — Telegram, <svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X,</span><span aria-hidden="true">,</span> Discord, and GitHub releases — and reflected in these docs. The Foundation has not published a fixed advance-notice period or upgrade calendar, so act on the announcement itself rather than an assumed notice window. See <a href="network-upgrades.html">Network Upgrades</a>.</p>
+<h2 id="security">Security</h2>
+<h3 id="has-xphere-been-audited">Has XPHERE been audited?</h3>
+<p>Yes. The Main Chain client (<code class="nw">xchain</code>, the Layer 1 protocol implementation in Golang) was audited by <strong>Hacken</strong> and completed on <strong>3 March 2025</strong>, with 3 findings. The record is published on Hacken&#x27;s own site at <a href="https://hacken.io/audits/xphere/" target="_blank" rel="noopener noreferrer">hacken.io/audits/xphere</a>, so it can be verified independently. See <a href="security.html#audits">Security → Audits</a> for scope and limitations.</p>
+<h3 id="how-do-i-report-a-vulnerability">How do I report a vulnerability?</h3>
+<p>Email <code class="nw">security@x-phere.com</code> with the subject <code class="nw">[SECURITY]</code>. Do <strong>not</strong> open a public GitHub issue or post publicly before a fix exists. See <a href="security.html">Security</a> for scope, what to include, and the list of verified official domains and contract addresses.</p>
+<h2 id="community">Community</h2>
+<ul>
+<li>Telegram: <a href="https://t.me/Xphere_official" target="_blank" rel="noopener noreferrer">t.me/Xphere_official</a></li>
+<li><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span> / Twitter: <a href="https://x.com/Xphere_official" target="_blank" rel="noopener noreferrer">x.com/Xphere_official</a></li>
+<li>Discord: <a href="https://discord.gg/xphere" target="_blank" rel="noopener noreferrer">discord.gg/xphere</a></li>
+<li>GitHub: <a href="https://github.com/xpherechain" target="_blank" rel="noopener noreferrer">github.com/xpherechain</a></li>
+</ul></div>
+    <nav class="dx-pager"><span></span><a class="nx" href="glossary.html"><small class="lab">Next</small><span class="pg-t"><animate-icons name="arrow-right" size="14"></animate-icons><span>Glossary</span></span></a></nav>
+  </main>
+  <aside class="dx-toc" id="dxToc">
+    <div class="dx-toc-bar"><button class="dx-dw" id="dxDw" type="button" aria-label="Menu" aria-controls="dxSide" aria-expanded="false"><animate-icons name="panel-left" size="16"></animate-icons></button><button class="dx-toc-t" id="dxTocT" type="button" aria-controls="toc" aria-expanded="false"><span>On this page</span><animate-icons name="chevron-down" size="14"></animate-icons></button></div>
+    <nav id="toc" data-lenis-prevent><i class="dx-toc-ind" aria-hidden="true"></i><a href="#general">General</a><a href="#what-is-xphere" class="sub">What is XPHERE?</a><a href="#is-xphere-evm-compatible" class="sub">Is XPHERE EVM-compatible?</a><a href="#what-is-the-native-token" class="sub">What is the native token?</a><a href="#what-are-the-chain-ids" class="sub">What are the Chain IDs?</a><a href="#does-xpscan-show-testnet" class="sub">Does XPScan show Testnet?</a><a href="#wallets">Wallets</a><a href="#which-wallets-support-xphere" class="sub">Which wallets support XPHERE?</a><a href="#how-do-i-get-testnet-tokens" class="sub">How do I get testnet tokens?</a><a href="#how-do-i-bridge-from-ethereum" class="sub">How do I bridge from Ethereum?</a><a href="#mining">Mining</a><a href="#what-hardware-do-i-need" class="sub">What hardware do I need?</a><a href="#whats-the-xphash-hard-fork" class="sub">What&#x27;s the xpHash hard fork?</a><a href="#how-are-rewards-calculated" class="sub">How are rewards calculated?</a><a href="#how-are-transaction-fees-split" class="sub">How are transaction fees split?</a><a href="#staking">Staking</a><a href="#where-do-i-stake-xp" class="sub">Where do I stake XP?</a><a href="#where-does-the-yield-come-from" class="sub">Where does the yield come from?</a><a href="#do-i-need-to-run-a-node-or-hold-35000000-xp" class="sub">Do I need to run a node or hold 35,000,000 XP?</a><a href="#what-does-it-cost-and-how-do-i-withdraw" class="sub">What does it cost, and how do I withdraw?</a><a href="#is-the-apr-guaranteed" class="sub">Is the APR guaranteed?</a><a href="#how-do-i-avoid-staking-scams" class="sub">How do I avoid staking scams?</a><a href="#union">Union</a><a href="#what-is-the-xphere-union" class="sub">What is the XPHERE Union?</a><a href="#how-do-i-join-the-union" class="sub">How do I join the Union?</a><a href="#how-many-union-members-are-there" class="sub">How many Union members are there?</a><a href="#development">Development</a><a href="#where-do-i-start-as-a-developer" class="sub">Where do I start as a developer?</a><a href="#does-hardhat-work" class="sub">Does Hardhat work?</a><a href="#is-there-a-public-rpc" class="sub">Is there a public RPC?</a><a href="#can-i-subscribe-to-events-via-websocket" class="sub">Can I subscribe to events via WebSocket?</a><a href="#ecosystem">Ecosystem</a><a href="#is-there-a-grant-program" class="sub">Is there a grant program?</a><a href="#nodes">Nodes</a><a href="#whats-the-difference-between-endpoint-node-validator-node-and-mining-node" class="sub">What&#x27;s the difference between Endpoint Node, Validator Node, and Mining Node?</a><a href="#do-i-need-to-re-sync-after-the-xphash-fork" class="sub">Do I need to re-sync after the xpHash fork?</a><a href="#how-are-network-upgrades-announced" class="sub">How are network upgrades announced?</a><a href="#security">Security</a><a href="#has-xphere-been-audited" class="sub">Has XPHERE been audited?</a><a href="#how-do-i-report-a-vulnerability" class="sub">How do I report a vulnerability?</a><a href="#community">Community</a></nav>
+  </aside>
+  <div class="dx-scrim" id="dxScrim" aria-hidden="true"></div>
+</div>
+
+<!-- @scripts -->
+<!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
+<script async src="../assets/vendor/animateicons-lucide.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/block-stream.js"></script>
+<script src="../assets/js/core.js"></script>
+<script defer src="../assets/js/ft-orbit.js"></script>
+<!-- /@scripts -->
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

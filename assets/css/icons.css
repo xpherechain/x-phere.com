@@ -1,0 +1,19 @@
+/* 11/27 icon pass — Lottie/icon sizing, placement and motion overrides for the 6 main pages.
+   Loaded after each page stylesheet. Owned by the icon pass; page styles stay in their own files.
+   Icons: one family, "XPHERE line" (_src/lottie_brand.py): ink outline + one red accent, 32-unit grid, --lw keeps ≈1.7 px. */
+
+/* the old LottieFiles flame was drawn at 1/14 scale and needed its stroke multiplied; the new flame is on the 32 grid like the rest */
+/* 11/27 Mello: the original LottieFiles flame is back (home.css keeps its ×14.286 stroke rule) */
+
+/* ---------- 11/27 designer picks: mixed system (Lottie N/O + AnimateIcons A + static glyphs) ----------
+   .lot.xg = an A/B slot (assets/lottie/xp-glyphs.js). It keeps the .lot class, so it inherits each page's slot size, --lw,
+   colour (--tx-2 → --tx on host hover) and theme exactly like its Lottie neighbours. The 24-unit glyph is drawn at the same
+   on-screen stroke as a 32-unit Lottie icon with that --lw: 24/32 = .75. --xk (per slot, markup) shrinks a glyph that reads
+   larger than its neighbours; the stroke is compensated so the line weight stays the same. */
+.ico-slot .lot.xg{display:flex;align-items:center;justify-content:center;line-height:0;--xk:1}
+.ico-slot .lot.xg animate-icons{display:flex!important;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;
+  color:inherit!important;transform:none!important;translate:none!important;transition:none}
+.ico-slot .lot.xg svg{display:block;flex:none;width:calc(100% * var(--xk))!important;height:calc(100% * var(--xk))!important;overflow:visible}
+.ico-slot .lot.xg svg,.ico-slot .lot.xg svg *{stroke-width:calc(var(--lw, 1.6) * .75 / var(--xk))!important}
+.ico-slot .lot.xg svg path,.ico-slot .lot.xg svg circle,.ico-slot .lot.xg svg rect,.ico-slot .lot.xg svg line,
+.ico-slot .lot.xg svg polyline,.ico-slot .lot.xg svg ellipse{stroke:currentColor}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contracts &amp; Verification | XPHERE Docs</title>
+<meta name="description" content="XP Union Vault contract addresses on XPHERE Mainnet (Chain ID 20250217): staking vault, reward distributor, WXP and timelock.">
+<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
+<!-- @head -->
+<!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
+     Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
+<link rel="canonical" href="https://x-phere.com/docs/staking-contracts.html">
+<meta property="og:url" content="https://x-phere.com/docs/staking-contracts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPHERE">
+<meta property="og:title" content="Contracts &amp; Verification | XPHERE Docs">
+<meta property="og:description" content="XP Union Vault contract addresses on XPHERE Mainnet (Chain ID 20250217): staking vault, reward distributor, WXP and timelock.">
+<meta name="twitter:title" content="Contracts &amp; Verification | XPHERE Docs">
+<meta name="twitter:description" content="XP Union Vault contract addresses on XPHERE Mainnet (Chain ID 20250217): staking vault, reward distributor, WXP and timelock.">
+<meta property="og:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPHERE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta name="theme-color" content="#f6f4f2">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/brand/favicon-ceramic-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<script>/* theme boot: ?theme= > saved choice > system; set before first paint (no flash) */
+(function(){var d=document.documentElement,t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')t=q;else t=localStorage.getItem('xp-theme');}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';/* 11/26 Mello: light is the default; ?theme= or the visitor's saved toggle still win */
+d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-m');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f6f4f2':'#0b0909';})();</script>
+<!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
+<script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
+if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="../assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
+<link rel="stylesheet" href="../assets/css/core.css">
+<noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body class="pg-docs dx-staking-contracts">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTJFG43B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- @header -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="../index.html" aria-label="XPHERE home"><img class="th-d" src="../assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="112" height="24"><img class="th-l" src="../assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="112" height="24"></a>
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../union.html">Union</a>
+      <a href="../stake.html">Stake</a>
+      <a href="../ecosystem.html">Ecosystem</a>
+      <div class="dd">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Develop <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="../grant.html">Grant</a>
+          <a href="https://github.com/xpherechain">GitHub</a>
+          <a href="../whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <div class="dd dd-com">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Community <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="https://x.com/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a>
+          <a href="https://t.me/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a>
+          <a href="https://discord.gg/xphere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a>
+        </div>
+      </div>
+      <div class="dd dd-docs">
+        <a class="dd-t on" href="../docs.html" aria-haspopup="true" aria-expanded="false">Docs <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></a>
+        <div class="dd-p">
+          <a class="di dd-all" href="../docs.html">All docs <animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+          <div class="dg"><span class="dh">Build</span><a class="di" href="developer-guide.html">Developer Guide</a><a class="di" href="references.html">References &amp; RPC</a><a class="di" href="testnet-faucet.html">Testnet Faucet</a></div>
+          <div class="dg"><span class="dh">Participate</span><a class="di" href="staking.html">Staking (Union Vault)</a><a class="di" href="mining.html">Mining</a><a class="di" href="nodes.html">Run a Node</a><a class="di" href="union-membership.html">Union Membership</a></div>
+          <div class="dg"><span class="dh">Ecosystem</span><a class="di" href="grant-program.html">Grant Program</a><a class="di" href="ecosystem-directory.html">Ecosystem Directory</a></div>
+          <div class="dg"><span class="dh">Resources</span><a class="di" href="faq.html">FAQ</a><a class="di" href="glossary.html">Glossary</a><a class="di" href="tokenomics.html">Tokenomics</a><a class="di" href="security.html">Security</a><a class="di" href="network-upgrades.html">Network Upgrades</a><a class="di" href="governance.html">Governance</a></div>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-end">
+      <button class="tt" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
+        <span class="tt-track" aria-hidden="true">
+          <svg class="tt-hint tt-hint-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.7 6.7l1.1 1.1M16.2 16.2l1.1 1.1M6.7 17.3l1.1-1.1M16.2 7.8l1.1-1.1"/></svg>
+          <svg class="tt-hint tt-hint-moon" viewBox="0 0 24 24"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.2 7.2 0 1 0 9.2 9.2z"/></svg>
+          <span class="tt-thumb">
+            <svg class="tt-orb" viewBox="0 0 24 24">
+              <defs><mask id="ttMask"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="19" cy="6" r="6.2" fill="#000"/></mask></defs>
+              <g class="tt-rays"><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g>
+              <circle class="tt-core" cx="12" cy="12" r="5.4" mask="url(#ttMask)"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<div class="dx-prog" aria-hidden="true"><i></i></div>
+<div class="dx" id="dx">
+  <aside class="dx-side" id="dxSide" data-lenis-prevent><div class="dx-side-in"><div class="dx-grp">Participate</div><nav aria-label="Docs" class="dx-nav"><div class="dx-sec open"><button class="dx-sec-t" type="button" aria-expanded="true" aria-controls="dxs1"><span>Staking (Union Vault)</span><animate-icons name="chevron-down" size="13"></animate-icons></button><div class="dx-sec-p" id="dxs1"><div class="dx-sec-in"><a href="staking.html">Overview</a><a href="staking-how-it-works.html">How It Works</a><a href="staking-user-guide.html">User Guide</a><a href="staking-fees-and-risks.html">Fees &amp; Risks</a><a href="staking-for-partners.html">For Partners</a><a class="on" aria-current="page" href="staking-contracts.html">Contracts &amp; Verification</a><a href="staking-faq.html">FAQ</a></div></div></div><div class="dx-sec"><button class="dx-sec-t" type="button" aria-expanded="false" aria-controls="dxs2"><span>Mining</span><animate-icons name="chevron-down" size="13"></animate-icons></button><div class="dx-sec-p" id="dxs2"><div class="dx-sec-in"><a href="mining.html">Introduction</a><a href="mining-requirements.html">System Requirements</a><a href="mining-getting-started.html">Getting Started</a><a href="mining-rewards.html">Mining Rewards</a><a href="mining-xphash-fork.html">xpHash Hard Fork</a></div></div></div><div class="dx-sec"><button class="dx-sec-t" type="button" aria-expanded="false" aria-controls="dxs3"><span>Run a Node</span><animate-icons name="chevron-down" size="13"></animate-icons></button><div class="dx-sec-p" id="dxs3"><div class="dx-sec-in"><a href="nodes.html">Node Guide</a><a href="nodes-endpoint-node.html">XPHERE Endpoint Node</a><a href="nodes-requirements.html">System Requirements</a><a href="nodes-install-xen.html">XEN Install Guide</a><a href="nodes-xen-cli.html">XEN CLI Commands</a><a href="nodes-json-rpc.html">Node JSON-RPC Setup</a><a href="nodes-snapshots.html">Use Chaindata Snapshots</a><a href="nodes-validator-node.html">Validator Node</a><a href="nodes-downloads.html">XEN Package Downloads</a></div></div></div><div class="dx-sec"><button class="dx-sec-t" type="button" aria-expanded="false" aria-controls="dxs4"><span>Union Membership</span><animate-icons name="chevron-down" size="13"></animate-icons></button><div class="dx-sec-p" id="dxs4"><div class="dx-sec-in"><a href="union-membership.html">XPHERE Union</a><a href="union-members.html">Members</a></div></div></div></nav></div></aside>
+  <main id="main" class="dx-main">
+    <div class="dx-crumb"><span>Docs</span><i aria-hidden="true">/</i><span>Participate</span><i aria-hidden="true">/</i><span>Staking (Union Vault)</span></div>
+    <h1 class="dx-h1">Contracts &amp; Verification</h1>
+    <div class="dx-doc prose">
+<h2 id="mainnet-addresses">Mainnet Addresses</h2>
+<p>XPHERE Mainnet — Chain ID <code class="nw">20250217</code>.</p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Contract</th><th>Address</th></tr></thead><tbody><tr><td><strong>XPStakingVault</strong></td><td><code>0xaE4435bB474716E130be2aC8e6C244f171451064</code></td></tr><tr><td><strong>RewardDistributor</strong></td><td><code>0x24C5912B63a8B41DA80EBDC2115949fcbb41Fddf</code></td></tr><tr><td><strong>WXP</strong></td><td><code>0x780E8c0443F6d702De0c72650648C7CAA591e8f0</code></td></tr><tr><td><strong>Timelock (48 h)</strong></td><td><code>0x0737B4EEB4dA0920cE7CeE2D1eF64E0f57211F4E</code></td></tr><tr><td><strong>Burn address</strong></td><td><code>0x000000000000000000000000000000000000dEaD</code></td></tr></tbody></table></div></div>
+<div class="callout warn"><div class="callout-t"><animate-icons name="triangle-alert" size="13"></animate-icons><span>Always verify the address</span></div><div class="callout-b"><p>Confirm addresses against this page or the official portal <strong>before</strong> you interact with a contract. Never trust an address pasted in a DM, a comment, or an unofficial site.</p></div></div>
+<h2 id="what-you-can-verify">What You Can Verify</h2>
+<h3 id="live-state--statushtml">Live state — <a href="https://stake.x-phere.com/status.html" target="_blank" rel="noopener noreferrer"><code class="nw">/status.html</code></a></h3>
+<p>Anyone can check, in real time and directly against the chain:</p>
+<ul>
+<li><strong>Solvency</strong> — that vault holdings cover its obligations (holdings ≥ liabilities)</li>
+<li><strong>Governance</strong> — the timelock that controls parameter changes</li>
+<li><strong>Parameters</strong> — cap, settlement epoch, distribution split, and cooldown</li>
+</ul>
+<h3 id="burn-record--burnhtml">Burn record — <a href="https://stake.x-phere.com/burn.html" target="_blank" rel="noopener noreferrer"><code class="nw">/burn.html</code></a></h3>
+<p>Every burn is a transfer to <code class="nw">0x…dEaD</code>, permanent and publicly auditable. The burn page publishes the record; the burn address balance is independently checkable on <a href="https://xpscan.io" target="_blank" rel="noopener noreferrer">XPScan</a> or the <a href="https://xp.tamsa.io" target="_blank" rel="noopener noreferrer">Tamsa Explorer</a>.</p>
+<h3 id="partner-attribution--partnershtml">Partner attribution — <a href="https://stake.x-phere.com/partners.html" target="_blank" rel="noopener noreferrer"><code class="nw">/partners.html</code></a></h3>
+<p>Attribution totals are readable from the contracts themselves (<code class="nw">partnerTVL</code>, and the indexed <code class="nw">partnerId</code> on <code class="nw">Deposited</code> events). See <a href="staking-for-partners.html">For Partners</a>.</p>
+<h2 id="change-control">Change Control</h2>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Property</th><th>Guarantee</th></tr></thead><tbody><tr><td>Contract logic</td><td><strong>Not upgradeable</strong> — no proxy sits in front of the vault</td></tr><tr><td>Operational parameters</td><td>Change <strong>only through the 48-hour timelock</strong>, visible on-chain before taking effect</td></tr><tr><td>Cap increases</td><td>Applied <strong>in stages</strong> through that same timelock</td></tr></tbody></table></div></div>
+<p>Because there is no proxy, the code deployed at the addresses above is the code that runs. The 48 hours in the table is the minimum delay the Timelock contract itself reports on-chain — see <a href="#checking-the-timelock-delay">Checking the timelock delay</a> to read it back yourself.</p>
+<h2 id="reading-the-contracts-directly">Reading the Contracts Directly</h2>
+<p>Any EVM tool works. Point it at a mainnet RPC endpoint from <a href="public-endpoints.html">Public RPC Endpoints</a>, for example:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token comment"># Native XP balance of the burn address</span><br></div><div class="ln"><span class="token plain">curl <span class="token flag">-X</span> POST https://rpc.x-phere.com \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">-H</span> <span class="token string">"Content-Type: application/json"</span> \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">--data</span> <span class="token string">'{"jsonrpc":"2.0","method":"eth_getBalance","params":["0x000000000000000000000000000000000000dEaD","latest"],"id":1}'</span></span><br></div></code></pre></div>
+<h3 id="checking-the-timelock-delay">Checking the timelock delay</h3>
+<p>The timelock&#x27;s minimum delay is a public read — <code class="nw">getMinDelay()</code>, selector <code class="nw">0xf27a0c92</code>:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token comment"># Minimum delay enforced by the Timelock</span><br></div><div class="ln"><span class="token plain">curl <span class="token flag">-X</span> POST https://rpc.x-phere.com \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">-H</span> <span class="token string">"Content-Type: application/json"</span> \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">--data</span> <span class="token string">'{"jsonrpc":"2.0","method":"eth_call","params":[{"to":"0x0737B4EEB4dA0920cE7CeE2D1eF64E0f57211F4E","data":"0xf27a0c92"},"latest"],"id":1}'</span></span><br></div></code></pre></div>
+<p>That returns one 32-byte word, <code class="nw">0x…02a300</code> — <code class="nw">0x2a300</code> decodes to <strong>172,800 seconds, or 48 hours</strong>, the delay stated under <a href="#change-control">Change Control</a>.</p>
+<p>See the <a href="json-rpc.html">JSON-RPC Reference</a> for the full method list.</p>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="staking-how-it-works.html">How It Works</a></li>
+<li><a href="staking-fees-and-risks.html">Fees &amp; Risks</a></li>
+<li><a href="staking-for-partners.html">For Partners</a></li>
+</ul></div>
+    <nav class="dx-pager"><a class="pv" href="staking-for-partners.html"><small class="lab">Previous</small><span class="pg-t"><animate-icons name="arrow-left" size="14"></animate-icons><span>For Partners</span></span></a><a class="nx" href="staking-faq.html"><small class="lab">Next</small><span class="pg-t"><animate-icons name="arrow-right" size="14"></animate-icons><span>FAQ</span></span></a></nav>
+  </main>
+  <aside class="dx-toc" id="dxToc">
+    <div class="dx-toc-bar"><button class="dx-dw" id="dxDw" type="button" aria-label="Menu" aria-controls="dxSide" aria-expanded="false"><animate-icons name="panel-left" size="16"></animate-icons></button><button class="dx-toc-t" id="dxTocT" type="button" aria-controls="toc" aria-expanded="false"><span>On this page</span><animate-icons name="chevron-down" size="14"></animate-icons></button></div>
+    <nav id="toc" data-lenis-prevent><i class="dx-toc-ind" aria-hidden="true"></i><a href="#mainnet-addresses">Mainnet Addresses</a><a href="#what-you-can-verify">What You Can Verify</a><a href="#live-state--statushtml" class="sub">Live state — /status.html</a><a href="#burn-record--burnhtml" class="sub">Burn record — /burn.html</a><a href="#partner-attribution--partnershtml" class="sub">Partner attribution — /partners.html</a><a href="#change-control">Change Control</a><a href="#reading-the-contracts-directly">Reading the Contracts Directly</a><a href="#checking-the-timelock-delay" class="sub">Checking the timelock delay</a><a href="#see-also">See Also</a></nav>
+  </aside>
+  <div class="dx-scrim" id="dxScrim" aria-hidden="true"></div>
+</div>
+
+<!-- @scripts -->
+<!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
+<script async src="../assets/vendor/animateicons-lucide.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/block-stream.js"></script>
+<script src="../assets/js/core.js"></script>
+<script defer src="../assets/js/ft-orbit.js"></script>
+<!-- /@scripts -->
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

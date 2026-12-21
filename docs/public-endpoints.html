@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public JSON-RPC Endpoints | XPHERE Docs</title>
+<meta name="description" content="Public JSON-RPC endpoints for reading the XPHERE chain and sending transactions without running a node of your own.">
+<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
+<!-- @head -->
+<!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
+     Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
+<link rel="canonical" href="https://x-phere.com/docs/public-endpoints.html">
+<meta property="og:url" content="https://x-phere.com/docs/public-endpoints.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPHERE">
+<meta property="og:title" content="Public JSON-RPC Endpoints | XPHERE Docs">
+<meta property="og:description" content="Public JSON-RPC endpoints for reading the XPHERE chain and sending transactions without running a node of your own.">
+<meta name="twitter:title" content="Public JSON-RPC Endpoints | XPHERE Docs">
+<meta name="twitter:description" content="Public JSON-RPC endpoints for reading the XPHERE chain and sending transactions without running a node of your own.">
+<meta property="og:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPHERE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta name="theme-color" content="#f6f4f2">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/brand/favicon-ceramic-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<script>/* theme boot: ?theme= > saved choice > system; set before first paint (no flash) */
+(function(){var d=document.documentElement,t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')t=q;else t=localStorage.getItem('xp-theme');}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';/* 11/26 Mello: light is the default; ?theme= or the visitor's saved toggle still win */
+d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-m');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f6f4f2':'#0b0909';})();</script>
+<!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
+<script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
+if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="../assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
+<link rel="stylesheet" href="../assets/css/core.css">
+<noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body class="pg-docs dx-public-endpoints">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTJFG43B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- @header -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="../index.html" aria-label="XPHERE home"><img class="th-d" src="../assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="112" height="24"><img class="th-l" src="../assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="112" height="24"></a>
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../union.html">Union</a>
+      <a href="../stake.html">Stake</a>
+      <a href="../ecosystem.html">Ecosystem</a>
+      <div class="dd">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Develop <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="../grant.html">Grant</a>
+          <a href="https://github.com/xpherechain">GitHub</a>
+          <a href="../whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <div class="dd dd-com">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Community <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="https://x.com/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a>
+          <a href="https://t.me/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a>
+          <a href="https://discord.gg/xphere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a>
+        </div>
+      </div>
+      <div class="dd dd-docs">
+        <a class="dd-t on" href="../docs.html" aria-haspopup="true" aria-expanded="false">Docs <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></a>
+        <div class="dd-p">
+          <a class="di dd-all" href="../docs.html">All docs <animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+          <div class="dg"><span class="dh">Build</span><a class="di" href="developer-guide.html">Developer Guide</a><a class="di" href="references.html">References &amp; RPC</a><a class="di" href="testnet-faucet.html">Testnet Faucet</a></div>
+          <div class="dg"><span class="dh">Participate</span><a class="di" href="staking.html">Staking (Union Vault)</a><a class="di" href="mining.html">Mining</a><a class="di" href="nodes.html">Run a Node</a><a class="di" href="union-membership.html">Union Membership</a></div>
+          <div class="dg"><span class="dh">Ecosystem</span><a class="di" href="grant-program.html">Grant Program</a><a class="di" href="ecosystem-directory.html">Ecosystem Directory</a></div>
+          <div class="dg"><span class="dh">Resources</span><a class="di" href="faq.html">FAQ</a><a class="di" href="glossary.html">Glossary</a><a class="di" href="tokenomics.html">Tokenomics</a><a class="di" href="security.html">Security</a><a class="di" href="network-upgrades.html">Network Upgrades</a><a class="di" href="governance.html">Governance</a></div>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-end">
+      <button class="tt" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
+        <span class="tt-track" aria-hidden="true">
+          <svg class="tt-hint tt-hint-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.7 6.7l1.1 1.1M16.2 16.2l1.1 1.1M6.7 17.3l1.1-1.1M16.2 7.8l1.1-1.1"/></svg>
+          <svg class="tt-hint tt-hint-moon" viewBox="0 0 24 24"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.2 7.2 0 1 0 9.2 9.2z"/></svg>
+          <span class="tt-thumb">
+            <svg class="tt-orb" viewBox="0 0 24 24">
+              <defs><mask id="ttMask"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="19" cy="6" r="6.2" fill="#000"/></mask></defs>
+              <g class="tt-rays"><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g>
+              <circle class="tt-core" cx="12" cy="12" r="5.4" mask="url(#ttMask)"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<div class="dx-prog" aria-hidden="true"><i></i></div>
+<div class="dx" id="dx">
+  <aside class="dx-side" id="dxSide" data-lenis-prevent><div class="dx-side-in"><div class="dx-grp">Build</div><nav aria-label="Docs" class="dx-nav"><div class="dx-sec"><button class="dx-sec-t" type="button" aria-expanded="false" aria-controls="dxs1"><span>Developer Guide</span><animate-icons name="chevron-down" size="13"></animate-icons></button><div class="dx-sec-p" id="dxs1"><div class="dx-sec-in"><a href="developer-guide.html">Developer Quickstart</a><a href="wallet-setup.html">Wallet Setup</a><a href="smart-contracts.html">Smart Contracts</a><a href="token-standards.html">Token Standards</a><a href="evm-compatibility.html">EVM Compatibility</a></div></div></div><div class="dx-sec open"><button class="dx-sec-t" type="button" aria-expanded="true" aria-controls="dxs2"><span>References &amp; RPC</span><animate-icons name="chevron-down" size="13"></animate-icons></button><div class="dx-sec-p" id="dxs2"><div class="dx-sec-in"><a href="references.html">References</a><a href="network-info.html">Network Information</a><a href="gas-and-fees.html">Gas and Transaction Fees</a><a class="on" aria-current="page" href="public-endpoints.html">Public JSON-RPC Endpoints</a><a href="javascript-api.html">JavaScript API libraries</a><a href="json-rpc.html">JSON-RPC API</a><a href="xphere-rpc.html">XPHERE-Specific JSON-RPC</a><a href="explorer-api.html">Explorer API</a></div></div></div><a class="dx-top" href="testnet-faucet.html">Testnet Faucet</a></nav></div></aside>
+  <main id="main" class="dx-main">
+    <div class="dx-crumb"><span>Docs</span><i aria-hidden="true">/</i><span>Build</span><i aria-hidden="true">/</i><span>References &amp; RPC</span></div>
+    <h1 class="dx-h1">Public JSON-RPC Endpoints</h1>
+    <div class="dx-doc prose"><p>Public JSON-RPC endpoints let you read the chain and send transactions without running a node of
+your own. They are the fastest way to start, and for many applications they are enough permanently.</p>
+<p>Running your own <a href="nodes-endpoint-node.html">Endpoint Node</a> buys you a dedicated rate limit,
+access to namespaces the public endpoints do not serve, and independence from a third party — at the
+cost of storage, bandwidth, and the operational time to keep it healthy.</p>
+<h2 id="considerations">Considerations</h2>
+<ul>
+<li>Node providers are not liable for any damages or losses resulting from traffic or interactions with the nodes.</li>
+<li>High traffic concentration on certain nodes may lead to service delays.</li>
+<li>To prevent excessive requests, rate limits may be applied on a per-node basis and are subject to change without prior notice.</li>
+</ul>
+<h2 id="public-json-rpc-endpoints">Public JSON-RPC Endpoints</h2>
+<p>Below is a list of network domains offered by XPHERE’s public node providers.</p>
+<p>The namespace column in the tables below is what each endpoint reports for <code class="nw">rpc_modules</code>. You can reproduce it against any endpoint:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">curl <span class="token flag">-s</span> <span class="token flag">-X</span> POST &lt;ENDPOINT&gt; \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">-H</span> <span class="token string">"Content-Type: application/json"</span> \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">--data</span> <span class="token string">'{"jsonrpc":"2.0","method":"rpc_modules","params":[],"id":1}'</span></span><br></div></code></pre></div>
+<h3 id="mainnet-public-json-rpc-endpoints--chain-id-20250217-0x134fe69">Mainnet Public JSON-RPC Endpoints — Chain ID <span class="cpw"><code class="nw">20250217</code><button class="cp cp-in" type="button" data-cp="20250217" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span> (<span class="cpw"><code class="nw">0x134fe69</code><button class="cp cp-in" type="button" data-cp="0x134fe69" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span>)</h3>
+<p>Please note that these endpoints are provided to the community for testing and development purposes. As uptime and stability cannot be guaranteed, they should not be used for commercial purposes.</p>
+<p><strong>HTTPS</strong></p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Service Provider</th><th>Endpoints</th><th>Namespaces (<code class="nw">rpc_modules</code>)</th><th>Type</th></tr></thead><tbody><tr><td>XPHERE Foundation</td><td><span class="cpw"><code class="nw">https://rpc.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://rpc.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span> (load balanced, use this)<br><span class="cpw"><code class="nw">https://en-hkg.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://en-hkg.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span><br><span class="cpw"><code class="nw">https://en-bkk.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://en-bkk.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td><code class="nw">eth</code>, <code class="nw">net</code>, <code class="nw">rpc</code>, <code class="nw">xp</code></td><td>Full</td></tr><tr><td>Ankr</td><td><span class="cpw"><code>https://rpc.ankr.com/xphere_mainnet</code><button class="cp cp-in" type="button" data-cp="https://rpc.ankr.com/xphere_mainnet" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td><code class="nw">eth</code>, <code class="nw">net</code>, <code class="nw">rpc</code>, <code class="nw">xp</code>, plus <code class="nw">admin</code>, <code class="nw">debug</code>, <code class="nw">personal</code>, <code class="nw">txpool</code>, <code class="nw">web3</code> advertised but partly disabled — see the caveats below</td><td>Full</td></tr></tbody></table></div></div>
+<p><strong>WebSocket</strong></p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Service Provider</th><th>Endpoints</th><th>Namespaces (<code class="nw">rpc_modules</code>)</th><th>Type</th></tr></thead><tbody><tr><td>XPHERE Foundation</td><td><span class="cpw"><code class="nw">wss://rpc.x-phere.com/ws</code><button class="cp cp-in" type="button" data-cp="wss://rpc.x-phere.com/ws" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span> (load balanced, use this)<br><span class="cpw"><code>wss://en-hkg.x-phere.com/ws</code><button class="cp cp-in" type="button" data-cp="wss://en-hkg.x-phere.com/ws" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span><br><span class="cpw"><code>wss://en-bkk.x-phere.com/ws</code><button class="cp cp-in" type="button" data-cp="wss://en-bkk.x-phere.com/ws" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td><code class="nw">eth</code>, <code class="nw">net</code>, <code class="nw">rpc</code>, <code class="nw">xp</code></td><td>Full</td></tr></tbody></table></div></div>
+<h3 id="testnet-public-json-rpc-endpoints--chain-id-1998991-0x1e808f">Testnet Public JSON-RPC Endpoints — Chain ID <span class="cpw"><code class="nw">1998991</code><button class="cp cp-in" type="button" data-cp="1998991" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span> (<span class="cpw"><code class="nw">0x1e808f</code><button class="cp cp-in" type="button" data-cp="0x1e808f" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span>)</h3>
+<p>The Testnet native token is <strong>XPT</strong>, not XP. Fund an address from the <a href="testnet-faucet.html">Faucet</a> and read the result on <a href="https://xpt.tamsa.io" target="_blank" rel="noopener noreferrer">xpt.tamsa.io</a>.</p>
+<p><strong>HTTPS</strong></p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Service Provider</th><th>Endpoints</th><th>Namespaces (<code class="nw">rpc_modules</code>)</th><th>Type</th></tr></thead><tbody><tr><td>XPHERE Foundation</td><td><span class="cpw"><code>https://testnet.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://testnet.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td><code class="nw">eth</code>, <code class="nw">net</code>, <code class="nw">rpc</code>, <code class="nw">xp</code>, <code class="nw">debug</code></td><td>Full</td></tr><tr><td>Ankr</td><td><span class="cpw"><code>https://rpc.ankr.com/xphere_testnet</code><button class="cp cp-in" type="button" data-cp="https://rpc.ankr.com/xphere_testnet" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td><code class="nw">eth</code>, <code class="nw">net</code>, <code class="nw">rpc</code>, <code class="nw">xp</code>, plus <code class="nw">admin</code>, <code class="nw">debug</code>, <code class="nw">personal</code>, <code class="nw">txpool</code>, <code class="nw">web3</code> advertised but partly disabled — see the caveats below</td><td>Full</td></tr></tbody></table></div></div>
+<p><strong>WebSocket</strong></p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Service Provider</th><th>Endpoints</th><th>Namespaces (<code class="nw">rpc_modules</code>)</th><th>Type</th></tr></thead><tbody><tr><td>XPHERE Foundation</td><td><span class="cpw"><code>wss://testnet.x-phere.com/ws/</code><button class="cp cp-in" type="button" data-cp="wss://testnet.x-phere.com/ws/" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td><code class="nw">eth</code>, <code class="nw">net</code>, <code class="nw">rpc</code>, <code class="nw">web3</code></td><td>Full</td></tr></tbody></table></div></div>
+<div class="callout note"><div class="callout-t"><animate-icons name="info" size="13"></animate-icons><span>Two Testnet WebSocket differences from Mainnet</span></div><div class="callout-b"><ul>
+<li><strong>Trailing slash.</strong> <span class="cpw"><code>wss://testnet.x-phere.com/ws</code><button class="cp cp-in" type="button" data-cp="wss://testnet.x-phere.com/ws" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span> answers <code class="nw">301 Moved Permanently</code> to <code class="nw">/ws/</code>. Clients that do not follow redirects during the handshake must use <code class="nw">/ws/</code>. Mainnet upgrades at <code class="nw">/ws</code> directly.</li>
+<li><strong>No <code class="nw">xp</code> namespace over WebSocket.</strong> The Testnet WebSocket endpoint reports <code class="nw">eth</code>, <code class="nw">net</code>, <code class="nw">rpc</code>, <code class="nw">web3</code>, and <code class="nw">xp_blockNumber</code> there returns <code class="nw">-32601</code>. Use <span class="cpw"><code>https://testnet.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://testnet.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span> over HTTPS for <code class="nw">xp_*</code> calls. <code class="nw">eth_subscribe</code> works on both networks&#x27; WebSocket endpoints.</li>
+</ul></div></div>
+<h2 id="rpc-service-providers">RPC Service Providers</h2>
+<p>Below is a list of XPHERE&#x27;s Public Node Providers.</p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Provider</th><th>Mainnet</th><th>Testnet</th><th>Notes</th></tr></thead><tbody><tr><td>XPHERE Foundation</td><td><span class="cpw"><code class="nw">https://rpc.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://rpc.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span>, <span class="cpw"><code class="nw">https://en-hkg.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://en-hkg.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span>, <span class="cpw"><code class="nw">https://en-bkk.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://en-bkk.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td><span class="cpw"><code>https://testnet.x-phere.com</code><button class="cp cp-in" type="button" data-cp="https://testnet.x-phere.com" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td>Operated by the Foundation, rate-limited</td></tr><tr><td><a class="lk" href="https://www.ankr.com/rpc/xphere/" target="_blank" rel="noopener noreferrer">Ankr<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td><td><span class="cpw"><code>https://rpc.ankr.com/xphere_mainnet</code><button class="cp cp-in" type="button" data-cp="https://rpc.ankr.com/xphere_mainnet" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td><span class="cpw"><code>https://rpc.ankr.com/xphere_testnet</code><button class="cp cp-in" type="button" data-cp="https://rpc.ankr.com/xphere_testnet" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span></td><td>Global infrastructure provider; XPHERE is listed in Ankr&#x27;s public chain directory. Ankr also operates a <a href="union-membership.html">Union</a> validator slot on XPHERE.</td></tr></tbody></table></div></div>
+<h3 id="ankr">Ankr</h3>
+<p>XPHERE is available in <a href="https://www.ankr.com/rpc/xphere/" target="_blank" rel="noopener noreferrer">Ankr&#x27;s public RPC directory</a> alongside
+80+ other networks, with <strong>both Mainnet and Testnet endpoints served from Ankr&#x27;s global
+infrastructure</strong> — no signup or API key required to start.</p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>What it gives you</th><th>Detail</th></tr></thead><tbody><tr><td>Both environments</td><td><code class="nw">xphere_mainnet</code> (Chain ID <span class="cpw"><code class="nw">20250217</code><button class="cp cp-in" type="button" data-cp="20250217" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span>, native <code class="nw">XP</code>) and <code class="nw">xphere_testnet</code> (Chain ID <span class="cpw"><code class="nw">1998991</code><button class="cp cp-in" type="button" data-cp="1998991" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span>, native <code class="nw">XPT</code>) — <code class="nw">eth_chainId</code> returns <span class="cpw"><code class="nw">0x134fe69</code><button class="cp cp-in" type="button" data-cp="0x134fe69" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span> and <span class="cpw"><code class="nw">0x1e808f</code><button class="cp cp-in" type="button" data-cp="0x1e808f" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="12"></animate-icons></button></span> respectively</td></tr><tr><td>Geographic reach</td><td>Requests are served from Ankr&#x27;s global edge network rather than a single region</td></tr><tr><td>Standard EVM surface</td><td>The methods dApps rely on — <code class="nw">eth_call</code>, <code class="nw">eth_getLogs</code>, <code class="nw">eth_gasPrice</code>, <code class="nw">eth_getBlockByNumber</code>, <code class="nw">eth_sendRawTransaction</code> — work as on any EVM chain</td></tr><tr><td>The <code class="nw">xp_*</code> namespace</td><td>Available on both Ankr endpoints — <code class="nw">xp_blockNumber</code> returns a height on <code class="nw">xphere_mainnet</code> and <code class="nw">xphere_testnet</code> alike</td></tr><tr><td>A second opinion</td><td>An independently operated endpoint to fail over to when a Foundation endpoint is unreachable</td></tr></tbody></table></div></div>
+<p>Ankr also operates a <strong>Union validator</strong> slot on XPHERE, staking 35,000,000 XP and taking its turn
+proposing Main Chain blocks (see <a href="union-members.html">Union Members</a>).</p>
+<div class="callout note"><div class="callout-t"><animate-icons name="info" size="13"></animate-icons><span>What to know before relying on it</span></div><div class="callout-b"><ul>
+<li><code class="nw">rpc_modules</code> on Ankr advertises <code class="nw">admin</code>, <code class="nw">debug</code>, <code class="nw">personal</code>, <code class="nw">txpool</code>, and <code class="nw">web3</code>, but the
+methods behind them are gated on the public tier. <code class="nw">eth_newFilter</code> and <code class="nw">personal_listAccounts</code>
+both return <code class="nw">-32075 Method disabled</code> on <code class="nw">xphere_testnet</code>. If your indexer needs filters or
+<code class="nw">debug_*</code>, use a Foundation endpoint or <a href="nodes-install-xen.html">run your own node</a>.</li>
+<li>Historical <strong>state</strong> queries against very old blocks are not served (this applies to the
+Foundation&#x27;s public endpoints as well). Recent state, and full block/transaction/log history,
+are available.</li>
+<li>Ankr applies its own rate limits to the public tier, independent of the Foundation&#x27;s.</li>
+</ul></div></div>
+<p>Community providers who would like their public endpoint referenced here can contact the Foundation at <strong><a href="mailto:contact@x-phere.com" target="_blank" rel="noopener noreferrer">contact@x-phere.com</a></strong>.</p>
+<h2 id="running-your-own-rpc">Running Your Own RPC</h2>
+<p>For production workloads (dApps with &gt; 1k DAU, indexers, bots), run a dedicated <a href="nodes-install-xen.html">Endpoint Node</a>. Public endpoints are best-effort.</p>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="network-info.html">Network Info</a> — Chain IDs, native symbols, explorers</li>
+<li><a href="testnet-faucet.html">Testnet Faucet</a> — 10 XPT per address per 24 h</li>
+<li><a href="json-rpc.html">JSON-RPC Reference</a></li>
+<li><a href="xphere-rpc.html">XPHERE-Specific RPC</a></li>
+</ul></div>
+    <nav class="dx-pager"><a class="pv" href="gas-and-fees.html"><small class="lab">Previous</small><span class="pg-t"><animate-icons name="arrow-left" size="14"></animate-icons><span>Gas and Transaction Fees</span></span></a><a class="nx" href="javascript-api.html"><small class="lab">Next</small><span class="pg-t"><animate-icons name="arrow-right" size="14"></animate-icons><span>JavaScript API libraries</span></span></a></nav>
+  </main>
+  <aside class="dx-toc" id="dxToc">
+    <div class="dx-toc-bar"><button class="dx-dw" id="dxDw" type="button" aria-label="Menu" aria-controls="dxSide" aria-expanded="false"><animate-icons name="panel-left" size="16"></animate-icons></button><button class="dx-toc-t" id="dxTocT" type="button" aria-controls="toc" aria-expanded="false"><span>On this page</span><animate-icons name="chevron-down" size="14"></animate-icons></button></div>
+    <nav id="toc" data-lenis-prevent><i class="dx-toc-ind" aria-hidden="true"></i><a href="#considerations">Considerations</a><a href="#public-json-rpc-endpoints">Public JSON-RPC Endpoints</a><a href="#mainnet-public-json-rpc-endpoints--chain-id-20250217-0x134fe69" class="sub">Mainnet Public JSON-RPC Endpoints — Chain ID 20250217 (0x134fe69)</a><a href="#testnet-public-json-rpc-endpoints--chain-id-1998991-0x1e808f" class="sub">Testnet Public JSON-RPC Endpoints — Chain ID 1998991 (0x1e808f)</a><a href="#rpc-service-providers">RPC Service Providers</a><a href="#ankr" class="sub">Ankr</a><a href="#running-your-own-rpc">Running Your Own RPC</a><a href="#see-also">See Also</a></nav>
+  </aside>
+  <div class="dx-scrim" id="dxScrim" aria-hidden="true"></div>
+</div>
+
+<!-- @scripts -->
+<!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
+<script async src="../assets/vendor/animateicons-lucide.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/block-stream.js"></script>
+<script src="../assets/js/core.js"></script>
+<script defer src="../assets/js/ft-orbit.js"></script>
+<!-- /@scripts -->
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosystem Directory | XPHERE Docs</title>
+<meta name="description" content="Projects, infrastructure and services that operate on or serve the XPHERE network: explorers, wallets, staking, RPC infrastructure and applications.">
+<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
+<!-- @head -->
+<!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
+     Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
+<link rel="canonical" href="https://x-phere.com/docs/ecosystem-directory.html">
+<meta property="og:url" content="https://x-phere.com/docs/ecosystem-directory.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPHERE">
+<meta property="og:title" content="Ecosystem Directory | XPHERE Docs">
+<meta property="og:description" content="Projects, infrastructure and services that operate on or serve the XPHERE network: explorers, wallets, staking, RPC infrastructure and applications.">
+<meta name="twitter:title" content="Ecosystem Directory | XPHERE Docs">
+<meta name="twitter:description" content="Projects, infrastructure and services that operate on or serve the XPHERE network: explorers, wallets, staking, RPC infrastructure and applications.">
+<meta property="og:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPHERE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta name="theme-color" content="#f6f4f2">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/brand/favicon-ceramic-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<script>/* theme boot: ?theme= > saved choice > system; set before first paint (no flash) */
+(function(){var d=document.documentElement,t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')t=q;else t=localStorage.getItem('xp-theme');}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';/* 11/26 Mello: light is the default; ?theme= or the visitor's saved toggle still win */
+d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-m');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f6f4f2':'#0b0909';})();</script>
+<!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
+<script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
+if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="../assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
+<link rel="stylesheet" href="../assets/css/core.css">
+<noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body class="pg-docs dx-ecosystem-directory">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTJFG43B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- @header -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="../index.html" aria-label="XPHERE home"><img class="th-d" src="../assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="112" height="24"><img class="th-l" src="../assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="112" height="24"></a>
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../union.html">Union</a>
+      <a href="../stake.html">Stake</a>
+      <a href="../ecosystem.html">Ecosystem</a>
+      <div class="dd">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Develop <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="../grant.html">Grant</a>
+          <a href="https://github.com/xpherechain">GitHub</a>
+          <a href="../whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <div class="dd dd-com">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Community <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="https://x.com/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a>
+          <a href="https://t.me/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a>
+          <a href="https://discord.gg/xphere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a>
+        </div>
+      </div>
+      <div class="dd dd-docs">
+        <a class="dd-t on" href="../docs.html" aria-haspopup="true" aria-expanded="false">Docs <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></a>
+        <div class="dd-p">
+          <a class="di dd-all" href="../docs.html">All docs <animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+          <div class="dg"><span class="dh">Build</span><a class="di" href="developer-guide.html">Developer Guide</a><a class="di" href="references.html">References &amp; RPC</a><a class="di" href="testnet-faucet.html">Testnet Faucet</a></div>
+          <div class="dg"><span class="dh">Participate</span><a class="di" href="staking.html">Staking (Union Vault)</a><a class="di" href="mining.html">Mining</a><a class="di" href="nodes.html">Run a Node</a><a class="di" href="union-membership.html">Union Membership</a></div>
+          <div class="dg"><span class="dh">Ecosystem</span><a class="di" href="grant-program.html">Grant Program</a><a class="di" href="ecosystem-directory.html" aria-current="page">Ecosystem Directory</a></div>
+          <div class="dg"><span class="dh">Resources</span><a class="di" href="faq.html">FAQ</a><a class="di" href="glossary.html">Glossary</a><a class="di" href="tokenomics.html">Tokenomics</a><a class="di" href="security.html">Security</a><a class="di" href="network-upgrades.html">Network Upgrades</a><a class="di" href="governance.html">Governance</a></div>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-end">
+      <button class="tt" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
+        <span class="tt-track" aria-hidden="true">
+          <svg class="tt-hint tt-hint-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.7 6.7l1.1 1.1M16.2 16.2l1.1 1.1M6.7 17.3l1.1-1.1M16.2 7.8l1.1-1.1"/></svg>
+          <svg class="tt-hint tt-hint-moon" viewBox="0 0 24 24"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.2 7.2 0 1 0 9.2 9.2z"/></svg>
+          <span class="tt-thumb">
+            <svg class="tt-orb" viewBox="0 0 24 24">
+              <defs><mask id="ttMask"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="19" cy="6" r="6.2" fill="#000"/></mask></defs>
+              <g class="tt-rays"><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g>
+              <circle class="tt-core" cx="12" cy="12" r="5.4" mask="url(#ttMask)"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<div class="dx-prog" aria-hidden="true"><i></i></div>
+<div class="dx" id="dx">
+  <aside class="dx-side" id="dxSide" data-lenis-prevent><div class="dx-side-in"><div class="dx-grp">Ecosystem</div><nav aria-label="Docs" class="dx-nav"><a class="dx-top" href="grant-program.html">Grant Program</a><a class="dx-top on" aria-current="page" href="ecosystem-directory.html">Ecosystem Directory</a></nav></div></aside>
+  <main id="main" class="dx-main">
+    <div class="dx-crumb"><span>Docs</span><i aria-hidden="true">/</i><span>Ecosystem</span><i aria-hidden="true">/</i><span>Ecosystem Directory</span></div>
+    <h1 class="dx-h1">Ecosystem Directory</h1>
+    <div class="dx-doc prose">
+<p>This page lists projects, infrastructure, and services that operate on or serve the <strong>XPHERE</strong> network — explorers, wallets, staking, RPC infrastructure, and the applications built on top of them.</p>
+<div class="callout warn"><div class="callout-t"><animate-icons name="triangle-alert" size="13"></animate-icons><span>Listing is not an endorsement</span></div><div class="callout-b"><p>Only some entries below are operated by the XPHERE Foundation: the XPScan explorer, the XP Union Vault staking portal, and the official <code class="nw">x-phere.com</code> RPC endpoints. The authoritative record of what the Foundation operates is the verified properties list in <a href="security.html">Security</a>.</p><p>ZIGAP is an <strong>official XPHERE partner</strong> wallet, operated by its own team rather than by the Foundation. Every other entry — the Tamsa Explorer and the Ankr RPC endpoint among them — is a <strong>third party</strong>.</p><p>Listing a partner or third party is <strong>informational only</strong>. It is <strong>not</strong> an endorsement, a security audit, a due-diligence result, or a guarantee of any kind by the XPHERE Foundation. The Foundation does not review the code, custody arrangements, or business practices of the parties listed here, and does not accept liability for their use.</p><p><strong>Do your own research</strong> before connecting a wallet, signing a transaction, or depositing funds — for Foundation-operated services as well as third-party ones. Always confirm a project&#x27;s domain against its own official channels before entering credentials, and never share a seed phrase or private key with anyone.</p></div></div>
+<p>This directory lists services the Foundation can currently link to. It is not exhaustive. Categories with no entries yet are listed anyway, so the structure is visible and the gaps are obvious.</p>
+<h2 id="explorers">Explorers</h2>
+<p>Block explorers let you inspect blocks, transactions, addresses, and validator state without running a node.</p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Project</th><th>Network</th><th>What it does</th><th>Link</th></tr></thead><tbody><tr><td>XPScan</td><td>Mainnet</td><td>Official XPHERE block explorer — blocks, transactions, addresses, the Union validator list, and a web form for <a class="lk" href="https://xpscan.io/verify" target="_blank" rel="noopener noreferrer">contract verification<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td><td><a class="lk" href="https://xpscan.io" target="_blank" rel="noopener noreferrer">xpscan.io<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr><tr><td>Tamsa Explorer</td><td>Mainnet</td><td>Explorer with a public read API for network and Union data</td><td><a class="lk" href="https://xp.tamsa.io" target="_blank" rel="noopener noreferrer">xp.tamsa.io<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr><tr><td>Tamsa Testnet Explorer</td><td>Testnet</td><td>The Testnet instance — Chain ID <code class="nw">1998991</code>, native token <code class="nw">XPT</code></td><td><a class="lk" href="https://xpt.tamsa.io" target="_blank" rel="noopener noreferrer">xpt.tamsa.io<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr></tbody></table></div></div>
+<div class="callout note"><div class="callout-t"><animate-icons name="info" size="13"></animate-icons><span>Testnet goes to xpt.tamsa.io</span></div><div class="callout-b"><p>XPScan publishes Mainnet data — its own footer states <code class="nw">Chain ID: 20250217</code> — and no XPScan testnet instance is published, so a Testnet transaction will not resolve there. Network identifiers for both environments are listed in <a href="network-info.html">Network Info</a>.</p></div></div>
+<h2 id="wallets">Wallets</h2>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Project</th><th>What it does</th><th>Link</th></tr></thead><tbody><tr><td>ZIGAP</td><td>Official XPHERE partner wallet with built-in network support — no manual network configuration required</td><td><a class="lk" href="https://about.zigap.io" target="_blank" rel="noopener noreferrer">about.zigap.io<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr></tbody></table></div></div>
+<p>XPHERE is EVM-compatible, so wallets that support custom EVM networks — MetaMask, Rabby, and WalletConnect-compatible wallets among them — can be pointed at XPHERE manually. Configuration values and step-by-step instructions are in <a href="wallet-setup.html">Wallet Setup</a>.</p>
+<h2 id="staking">Staking</h2>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Project</th><th>What it does</th><th>Link</th></tr></thead><tbody><tr><td>XP Union Vault</td><td>Non-custodial staking vault operated by the Foundation; pays stakers from the Union node&#x27;s real earnings and burns the remainder</td><td><a class="lk" href="https://stake.x-phere.com" target="_blank" rel="noopener noreferrer">stake.x-phere.com<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr></tbody></table></div></div>
+<p>Parameters, contract addresses, risks, and the settlement model are documented in <a href="staking.html">XP Staking (Union Vault)</a>. Contract addresses can be verified independently on <a href="https://xpscan.io" target="_blank" rel="noopener noreferrer">XPScan</a>.</p>
+<h2 id="infrastructure--rpc">Infrastructure / RPC</h2>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Project</th><th>What it does</th><th>Link</th></tr></thead><tbody><tr><td>XPHERE Foundation</td><td>Official public JSON-RPC endpoints for Mainnet. <code class="nw">rpc</code> is load balanced across regions and is the one to use in production; the other two address single nodes</td><td><code class="nw">https://rpc.x-phere.com</code> · <code class="nw">https://en-hkg.x-phere.com</code> · <code class="nw">https://en-bkk.x-phere.com</code></td></tr><tr><td><a class="lk" href="https://www.ankr.com/rpc/xphere/" target="_blank" rel="noopener noreferrer">Ankr<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td><td>Global RPC provider serving <strong>both Mainnet and Testnet</strong>; XPHERE is listed in Ankr&#x27;s public chain directory, and Ankr also runs a <a href="union-membership.html">Union</a> validator slot</td><td><code>https://rpc.ankr.com/xphere_mainnet</code> · <code>https://rpc.ankr.com/xphere_testnet</code></td></tr></tbody></table></div></div>
+<p>Testnet endpoints, WebSocket URLs, namespaces, and rate-limit caveats are covered in <a href="public-endpoints.html">Public JSON-RPC Endpoints</a>.</p>
+<p>You can confirm any endpoint yourself before relying on it:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">curl <span class="token flag">-X</span> POST https://rpc.x-phere.com \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">-H</span> <span class="token string">"Content-Type: application/json"</span> \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">--data</span> <span class="token string">'{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}'</span></span><br></div></code></pre></div>
+<p>A Mainnet endpoint returns the Mainnet chain ID <code class="nw">20250217</code> (hex <code class="nw">0x134fe69</code>).</p>
+<div class="callout note"><div class="callout-t"><animate-icons name="info" size="13"></animate-icons><span>note</span></div><div class="callout-b"><p>Ankr also operates a Union validator slot. The authoritative, live membership list is on-chain — see <a href="union-members.html">Union Members</a>.</p></div></div>
+<h2 id="mining-pools">Mining Pools</h2>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Project</th><th>What it does</th><th>Link</th></tr></thead><tbody><tr><td><a class="lk" href="https://xppool.io" target="_blank" rel="noopener noreferrer">XP Pool<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td><td>xpHash mining pool serving Mainnet and Testnet over Stratum</td><td><code>stratum+tcp://xphash.xppool.io:3333</code> · <code>stratum+tcp://testnet-xphash.xppool.io:3333</code></td></tr></tbody></table></div></div>
+<p>This is currently the <strong>only</strong> mining pool operating on XPHERE. Setup instructions, its published fee and payout terms, and what that concentration means are covered in <a href="mining-getting-started.html">Mining → Getting Started</a>.</p>
+<h2 id="union-members">Union Members</h2>
+<p>Union members are the network&#x27;s validators. Because membership changes as slots are registered, this directory does <strong>not</strong> duplicate the list.</p>
+<ul>
+<li><strong>Current members and slot counts:</strong> <a href="union-members.html">Union Members</a></li>
+<li><strong>Verify on-chain:</strong> <a href="https://xpscan.io/unions" target="_blank" rel="noopener noreferrer">xpscan.io/unions</a>, <a href="https://xp.tamsa.io/main/unions" target="_blank" rel="noopener noreferrer">xp.tamsa.io/main/unions</a>, or the API at <code>https://api.tamsa.io/api/v1/unions?page=1&amp;count=100</code></li>
+</ul>
+<h2 id="defi">DeFi</h2>
+<!-- 11/27 ADDITION (Mello-approved): entries mirror the Ecosystem page (same copy, links, categories) -->
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Project</th><th>What it does</th><th>Link</th></tr></thead><tbody><tr><td>Xmarket</td><td>The creator-owned prediction market</td><td><a class="lk" href="https://xmarket.app/" target="_blank" rel="noopener noreferrer">xmarket.app<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr><tr><td>Xeffy</td><td>An institutional-grade gateway to vaults and RWA</td><td><a class="lk" href="https://xeffy.io/" target="_blank" rel="noopener noreferrer">xeffy.io<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr><tr><td>Faiyah</td><td>Multichain DeFi, from swaps to launches</td><td><a class="lk" href="https://faiyah.app/" target="_blank" rel="noopener noreferrer">faiyah.app<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr><tr><td>PumpkinSwap</td><td>Swap tokens on XPHERE in one step</td><td><a class="lk" href="https://pumpkinswap.app/swap" target="_blank" rel="noopener noreferrer">pumpkinswap.app<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr></tbody></table></div></div>
+<h2 id="applications--dapps">Applications &amp; dApps</h2>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Project</th><th>What it does</th><th>Link</th></tr></thead><tbody><tr><td>Phos</td><td>Token launchpad built on XPHERE</td><td><a class="lk" href="https://phos.land/" target="_blank" rel="noopener noreferrer">phos.land<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr><tr><td>XCROLL</td><td>Watch short videos, earn rewards</td><td><a class="lk" href="https://xcroll.ai/" target="_blank" rel="noopener noreferrer">xcroll.ai<animate-icons class="lk-i" name="arrow-up-right" size="12"></animate-icons></a></td></tr></tbody></table></div></div>
+<h2 id="tooling--developer-services">Tooling &amp; Developer Services</h2>
+<p>No entries are listed yet. This section will cover SDKs, indexers, node services, and other developer-facing tooling beyond the official references in <a href="developer-guide.html">Developers</a>.</p>
+<h2 id="data--analytics">Data &amp; Analytics</h2>
+<p>No entries are listed yet. This section will cover analytics dashboards, data feeds, and market-data services covering XPHERE.</p>
+<h2 id="get-listed">Get Listed</h2>
+<p>If you are building on XPHERE, contact the Foundation at <strong><a href="mailto:contact@x-phere.com" target="_blank" rel="noopener noreferrer">contact@x-phere.com</a></strong>. Teams looking for funding can also apply to the <a href="grant-program.html">Grant Program</a>.</p>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="grant-program.html">Grant Program</a> — funding for builders on XPHERE</li>
+<li><a href="union-members.html">Union Members</a> — the current validator set</li>
+<li><a href="staking.html">XP Staking (Union Vault)</a> — the Foundation&#x27;s staking vault</li>
+<li><a href="wallet-setup.html">Wallet Setup</a> — connect any EVM wallet to XPHERE</li>
+<li><a href="public-endpoints.html">Public JSON-RPC Endpoints</a> — official and third-party RPC endpoints</li>
+</ul></div>
+    <nav class="dx-pager"><a class="pv" href="grant-program.html"><small class="lab">Previous</small><span class="pg-t"><animate-icons name="arrow-left" size="14"></animate-icons><span>Grant Program</span></span></a></nav>
+  </main>
+  <aside class="dx-toc" id="dxToc">
+    <div class="dx-toc-bar"><button class="dx-dw" id="dxDw" type="button" aria-label="Menu" aria-controls="dxSide" aria-expanded="false"><animate-icons name="panel-left" size="16"></animate-icons></button><button class="dx-toc-t" id="dxTocT" type="button" aria-controls="toc" aria-expanded="false"><span>On this page</span><animate-icons name="chevron-down" size="14"></animate-icons></button></div>
+    <nav id="toc" data-lenis-prevent><i class="dx-toc-ind" aria-hidden="true"></i><a href="#explorers">Explorers</a><a href="#wallets">Wallets</a><a href="#staking">Staking</a><a href="#infrastructure--rpc">Infrastructure / RPC</a><a href="#mining-pools">Mining Pools</a><a href="#union-members">Union Members</a><a href="#defi">DeFi</a><a href="#applications--dapps">Applications &amp; dApps</a><a href="#tooling--developer-services">Tooling &amp; Developer Services</a><a href="#data--analytics">Data &amp; Analytics</a><a href="#get-listed">Get Listed</a><a href="#see-also">See Also</a></nav>
+  </aside>
+  <div class="dx-scrim" id="dxScrim" aria-hidden="true"></div>
+</div>
+
+<!-- @scripts -->
+<!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
+<script async src="../assets/vendor/animateicons-lucide.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/block-stream.js"></script>
+<script src="../assets/js/core.js"></script>
+<script defer src="../assets/js/ft-orbit.js"></script>
+<!-- /@scripts -->
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

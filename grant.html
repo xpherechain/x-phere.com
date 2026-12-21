@@ -1,261 +1,277 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-  <head>
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-KTJFG43B");
-    </script>
-    <!-- End Google Tag Manager -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XPHERE Grant Program | XPHERE Foundation</title>
+<meta name="description" content="The XPHERE Grant Program supports builders, developers, and teams driving innovation across the XPHERE ecosystem.">
+<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
+<!-- @head -->
+<!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
+     Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
+<link rel="canonical" href="https://x-phere.com/grant.html">
+<meta property="og:url" content="https://x-phere.com/grant.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPHERE">
+<meta property="og:title" content="XPHERE Grant Program | XPHERE Foundation">
+<meta property="og:description" content="The XPHERE Grant Program supports builders, developers, and teams driving innovation across the XPHERE ecosystem.">
+<meta name="twitter:title" content="XPHERE Grant Program | XPHERE Foundation">
+<meta name="twitter:description" content="The XPHERE Grant Program supports builders, developers, and teams driving innovation across the XPHERE ecosystem.">
+<meta property="og:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPHERE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta name="theme-color" content="#f6f4f2">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/brand/favicon-ceramic-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script>/* theme boot: ?theme= > saved choice > system; set before first paint (no flash) */
+(function(){var d=document.documentElement,t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')t=q;else t=localStorage.getItem('xp-theme');}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';/* 11/26 Mello: light is the default; ?theme= or the visitor's saved toggle still win */
+d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-m');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f6f4f2':'#0b0909';})();</script>
+<!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
+<script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
+if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
+<link rel="stylesheet" href="assets/css/core.css">
+<noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
+<!-- /@head -->
+<link rel="stylesheet" href="assets/css/grant.css">
+<link rel="stylesheet" href="assets/css/icons.css">
+</head>
+<body class="pg-grant">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTJFG43B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-L0CV67NCQN");
-    </script>
-    <!-- End Google tag (gtag.js) -->
-
-    <!-- naver -->
-    <meta
-      name="naver-site-verification"
-      content="fcc681ac265be3c17a1b21737c83250b772ae34c"
-    />
-    <!-- naver end -->
-
-    <meta charset="utf-8" />
-    <meta name="HandheldFriendly" content="True" />
-    <meta name="MobileOptimized" content="320" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, minimal-ui"
-    />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="Robots" content="ALL" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="author" content="Xphere" />
-    <meta name="description" content="The XPHERE Grant Program supports builders launching dApps, building infrastructure and growing the community on XPHERE. Applications are reviewed on a rolling basis; selected applicants are contacted within 14 business days." />
-    <meta name="keywords" content="XPHERE grant, blockchain grant program, dApp funding, Web3 builders" />
-    <meta
-      property="og:image"
-      content="https://x-phere.com/images/ogimage.png"
-    />
-    <meta property="og:url" content="https://x-phere.com/grant.html" />
-    <meta property="og:description" content="Funding for dApps, infrastructure and community initiatives on XPHERE. Rolling applications, 14-business-day response." />
-    <meta property="og:title" content="XPHERE Grant Program — From Idea to Impact | XPHERE Foundation" />
-    <meta property="og:type" content="website" />
-<meta property="og:site_name" content="XPHERE" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="@Xphere_official" />
-<meta name="twitter:title" content="XPHERE Grant Program — From Idea to Impact | XPHERE Foundation" />
-<meta name="twitter:description" content="Funding for dApps, infrastructure and community initiatives on XPHERE. Rolling applications, 14-business-day response." />
-<meta name="twitter:image" content="https://x-phere.com/images/ogimage.png" />
-<link rel="canonical" href="https://x-phere.com/grant.html" />
-<title>XPHERE Grant Program — From Idea to Impact | XPHERE Foundation</title>
-    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
-    <link rel="icon" href="./favicon.ico" type="image/x-icon" />
-    <link type="text/css" rel="stylesheet" href="./css/slick.css" />
-    <link type="text/css" rel="stylesheet" href="./css/aos.css" />
-    <link type="text/css" rel="stylesheet" href="./css/style.css" />
-  </head>
-  <body data-page="main">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-KTJFG43B"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <h1 id="title">x-phere</h1>
-    <h1 class="title-alt">xphere</h1>
-
-    <div id="wrap">
-      <header id="gnb">
-        <h2 class="gnb-logo"><a href="./index.html">x-phere</a></h2>
-        <div class="gnb-wrap">
-          <ul class="gnb-menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="union.html">Union</a></li>
-            <li><a href="staking.html">Stake</a></li>
-            <li><a href="grant.html" class="active">Grant</a></li>
-            <li class="gnb-ext">
-              <a href="https://docs.x-phere.com/" target="_blank" rel="noopener">Docs</a>
-            </li>
-            <li class="gnb-ext">
-              <a href="https://github.com/xpherechain" target="_blank" rel="noopener">Github</a>
-            </li>
-            <li class="gnb-ext">
-              <a href="https://docs.x-phere.com/whitepaper" target="_blank" rel="noopener">Whitepaper</a>
-            </li>
-          </ul>
-        </div>
-        <button type="button" onclick="menuOpen(this);" class="gnb-toggle">
-          <span>menu On/Off</span>
-        </button>
-      </header>
-
-      <div class="section" id="grant-top">
-        <div class="section-inner">
-          <div class="grant-top__images">
-            <img
-              src="./images/ellipse_back.png"
-              alt="Background Circle"
-              class="img img-1"
-            />
-            <img
-              src="./images/ellipse_front.png"
-              alt="Mid Circle"
-              class="img img-2"
-            />
-            <img src="./images/grant_logo.png" alt="Logo" class="img img-3" />
-          </div>
-            <div class="container">
-            <div class="gront-top__title">
-              <h3
-                data-aos="fade-up"
-                data-aos-duration="2000"
-                data-aos-delay="200"
-              >
-                <span>From Idea <br />to Impact</span>
-              </h3>
-              <p
-                data-aos="fade-up"
-                data-aos-duration="2000"
-                data-aos-delay="400"
-              >
-                Empowering visionaries to build the future of decentralized innovation on XPHERE
-              </p>
-
-            </div>
-          </div>
+<!-- @header -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="index.html" aria-label="XPHERE home"><img class="th-d" src="assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="112" height="24"><img class="th-l" src="assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="112" height="24"></a>
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="union.html">Union</a>
+      <a href="stake.html">Stake</a>
+      <a href="ecosystem.html">Ecosystem</a>
+      <div class="dd">
+        <button class="dd-t on" type="button" aria-haspopup="true" aria-expanded="false">Develop <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="grant.html" aria-current="page">Grant</a>
+          <a href="https://github.com/xpherechain">GitHub</a>
+          <a href="whitepaper.html">Whitepaper</a>
         </div>
       </div>
-
-      <div class="section" id="grant-what">
-        <div class="section-inner">
-          <div class="container">
-            <h3 class="grant-title-line">
-              <span>WHAT IS THE XPHERE GRANT PROGRAM</span>
-            </h3>
-            <div
-              class="grant-text-line"
-            >
-              The XPHERE Grant Program supports builders, developers, and teams driving innovation across the XPHERE ecosystem.<br/><br/>Whether you're launching a dApp, building infrastructure, or growing our community — we want to hear from you.<br/><br/>
-Applications are reviewed on a rolling basis. Selected applicants will be contacted within 14 business days.
-                </div>
-
-            <div class="grant-join-btn-wrap">
-              <a
-                class="grant-join-btn"
-                href="https://docs.google.com/forms/d/e/1FAIpQLScRmVenQeBxK9FM_2Y8Ib1pvDx79ohYLBpjDj_rWKBP8PfPcQ/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Join Now</a
-              >
-            </div>
-          </div>
+      <div class="dd dd-com">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Community <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="https://x.com/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a>
+          <a href="https://t.me/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a>
+          <a href="https://discord.gg/xphere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a>
         </div>
       </div>
-
-      <footer id="footer">
-        <div class="section-inner">
-          <div class="container">
-            <div class="ft-top">
-              <h3 class="ft-logo">x-phere</h3>
-              <div id="aside">
-                <ul class="asd-sns sns-menu">
-                  <li>
-                    <a href="https://x.com/Xphere_official" target="_blank"
-                      >X</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://t.me/Xphere_official" target="_blank"
-                      >Telegram</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://discord.gg/xphere" target="_blank"
-                      >discord</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://github.com/xpherechain" target="_blank"
-                      >Github</a
-                    >
-                  </li>
-                </ul>
-              </div>
-              <a href="mailto:Contact@X-phere.com" class="ft-mail">
-                <span>Contact@X-phere.com</span>
-                <strong>send</strong>
-              </a>
-            </div>
-            <div class="ft-info">
-              <p class="ft-links"><a href="/security.html">Security &amp; official domains</a> · <a href="https://docs.x-phere.com/" target="_blank" rel="noopener">Docs</a> · <a href="/staking.html">Stake XP</a> · <a href="https://xpscan.io" target="_blank" rel="noopener">Explorer</a></p>
-              <p>
-                XPHERE’s content and articles are protected by copyright law, so reprinting, copying, distribution, etc. are prohibited
-              </p>
-              <p class="ft-copy">© All rights reserved - XPHERE Foundation</p>
-            </div>
-          </div>
+      <div class="dd dd-docs">
+        <a class="dd-t" href="docs.html" aria-haspopup="true" aria-expanded="false">Docs <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></a>
+        <div class="dd-p">
+          <a class="di dd-all" href="docs.html">All docs <animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+          <div class="dg"><span class="dh">Build</span><a class="di" href="docs/developer-guide.html">Developer Guide</a><a class="di" href="docs/references.html">References &amp; RPC</a><a class="di" href="docs/testnet-faucet.html">Testnet Faucet</a></div>
+          <div class="dg"><span class="dh">Participate</span><a class="di" href="docs/staking.html">Staking (Union Vault)</a><a class="di" href="docs/mining.html">Mining</a><a class="di" href="docs/nodes.html">Run a Node</a><a class="di" href="docs/union-membership.html">Union Membership</a></div>
+          <div class="dg"><span class="dh">Ecosystem</span><a class="di" href="docs/grant-program.html">Grant Program</a><a class="di" href="docs/ecosystem-directory.html">Ecosystem Directory</a></div>
+          <div class="dg"><span class="dh">Resources</span><a class="di" href="docs/faq.html">FAQ</a><a class="di" href="docs/glossary.html">Glossary</a><a class="di" href="docs/tokenomics.html">Tokenomics</a><a class="di" href="docs/security.html">Security</a><a class="di" href="docs/network-upgrades.html">Network Upgrades</a><a class="di" href="docs/governance.html">Governance</a></div>
         </div>
-      </footer>
+      </div>
+    </nav>
+    <div class="hdr-end">
+      <button class="tt" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
+        <span class="tt-track" aria-hidden="true">
+          <svg class="tt-hint tt-hint-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.7 6.7l1.1 1.1M16.2 16.2l1.1 1.1M6.7 17.3l1.1-1.1M16.2 7.8l1.1-1.1"/></svg>
+          <svg class="tt-hint tt-hint-moon" viewBox="0 0 24 24"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.2 7.2 0 1 0 9.2 9.2z"/></svg>
+          <span class="tt-thumb">
+            <svg class="tt-orb" viewBox="0 0 24 24">
+              <defs><mask id="ttMask"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="19" cy="6" r="6.2" fill="#000"/></mask></defs>
+              <g class="tt-rays"><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g>
+              <circle class="tt-core" cx="12" cy="12" r="5.4" mask="url(#ttMask)"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
 
-      <div id="fix-logo">
-        <h3>x-phere</h3>
+<main id="main" class="page">
+
+  <!-- ================= HERO: copy left, the live block rail right (each square = a real Mainnet block) ================= -->
+  <section class="g-hero" data-xp-blocks>
+    <div class="wrap g-hero-g">
+      <div class="g-hero-t">
+        <span class="eyebrow rise" style="--d:0">XPHERE Grant Program</span>
+        <h1 class="h1 rise" style="--d:1">From idea<br>to impact</h1>
+        <p class="sub rise" style="--d:2">Empowering visionaries to build the future of <br class="br-d">decentralized innovation on XPHERE</p>
+        <div class="ctas rise" style="--d:3">
+          <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScRmVenQeBxK9FM_2Y8Ib1pvDx79ohYLBpjDj_rWKBP8PfPcQ/viewform" target="_blank" rel="noopener"><span>Join Now</span><animate-icons name="arrow-up-right" size="15"></animate-icons></a>
+          <a class="btn btn-ghost btn-lg" href="#what"><span>About the program</span><animate-icons name="arrow-down" size="15"></animate-icons></a>
+        </div>
+      </div>
+      <div class="g-rail rise" style="--d:3" id="gRail" aria-hidden="true">
+        <div class="g-rail-top"><span class="live live-dot" data-xp-live></span><span class="g-rail-n" data-xp-stat="block">—</span></div>
+        <div class="g-rail-row" id="gRailRow"></div>
+        <div class="xtip" id="gRailTip"></div>
       </div>
     </div>
+  </section>
 
-    <script type="text/javascript" src="./js/jquery-3.7.1.min.js"></script>
-    <script type="text/javascript" src="./js/slick.js"></script>
-    <script type="text/javascript" src="./js/SmoothScroll.js"></script>
-    <script type="text/javascript" src="./js/aos.js"></script>
-    <script type="text/javascript" src="./js/common.js"></script>
-    <script type="text/javascript">
-      //marquee
-      jQuery(document).ready(function ($) {
-        $(".about-marquee").slick({
-          speed: 3000,
-          autoplay: true,
-          autoplaySpeed: 0,
-          centerMode: true,
-          cssEase: "linear",
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          variableWidth: true,
-          infinite: true,
-          initialSlide: 1,
-          arrows: false,
-          buttons: false,
-          swipe: false,
-        });
-      });
+  <!-- ================= OVERVIEW · head layout A (stacked; the statement as a large lede) ================= -->
+  <section class="sec g-what" id="what">
+    <div class="wrap">
+      <div class="hd">
+        <div class="hd-t"><span class="eyebrow">Overview</span> <h2 class="h2" data-gen>What is the XPHERE <br class="br-d">Grant Program</h2></div>
+        <p class="g-state">The XPHERE Grant Program supports builders, developers, and teams driving innovation across the XPHERE ecosystem.</p>
+        <p class="g-sub">Whether you're launching a dApp, building infrastructure, or growing our community — we want to hear from you.</p>
+      </div>
+      <div class="g-row3">
+        <article class="g-tr">
+          <span class="ico-slot g-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-launch"></span><span class="lot" data-lot="grant-dapp"></span></span>
+          <h3 class="g-h3">Launching a dApp</h3>
+          <div class="g-viz g-apps" aria-hidden="true">
+            <span><img src="assets/media/xmarket-mark.svg" alt="" loading="lazy"></span>
+            <span class="tile"><img src="assets/media/xeffy-168.png" alt="" loading="lazy"></span>
+            <span class="tile"><img src="assets/media/phos-128.png" alt="" style="--s:1.25" loading="lazy"></span>
+            <span><img src="assets/media/xcroll_mark-128.png" alt="" loading="lazy"></span>
+            <span><img src="assets/media/faiyah.svg" alt="" loading="lazy"></span>
+            <span><img src="assets/media/pumpkinswap.png" alt="" loading="lazy"></span>
+          </div>
+        </article>
+        <article class="g-tr">
+          <span class="ico-slot g-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-infra"></span><span class="lot" data-lot="grant-infra"></span></span>
+          <h3 class="g-h3">Building infrastructure</h3>
+          <div class="g-viz g-infra" aria-hidden="true"><canvas id="tokStream"></canvas></div>
+        </article>
+        <article class="g-tr">
+          <span class="ico-slot g-ic" aria-hidden="true"><span class="hl-stage hl-ic" data-hl="ic-community"></span><span class="lot" data-lot="grant-community"></span></span>
+          <h3 class="g-h3">Growing our&nbsp;community</h3>
+          <div class="g-viz g-com" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      AOS.init();
-    </script>
-  </body>
+  <!-- ================= APPLY · head layout C (head + actions left, the two figures right) ================= -->
+  <section class="sec band g-join" id="join">
+    <div class="ga-scene" id="gaScene">
+    <div class="wrap ga">
+      <div class="ga-l">
+        <div class="hd">
+          <div class="hd-t"><span class="eyebrow">Apply</span> <h2 class="h2" data-gen>From idea <span class="grad">to impact</span></h2></div>
+        </div>
+        <span class="hl-stage pg-hl ga-hl" data-hl="xp-grow"></span>
+      </div>
+      <div class="ga-steps" data-rv>
+        <div class="ga-st ga-st-roll">
+          <b>Rolling</b><span>Applications are reviewed on a rolling basis.</span>
+          <div class="ga-vis ga-roll" aria-hidden="true"><i class="ga-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><i class="ga-gate"></i></div>
+        </div>
+        <div class="ga-st ga-st-days">
+          <b><span class="ico-slot ga-ic" aria-hidden="true"><span class="lot xg"><animate-icons name="calendar" size="37" is-animated="false"></animate-icons></span></span>14 <span class="ga-u">business days</span></b><span>Selected applicants will be contacted within 14 business days.</span>
+          <div class="ga-vis ga-cal" id="gaCal" aria-hidden="true"></div>
+          <div class="ga-days-p" aria-hidden="true"><i id="gaDaysP"></i></div>
+        </div>
+      </div>
+      <div class="ga-cta">
+        <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScRmVenQeBxK9FM_2Y8Ib1pvDx79ohYLBpjDj_rWKBP8PfPcQ/viewform" target="_blank" rel="noopener"><span>Join Now</span><animate-icons name="arrow-up-right" size="15"></animate-icons></a>
+        <a class="btn btn-ghost btn-lg" href="mailto:contact@x-phere.com"><animate-icons name="mail" size="15"></animate-icons><span>contact@x-phere.com</span></a>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<!-- @footer -->
+<footer class="ft" id="footer">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <a class="ft-logo" href="index.html" aria-label="XPHERE home"><img class="th-d" src="assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="124" height="27"><img class="th-l" src="assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="124" height="27"></a>
+        <a class="ftr-mail" href="mailto:contact@x-phere.com"><span>contact@x-phere.com</span><animate-icons name="mail" size="18" aria-hidden="true"></animate-icons></a>
+        <div class="ftr-cta">
+          <a class="btn btn-primary" href="stake.html"><span>Stake XP</span><animate-icons name="arrow-right" size="14" aria-hidden="true"></animate-icons></a>
+          <a class="btn btn-ghost" href="https://xpscan.io"><span>Explorer</span><animate-icons name="arrow-up-right" size="14" aria-hidden="true"></animate-icons></a>
+        </div>
+        <a class="ftr-sec" href="security.html"><span class="ftr-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="ftr-sec-t">Security &amp; official domains</span><animate-icons name="arrow-right" size="14" aria-hidden="true"></animate-icons></a>
+      </div>
+      <div class="ft-x" id="ftStage" aria-hidden="true">
+        <canvas class="fo-cv fo-back"></canvas>
+        <div class="ft-mark" id="ftMark"><i class="ft-shadow"></i><img src="assets/brand/mark-ceramic.webp" alt="" width="320" height="291" loading="lazy" decoding="async"></div>
+        <canvas class="fo-cv fo-front"></canvas>
+      </div>
+    </div>
+    <nav class="ftr-map" aria-label="Footer" data-stagger="60">
+      <ul class="ftr-col ftr-pri">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="union.html">Union</a></li>
+        <li><a href="stake.html">Stake</a></li>
+        <li><a href="ecosystem.html">Ecosystem</a></li>
+      </ul>
+      <div class="ftr-col">
+        <span class="ftr-h">Develop</span>
+        <ul>
+          <li><a href="grant.html" aria-current="page">Grant</a></li>
+          <li><a href="https://github.com/xpherechain">GitHub<svg class="ftr-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="ftr-col">
+        <span class="ftr-h">Community</span>
+        <ul class="ftr-soc">
+          <li><a href="https://x.com/Xphere_official" target="_blank" rel="noopener" title="X"><svg class="ftr-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a></li>
+          <li><a href="https://t.me/Xphere_official" target="_blank" rel="noopener" title="Telegram"><svg class="ftr-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a></li>
+          <li><a href="https://discord.gg/xphere" target="_blank" rel="noopener" title="Discord"><svg class="ftr-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a></li>
+        </ul>
+      </div>
+      <div class="ftr-col ftr-docs">
+        <button class="ftr-dt" type="button" aria-expanded="false" aria-controls="ftDocs"><span>Docs</span><animate-icons class="chev" name="chevron-down" size="14" aria-hidden="true"></animate-icons></button>
+        <a class="ftr-all" href="docs.html">All docs<animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+      </div>
+      <div class="ftr-dp" id="ftDocs" data-rv-off>
+        <div class="ftr-dp-in"><div class="ftr-dp-card">
+          <div class="ftr-dg"><span class="ftr-h">Build</span><ul><li><a href="docs/developer-guide.html">Developer Guide</a></li><li><a href="docs/references.html">References &amp; RPC</a></li><li><a href="docs/testnet-faucet.html">Testnet Faucet</a></li></ul></div>
+          <div class="ftr-dg"><span class="ftr-h">Participate</span><ul><li><a href="docs/staking.html">Staking (Union Vault)</a></li><li><a href="docs/mining.html">Mining</a></li><li><a href="docs/nodes.html">Run a Node</a></li><li><a href="docs/union-membership.html">Union Membership</a></li></ul></div>
+          <div class="ftr-dg"><span class="ftr-h">Ecosystem</span><ul><li><a href="docs/grant-program.html">Grant Program</a></li><li><a href="docs/ecosystem-directory.html">Ecosystem Directory</a></li></ul></div>
+          <div class="ftr-dg"><span class="ftr-h">Resources</span><ul><li><a href="docs/faq.html">FAQ</a></li><li><a href="docs/glossary.html">Glossary</a></li><li><a href="docs/tokenomics.html">Tokenomics</a></li><li><a href="docs/security.html">Security</a></li><li><a href="docs/network-upgrades.html">Network Upgrades</a></li><li><a href="docs/governance.html">Governance</a></li></ul></div>
+        </div></div>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap ft-ledger" aria-hidden="true"><canvas id="ftStream"></canvas></div>
+  <div class="wrap ft-base">
+    <p class="ft-copy mono">© All rights reserved - XPHERE Foundation</p>
+  </div>
+</footer>
+<!-- /@footer -->
+
+<!-- @scripts -->
+<!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
+<script async src="assets/vendor/animateicons-lucide.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/block-stream.js"></script>
+<script src="assets/js/core.js"></script>
+<script defer src="assets/js/ft-orbit.js"></script>
+<!-- /@scripts -->
+<script src="assets/js/vendor/lottie_light.min.js"></script>
+<script src="assets/lottie/icons-c.js"></script>
+<script src="assets/lottie/icons-c-union.js"></script>
+<script src="assets/lottie/icons-a.js"></script>
+<script src="assets/js/union-lot.js"></script>
+<script src="assets/js/grant.js"></script>
+<!-- 11/30: Hairline line figures, engine @lucasmarkes/hairline (MIT) -->
+<script defer src="assets/js/hairline.js"></script>
+<script defer src="assets/js/hairline-grant.js"></script>
+</body>
 </html>

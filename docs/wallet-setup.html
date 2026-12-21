@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Setup | XPHERE Docs</title>
+<meta name="description" content="Add XPHERE to any wallet that supports custom EVM networks. This guide covers the four most common cases.">
+<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
+<!-- @head -->
+<!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
+     Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
+<link rel="canonical" href="https://x-phere.com/docs/wallet-setup.html">
+<meta property="og:url" content="https://x-phere.com/docs/wallet-setup.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPHERE">
+<meta property="og:title" content="Wallet Setup | XPHERE Docs">
+<meta property="og:description" content="Add XPHERE to any wallet that supports custom EVM networks.">
+<meta name="twitter:title" content="Wallet Setup | XPHERE Docs">
+<meta name="twitter:description" content="Add XPHERE to any wallet that supports custom EVM networks.">
+<meta property="og:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPHERE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-phere.com/assets/brand/og-image.png">
+<meta name="theme-color" content="#f6f4f2">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/brand/favicon-ceramic-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<script>/* theme boot: ?theme= > saved choice > system; set before first paint (no flash) */
+(function(){var d=document.documentElement,t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')t=q;else t=localStorage.getItem('xp-theme');}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';/* 11/26 Mello: light is the default; ?theme= or the visitor's saved toggle still win */
+d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-m');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f6f4f2':'#0b0909';})();</script>
+<!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
+<script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
+if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="../assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
+<link rel="stylesheet" href="../assets/css/core.css">
+<noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
+<!-- /@head -->
+<link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body class="pg-docs dx-wallet-setup">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTJFG43B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- @header -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="../index.html" aria-label="XPHERE home"><img class="th-d" src="../assets/brand/XPHERE-ondark.svg" alt="XPHERE" width="112" height="24"><img class="th-l" src="../assets/brand/XPHERE-onlight.svg" alt="XPHERE" width="112" height="24"></a>
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../union.html">Union</a>
+      <a href="../stake.html">Stake</a>
+      <a href="../ecosystem.html">Ecosystem</a>
+      <div class="dd">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Develop <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="../grant.html">Grant</a>
+          <a href="https://github.com/xpherechain">GitHub</a>
+          <a href="../whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <div class="dd dd-com">
+        <button class="dd-t" type="button" aria-haspopup="true" aria-expanded="false">Community <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></button>
+        <div class="dd-p">
+          <a href="https://x.com/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg><span class="sr">X</span></a>
+          <a href="https://t.me/Xphere_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4.1-1.4-4.6 10.9-6.9-9.1 7.4z"/></svg><span class="sr">Telegram</span></a>
+          <a href="https://discord.gg/xphere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8A17 17 0 0 0 22.7 17c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg><span class="sr">Discord</span></a>
+        </div>
+      </div>
+      <div class="dd dd-docs">
+        <a class="dd-t on" href="../docs.html" aria-haspopup="true" aria-expanded="false">Docs <animate-icons class="chev" name="chevron-down" size="13"></animate-icons></a>
+        <div class="dd-p">
+          <a class="di dd-all" href="../docs.html">All docs <animate-icons name="arrow-right" size="13" aria-hidden="true"></animate-icons></a>
+          <div class="dg"><span class="dh">Build</span><a class="di" href="developer-guide.html">Developer Guide</a><a class="di" href="references.html">References &amp; RPC</a><a class="di" href="testnet-faucet.html">Testnet Faucet</a></div>
+          <div class="dg"><span class="dh">Participate</span><a class="di" href="staking.html">Staking (Union Vault)</a><a class="di" href="mining.html">Mining</a><a class="di" href="nodes.html">Run a Node</a><a class="di" href="union-membership.html">Union Membership</a></div>
+          <div class="dg"><span class="dh">Ecosystem</span><a class="di" href="grant-program.html">Grant Program</a><a class="di" href="ecosystem-directory.html">Ecosystem Directory</a></div>
+          <div class="dg"><span class="dh">Resources</span><a class="di" href="faq.html">FAQ</a><a class="di" href="glossary.html">Glossary</a><a class="di" href="tokenomics.html">Tokenomics</a><a class="di" href="security.html">Security</a><a class="di" href="network-upgrades.html">Network Upgrades</a><a class="di" href="governance.html">Governance</a></div>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-end">
+      <button class="tt" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
+        <span class="tt-track" aria-hidden="true">
+          <svg class="tt-hint tt-hint-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v1.6M12 17.9v1.6M4.5 12h1.6M17.9 12h1.6M6.7 6.7l1.1 1.1M16.2 16.2l1.1 1.1M6.7 17.3l1.1-1.1M16.2 7.8l1.1-1.1"/></svg>
+          <svg class="tt-hint tt-hint-moon" viewBox="0 0 24 24"><path d="M19 14.2A7.2 7.2 0 0 1 9.8 5a7.2 7.2 0 1 0 9.2 9.2z"/></svg>
+          <span class="tt-thumb">
+            <svg class="tt-orb" viewBox="0 0 24 24">
+              <defs><mask id="ttMask"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="19" cy="6" r="6.2" fill="#000"/></mask></defs>
+              <g class="tt-rays"><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g>
+              <circle class="tt-core" cx="12" cy="12" r="5.4" mask="url(#ttMask)"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<div class="dx-prog" aria-hidden="true"><i></i></div>
+<div class="dx" id="dx">
+  <aside class="dx-side" id="dxSide" data-lenis-prevent><div class="dx-side-in"><div class="dx-grp">Build</div><nav aria-label="Docs" class="dx-nav"><div class="dx-sec open"><button class="dx-sec-t" type="button" aria-expanded="true" aria-controls="dxs1"><span>Developer Guide</span><animate-icons name="chevron-down" size="13"></animate-icons></button><div class="dx-sec-p" id="dxs1"><div class="dx-sec-in"><a href="developer-guide.html">Developer Quickstart</a><a class="on" aria-current="page" href="wallet-setup.html">Wallet Setup</a><a href="smart-contracts.html">Smart Contracts</a><a href="token-standards.html">Token Standards</a><a href="evm-compatibility.html">EVM Compatibility</a></div></div></div><div class="dx-sec"><button class="dx-sec-t" type="button" aria-expanded="false" aria-controls="dxs2"><span>References &amp; RPC</span><animate-icons name="chevron-down" size="13"></animate-icons></button><div class="dx-sec-p" id="dxs2"><div class="dx-sec-in"><a href="references.html">References</a><a href="network-info.html">Network Information</a><a href="gas-and-fees.html">Gas and Transaction Fees</a><a href="public-endpoints.html">Public JSON-RPC Endpoints</a><a href="javascript-api.html">JavaScript API libraries</a><a href="json-rpc.html">JSON-RPC API</a><a href="xphere-rpc.html">XPHERE-Specific JSON-RPC</a><a href="explorer-api.html">Explorer API</a></div></div></div><a class="dx-top" href="testnet-faucet.html">Testnet Faucet</a></nav></div></aside>
+  <main id="main" class="dx-main">
+    <div class="dx-crumb"><span>Docs</span><i aria-hidden="true">/</i><span>Build</span><i aria-hidden="true">/</i><span>Developer Guide</span></div>
+    <h1 class="dx-h1">Wallet Setup</h1>
+    <div class="dx-doc prose">
+<p>XPHERE is fully EVM-compatible, so any wallet that supports custom EVM networks works out of the box. This guide covers the four most common cases.</p>
+<h2 id="1-metamask-browser--mobile"><span class="n">1</span>MetaMask (Browser &amp; Mobile)</h2>
+<h3 id="option-a--one-click-add">Option A — One-click add</h3>
+<p>Both networks are in the public chain registry that backs <a href="https://chainlist.org" target="_blank" rel="noopener noreferrer">chainlist.org</a>: <strong>Xphere Mainnet</strong> (<code class="nw">20250217</code>, symbol <code class="nw">XP</code>) and <strong>Xphere Testnet</strong> (<code class="nw">1998991</code>, symbol <code class="nw">XPT</code>). Search for <code class="nw">xphere</code> there, connect your wallet, and add the one you want.</p>
+<p>You can confirm both entries yourself:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">curl <span class="token flag">-s</span> https://chainid.network/chains.json \</span><br></div><div class="ln"><span class="token plain">  | python3 <span class="token flag">-c</span> <span class="token string">"import json,sys; [print(c['chainId'], c['name'], c['nativeCurrency']['symbol']) for c in json.load(sys.stdin) if c['chainId'] in (20250217, 1998991)]"</span></span><br></div><div class="ln"><span class="token comment"># 1998991 Xphere Testnet XPT</span><br></div><div class="ln"><span class="token comment"># 20250217 Xphere Mainnet XP</span><br></div></code></pre></div>
+<h3 id="option-b--manual">Option B — Manual</h3>
+<ol>
+<li>
+<p>Open MetaMask → click the network selector (top-left) → <strong>Add network → Add a network manually</strong></p>
+</li>
+<li>
+<p>Fill in the form:</p>
+<p><strong>Mainnet</strong></p>
+<div class="code" data-lang="text"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">Network Name:     Xphere Mainnet</span><br></div><div class="ln"><span class="token plain">New RPC URL:      https://rpc.x-phere.com</span><br></div><div class="ln"><span class="token plain">Chain ID:         20250217</span><br></div><div class="ln"><span class="token plain">Currency Symbol:  XP</span><br></div><div class="ln"><span class="token plain">Block Explorer:   https://xp.tamsa.io</span><br></div></code></pre></div>
+<p><strong>Testnet</strong></p>
+<div class="code" data-lang="text"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">Network Name:     Xphere Testnet</span><br></div><div class="ln"><span class="token plain">New RPC URL:      https://testnet.x-phere.com</span><br></div><div class="ln"><span class="token plain">Chain ID:         1998991</span><br></div><div class="ln"><span class="token plain">Currency Symbol:  XPT</span><br></div><div class="ln"><span class="token plain">Block Explorer:   https://xpt.tamsa.io</span><br></div></code></pre></div>
+</li>
+<li>
+<p>Click <strong>Save</strong> → MetaMask switches to XPHERE automatically.</p>
+</li>
+</ol>
+<div class="callout warn"><div class="callout-t"><animate-icons name="triangle-alert" size="13"></animate-icons><span>The native symbol differs between networks</span></div><div class="callout-b"><p>Mainnet is <code class="nw">XP</code>; Testnet is <code class="nw">XPT</code>. Entering <code class="nw">XP</code> on Chain ID <code class="nw">1998991</code> produces a wallet that silently mislabels test tokens as mainnet ones. Use the exact values above.</p></div></div>
+<p>The Mainnet explorer is <a href="https://xpscan.io" target="_blank" rel="noopener noreferrer">xpscan.io</a> or <a href="https://xp.tamsa.io" target="_blank" rel="noopener noreferrer">xp.tamsa.io</a>; the Testnet explorer is <a href="https://xpt.tamsa.io" target="_blank" rel="noopener noreferrer">xpt.tamsa.io</a>. XPScan serves Mainnet only — its footer states <code class="nw">Chain ID: 20250217</code>, and no XPScan testnet instance is published — so a Testnet address will not resolve there.</p>
+<h2 id="2-rabby-wallet"><span class="n">2</span>Rabby Wallet</h2>
+<ol>
+<li>Open Rabby → <strong>More → Add Custom Network</strong></li>
+<li>Paste the RPC URL above and Rabby auto-detects Chain ID and currency.</li>
+</ol>
+<h2 id="3-zigap-wallet"><span class="n">3</span>Zigap Wallet</h2>
+<p>Zigap is an official XPHERE partner wallet with built-in XPHERE 2.0 support, so the network does not have to be configured manually. It is operated by its own team, not by the XPHERE Foundation.</p>
+<ol>
+<li>Install: <a href="https://about.zigap.io" target="_blank" rel="noopener noreferrer">about.zigap.io</a></li>
+<li>Create or import a wallet</li>
+<li>Select network: <code class="nw">XPHERE 2.0</code> (Mainnet) or <code class="nw">XPHERE 2.0 TESTNET</code></li>
+</ol>
+<p>For <a href="mining-getting-started.html">Mining</a>, rewards are paid to an ordinary XPHERE address that you set as the payout account on the pool. A Zigap <code class="nw">XPHERE 2.0</code> address works, as does any address you control.</p>
+<h2 id="4-walletconnect-trust-wallet-rainbow-etc"><span class="n">4</span>WalletConnect (Trust Wallet, Rainbow, etc.)</h2>
+<p>In your dApp, request the chain programmatically:</p>
+<div class="code" data-lang="ts"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token comment">// Mainnet</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain"></span><span class="token keyword">await</span><span class="token plain"> window</span><span class="token punctuation">.</span><span class="token plain">ethereum</span><span class="token punctuation">.</span><span class="token function">request</span><span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">  method</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;wallet_addEthereumChain&quot;</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">  params</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation">[</span><span class="token punctuation">{</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    chainId</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;0x134fe69&quot;</span><span class="token punctuation">,</span><span class="token plain"> </span><span class="token comment">// 20250217 in hex</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    chainName</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;Xphere Mainnet&quot;</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    nativeCurrency</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation">{</span><span class="token plain"> name</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;Xphere&quot;</span><span class="token punctuation">,</span><span class="token plain"> </span><span class="token builtin">symbol</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;XP&quot;</span><span class="token punctuation">,</span><span class="token plain"> decimals</span><span class="token operator">:</span><span class="token plain"> </span><span class="token number">18</span><span class="token plain"> </span><span class="token punctuation">}</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    rpcUrls</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation">[</span><span class="token string">&quot;https://rpc.x-phere.com&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    blockExplorerUrls</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation">[</span><span class="token string">&quot;https://xpscan.io&quot;</span><span class="token punctuation">,</span><span class="token plain"> </span><span class="token string">&quot;https://xp.tamsa.io&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">  </span><span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain"></span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br></div></code></pre></div>
+<div class="code" data-lang="ts"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token comment">// Testnet</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain"></span><span class="token keyword">await</span><span class="token plain"> window</span><span class="token punctuation">.</span><span class="token plain">ethereum</span><span class="token punctuation">.</span><span class="token function">request</span><span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">  method</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;wallet_addEthereumChain&quot;</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">  params</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation">[</span><span class="token punctuation">{</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    chainId</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;0x1e808f&quot;</span><span class="token punctuation">,</span><span class="token plain"> </span><span class="token comment">// 1998991 in hex</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    chainName</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;Xphere Testnet&quot;</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    nativeCurrency</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation">{</span><span class="token plain"> name</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;Xphere Testnet&quot;</span><span class="token punctuation">,</span><span class="token plain"> </span><span class="token builtin">symbol</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string">&quot;XPT&quot;</span><span class="token punctuation">,</span><span class="token plain"> decimals</span><span class="token operator">:</span><span class="token plain"> </span><span class="token number">18</span><span class="token plain"> </span><span class="token punctuation">}</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    rpcUrls</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation">[</span><span class="token string">&quot;https://testnet.x-phere.com&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">    blockExplorerUrls</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation">[</span><span class="token string">&quot;https://xpt.tamsa.io&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain">  </span><span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token plain"></span><br></div><div class="ln"><span class="token plain"></span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br></div></code></pre></div>
+<p><code class="nw">wallet_addEthereumChain</code> requires the chain ID as a hex string. The two values are:</p>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Network</th><th>Decimal</th><th>Hex</th></tr></thead><tbody><tr><td>Mainnet</td><td><code class="nw">20250217</code></td><td><code class="nw">0x134fe69</code></td></tr><tr><td>Testnet</td><td><code class="nw">1998991</code></td><td><code class="nw">0x1e808f</code></td></tr></tbody></table></div></div>
+<p>Both are readable from the live endpoints — <code class="nw">eth_chainId</code> returns exactly these strings:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">curl <span class="token flag">-s</span> <span class="token flag">-X</span> POST https://testnet.x-phere.com \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">-H</span> <span class="token string">"Content-Type: application/json"</span> \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">--data</span> <span class="token string">'{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}'</span></span><br></div><div class="ln"><span class="token comment"># {"jsonrpc":"2.0","id":1,"result":"0x1e808f"}</span><br></div></code></pre></div>
+<h2 id="funding-your-wallet">Funding Your Wallet</h2>
+<div class="hs"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Network</th><th>Token</th><th>Notes</th></tr></thead><tbody><tr><td>Centralized exchanges</td><td>Mainnet</td><td><code class="nw">XP</code></td><td>Search &quot;XP&quot; on supported exchanges</td></tr><tr><td><a href="testnet-faucet.html">Faucet</a></td><td>Testnet</td><td><code class="nw">XPT</code></td><td>10 XPT per address per 24 hours, free</td></tr><tr><td>Mining</td><td>Both</td><td>native</td><td>Run a <a href="mining-getting-started.html">mining node</a></td></tr><tr><td>Bridge from Ethereum</td><td>—</td><td>—</td><td>Not yet available — see <a href="bridge.html">Bridge</a></td></tr></tbody></table></div></div>
+<p>Testnet <code class="nw">XPT</code> cannot be moved to Mainnet, and the faucet does not distribute Mainnet <code class="nw">XP</code>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>&quot;Transaction underpriced&quot;</strong> — Read the current suggestion from the node rather than assuming a floor. Both networks currently report a base fee of <code class="nw">25 gwei</code> and an <code class="nw">eth_gasPrice</code> of <code class="nw">27.5 gwei</code>; the chain&#x27;s configured lower bound is <code class="nw">25 gwei</code> (<code>lowerboundbasefee: 25000000000</code>) and the upper bound is <code class="nw">750 gwei</code>. Set <code class="nw">maxFeePerGas</code> from a live call:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">curl <span class="token flag">-s</span> <span class="token flag">-X</span> POST https://rpc.x-phere.com \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">-H</span> <span class="token string">"Content-Type: application/json"</span> \</span><br></div><div class="ln"><span class="token plain">  <span class="token flag">--data</span> <span class="token string">'{"jsonrpc":"2.0","method":"eth_gasPrice","params":[],"id":1}'</span></span><br></div><div class="ln"><span class="token comment"># {"jsonrpc":"2.0","id":1,"result":"0x66720b300"}   ← 27,500,000,000 wei = 27.5 gwei</span><br></div></code></pre></div>
+<p><code class="nw">eth_maxPriorityFeePerGas</code> returns <code class="nw">0x0</code> on both networks, so no tip is required for inclusion.</p>
+<p><strong>&quot;Nonce too low&quot;</strong> — MetaMask cached the wrong nonce. Settings → Advanced → <strong>Clear activity tab data</strong>.</p>
+<p><strong>Wallet shows balance as 0 despite the explorer showing a balance</strong> — You&#x27;re on the wrong network. Confirm the Chain ID in MetaMask matches the network you funded: <code class="nw">20250217</code> for Mainnet (explorer <a href="https://xpscan.io" target="_blank" rel="noopener noreferrer">xpscan.io</a> / <a href="https://xp.tamsa.io" target="_blank" rel="noopener noreferrer">xp.tamsa.io</a>), <code class="nw">1998991</code> for Testnet (explorer <a href="https://xpt.tamsa.io" target="_blank" rel="noopener noreferrer">xpt.tamsa.io</a>).</p>
+<p><strong><code class="nw">eth_chainId</code> returns something other than <code class="nw">0x134fe69</code> / <code class="nw">0x1e808f</code></strong> — You are pointed at the wrong endpoint, or the node is behind. Switch to another endpoint from the <a href="network-info.html">Network Info</a> list.</p>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="network-info.html">Network Information</a> — full parameter list for both networks</li>
+<li><a href="testnet-faucet.html">Testnet Faucet</a> — free XPT for development</li>
+<li><a href="public-endpoints.html">Public JSON-RPC Endpoints</a></li>
+</ul></div>
+    <nav class="dx-pager"><a class="pv" href="developer-guide.html"><small class="lab">Previous</small><span class="pg-t"><animate-icons name="arrow-left" size="14"></animate-icons><span>Developer Quickstart</span></span></a><a class="nx" href="smart-contracts.html"><small class="lab">Next</small><span class="pg-t"><animate-icons name="arrow-right" size="14"></animate-icons><span>Smart Contracts</span></span></a></nav>
+  </main>
+  <aside class="dx-toc" id="dxToc">
+    <div class="dx-toc-bar"><button class="dx-dw" id="dxDw" type="button" aria-label="Menu" aria-controls="dxSide" aria-expanded="false"><animate-icons name="panel-left" size="16"></animate-icons></button><button class="dx-toc-t" id="dxTocT" type="button" aria-controls="toc" aria-expanded="false"><span>On this page</span><animate-icons name="chevron-down" size="14"></animate-icons></button></div>
+    <nav id="toc" data-lenis-prevent><i class="dx-toc-ind" aria-hidden="true"></i><a href="#1-metamask-browser--mobile">1. MetaMask (Browser &amp; Mobile)</a><a href="#option-a--one-click-add" class="sub">Option A — One-click add</a><a href="#option-b--manual" class="sub">Option B — Manual</a><a href="#2-rabby-wallet">2. Rabby Wallet</a><a href="#3-zigap-wallet">3. Zigap Wallet</a><a href="#4-walletconnect-trust-wallet-rainbow-etc">4. WalletConnect (Trust Wallet, Rainbow, etc.)</a><a href="#funding-your-wallet">Funding Your Wallet</a><a href="#troubleshooting">Troubleshooting</a><a href="#see-also">See Also</a></nav>
+  </aside>
+  <div class="dx-scrim" id="dxScrim" aria-hidden="true"></div>
+</div>
+
+<!-- @scripts -->
+<!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
+<script async src="../assets/vendor/animateicons-lucide.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/block-stream.js"></script>
+<script src="../assets/js/core.js"></script>
+<script defer src="../assets/js/ft-orbit.js"></script>
+<!-- /@scripts -->
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+# XPHERE
+
+> XPHERE is a dual-chain Layer 1: an xpHash proof-of-work Proof Chain and a PBFT Main Chain with one-second finality. EVM-compatible. Build, stake, mine or join the Union.
+
+Official website of the XPHERE Foundation: https://x-phere.com/
+
+## Main pages
+
+- [XPHERE — Finance, on a Chain You Can Trust](https://x-phere.com/): XPHERE is a dual-chain Layer 1: an xpHash proof-of-work Proof Chain and a PBFT Main Chain with one-second finality. EVM-compatible. Build, stake, mine or join the Union.
+- [XPHERE Union — The Validator Group | XPHERE Foundation](https://x-phere.com/union.html): The XPHERE Union is the network's core validator group. Members validate blocks, vote on policy, and earn 40% of minted block rewards plus 20% of transaction fees. Each slot requires a 35,000,000 XP stake.
+- [XP Staking — Union Vault | XPHERE Foundation](https://x-phere.com/stake.html): Stake native XP in the XP Union Vault — the XPHERE Foundation's non-custodial staking vault. Rewards come from what the Union validator node actually earns: up to 60% streams to stakers, at least 40% is permanently burned. 0% fees, 7-day cooldown.
+- [Ecosystem | XPHERE](https://x-phere.com/ecosystem.html): Apps, explorers, wallets and infrastructure, already live on XPHERE.
+- [XPHERE Grant Program | XPHERE Foundation](https://x-phere.com/grant.html): The XPHERE Grant Program supports builders, developers, and teams driving innovation across the XPHERE ecosystem.
+- [Security & Official Domains | XPHERE Foundation](https://x-phere.com/security.html): The complete list of web properties and contacts the XPHERE Foundation operates. If it is not on this page, it is not ours.
+- [XPHERE Whitepaper v2.1 | XPHERE Foundation](https://x-phere.com/whitepaper.html): The Main Chain delivers scalability and efficient transaction processing through an optimized PBFT consensus, while the Proof Chain ensures security and decentralized trust with a robust PoW mechanism.
+- [XPHERE Docs](https://x-phere.com/docs): 
+
+## Docs
+
+- [Bridge | XPHERE Docs](https://x-phere.com/docs/bridge.html): Details about the XPHERE bridge will be published here once finalized: official endpoints, contract addresses, supported assets, fees and security information.
+- [Developer Quickstart | XPHERE Docs](https://x-phere.com/docs/developer-guide.html): Go from an empty directory to a deployed, working contract on XPHERE Testnet in about 10 minutes.
+- [Ecosystem Directory | XPHERE Docs](https://x-phere.com/docs/ecosystem-directory.html): Projects, infrastructure and services that operate on or serve the XPHERE network: explorers, wallets, staking, RPC infrastructure and applications.
+- [EVM Compatibility | XPHERE Docs](https://x-phere.com/docs/evm-compatibility.html): XPHERE targets Ethereum Cancun-level EVM compatibility. The intent is bytecode equivalence: Ethereum mainnet contracts compile, deploy and execute identically.
+- [Explorer API | XPHERE Docs](https://x-phere.com/docs/explorer-api.html): XPScan exposes a REST API over indexed XPHERE Mainnet data, for questions a node cannot answer cheaply, such as top XP holders or transactions per day.
+- [Frequently Asked Questions | XPHERE Docs](https://x-phere.com/docs/faq.html): Frequently asked questions about XPHERE, a Layer 1 blockchain with a PBFT Main Chain (1-second finality) and an xpHash Proof of Work Proof Chain.
+- [Gas and Transaction Fees | XPHERE Docs](https://x-phere.com/docs/gas-and-fees.html): What a transaction costs on XPHERE, measured on Mainnet rather than estimated.
+- [Glossary | XPHERE Docs](https://x-phere.com/docs/glossary.html): Definitions of the terms used across the XPHERE docs, from accounts and gas to the Main Chain, Proof Chain, PBFT, xpHash and the Union.
+- [Governance | XPHERE Docs](https://x-phere.com/docs/governance.html): How governance works in the XPHERE Union, one of its core responsibilities alongside block validation and reward distribution, and the voting rule published today.
+- [XPHERE Grant Program | XPHERE Docs](https://x-phere.com/docs/grant-program.html): The XPHERE Grant Program supports builders, developers and teams launching dApps, building infrastructure or growing the community.
+- [JavaScript API libraries | XPHERE Docs](https://x-phere.com/docs/javascript-api.html): Connect a web app to XPHERE over JSON-RPC with mainstream JavaScript libraries that handle encoding, nonce management, gas estimation and ABI decoding.
+- [JSON-RPC API | XPHERE Docs](https://x-phere.com/docs/json-rpc.html): The JSON-RPC API an application uses to read XPHERE blockchain data and send transactions through an XPHERE node.
+- [Getting Started | XPHERE Docs](https://x-phere.com/docs/mining-getting-started.html): How to run the IceRiver XP0 xpHash ASIC, the only miner currently able to seal valid XPHERE blocks.
+- [Mining Requirements | XPHERE Docs](https://x-phere.com/docs/mining-requirements.html): Mining on XPHERE runs exclusively on the IceRiver XP0 xpHash ASIC. Since the xpHash fork, a CPU cannot seal a valid block.
+- [Mining Rewards | XPHERE Docs](https://x-phere.com/docs/mining-rewards.html): Miners on XPHERE earn from two protocol-level streams: 40% of the minted block reward and 20% of transaction fees.
+- [xpHash Hard Fork | XPHERE Docs](https://x-phere.com/docs/mining-xphash-fork.html): The xpHash hard fork upgrades the XPHERE Proof Chain PoW algorithm. It is active on Testnet and Mainnet; blocks sealed with the legacy algorithm are rejected.
+- [Mining on XPHERE | XPHERE Docs](https://x-phere.com/docs/mining.html): XPHERE secures its Proof Chain with xpHash Proof of Work. Mining is ASIC-based, on the IceRiver XP0 xpHash miner.
+- [Network Information | XPHERE Docs](https://x-phere.com/docs/network-info.html): Every parameter you need to connect to XPHERE from a wallet, dApp, indexer or backend service: network name, chain ID, native token, block time and more.
+- [Network Upgrades | XPHERE Docs](https://x-phere.com/docs/network-upgrades.html): How protocol upgrades reach the XPHERE network, who must act, and how node operators, miners, Union validators and exchanges can verify an upgrade took effect.
+- [XEN Package Downloads | XPHERE Docs](https://x-phere.com/docs/nodes-downloads.html): Download XEN, the XPHERE node client: the node binary, daemon control script, Mainnet genesis file and a working configuration with bootstrap nodes.
+- [XPHERE Endpoint Node | XPHERE Docs](https://x-phere.com/docs/nodes-endpoint-node.html): An Endpoint Node (XEN) holds a full copy of the XPHERE chain, answers queries locally and relays the transactions you submit to its peers.
+- [XEN Install Guide | XPHERE Docs](https://x-phere.com/docs/nodes-install-xen.html): How to download, verify and install XEN, the XPHERE node client, from the current release package.
+- [Node JSON-RPC Setup | XPHERE Docs](https://x-phere.com/docs/nodes-json-rpc.html): Enable and secure JSON-RPC over HTTP, WebSocket and IPC on a XEN node you run, and confirm what your node is actually exposing.
+- [Node System Requirements | XPHERE Docs](https://x-phere.com/docs/nodes-requirements.html): Hardware requirements for running a XPHERE Node (XEN), which validates the blocks generated by the Consensus Nodes.
+- [Use Chaindata Snapshots | XPHERE Docs](https://x-phere.com/docs/nodes-snapshots.html): Start a XPHERE node from a chaindata snapshot, a compressed copy of a node's chain database that restores far faster than syncing Mainnet from genesis.
+- [Validator Node | XPHERE Docs](https://x-phere.com/docs/nodes-validator-node.html): Validator Nodes take part in the XPHERE Main Chain's optimized PBFT consensus, proposing and finalizing blocks. Validators are sampled from the Council each round.
+- [XEN CLI Commands | XPHERE Docs](https://x-phere.com/docs/nodes-xen-cli.html): XEN v0.9.0 command reference, checked against the client source and a live Foundation Mainnet node.
+- [Node Guide | XPHERE Docs](https://x-phere.com/docs/nodes.html): Node guide for XPHERE's Dual-Chain Architecture: the PBFT Main Chain, the xpHash Proof Chain, and the nodes that operate each chain.
+- [Public JSON-RPC Endpoints | XPHERE Docs](https://x-phere.com/docs/public-endpoints.html): Public JSON-RPC endpoints for reading the XPHERE chain and sending transactions without running a node of your own.
+- [References | XPHERE Docs](https://x-phere.com/docs/references.html): The single source of truth for machine-readable information about XPHERE, for anyone integrating it into a wallet, indexer, SDK or backend service.
+- [Security | XPHERE Docs](https://x-phere.com/docs/security.html): How to report a security issue to the XPHERE Foundation, what is in scope, and how to verify that a domain, repository or contract address is genuine.
+- [Smart Contracts | XPHERE Docs](https://x-phere.com/docs/smart-contracts.html): XPHERE is fully EVM-compatible at the Cancun upgrade level. Any contract that compiles for Ethereum mainnet runs on XPHERE without modification.
+- [Contracts & Verification | XPHERE Docs](https://x-phere.com/docs/staking-contracts.html): XP Union Vault contract addresses on XPHERE Mainnet (Chain ID 20250217): staking vault, reward distributor, WXP and timelock.
+- [Staking FAQ | XPHERE Docs](https://x-phere.com/docs/staking-faq.html): Frequently asked questions about XP staking in the Union Vault: where the yield comes from, how the daily amount is calculated and what is burned.
+- [Fees & Risks | XPHERE Docs](https://x-phere.com/docs/staking-fees-and-risks.html): Fees and risks of staking XP in the Union Vault. Nothing is deducted from your deposit, rewards or principal; your only cost is gas.
+- [For Partners | XPHERE Docs](https://x-phere.com/docs/staking-for-partners.html): Wallets, communities and services can route users to the XP Union Vault and have deposits attributed on-chain, with no integration work beyond a link.
+- [How It Works | XPHERE Docs](https://x-phere.com/docs/staking-how-it-works.html): How the XP Union Vault works: a permissionless daily settlement splits what the Union validator node earned between stakers and a permanent burn.
+- [User Guide | XPHERE Docs](https://x-phere.com/docs/staking-user-guide.html): How to stake XP at stake.x-phere.com. You pay no protocol fee, only network gas.
+- [XP Staking (Union Vault) | XPHERE Docs](https://x-phere.com/docs/staking.html): XP Union Vault is a non-custodial staking vault that turns the earnings of the Foundation's Union validator node into staker rewards and permanent XP burn.
+- [Testnet Faucet | XPHERE Docs](https://x-phere.com/docs/testnet-faucet.html): Get XPT, the native token of the XPHERE Testnet, from the XPHERE Faucet. XPT has no monetary value and cannot be moved to Mainnet.
+- [Token Standards | XPHERE Docs](https://x-phere.com/docs/token-standards.html): The reference OpenZeppelin implementations of ERC-20, ERC-721 and ERC-1155 compile and deploy on XPHERE unchanged, thanks to Cancun-level EVM compatibility.
+- [Tokenomics | XPHERE Docs](https://x-phere.com/docs/tokenomics.html): The native token XP powers gas, mining rewards and Union Staking on XPHERE: supply, emission and token parameters.
+- [Union Members | XPHERE Docs](https://x-phere.com/docs/union-members.html): Members of the XPHERE Union, the network's validator group, as recorded on-chain. Every membership slot carries an identical stake.
+- [XPHERE Union | XPHERE Docs](https://x-phere.com/docs/union-membership.html): The XPHERE Union is the network's core validator group: members validate Proof Chain blocks, record them on the Main Chain and take part in governance.
+- [Union Staking | XPHERE Docs](https://x-phere.com/docs/union-staking.html): Union Staking is XPHERE's staking mechanism: Union members secure the Main Chain, take part in block validation and are paid from two protocol income streams.
+- [Wallet Setup | XPHERE Docs](https://x-phere.com/docs/wallet-setup.html): Add XPHERE to any wallet that supports custom EVM networks. This guide covers the four most common cases.
+- [XPHERE-Specific JSON-RPC (xp_*) | XPHERE Docs](https://x-phere.com/docs/xphere-rpc.html): The xp_* JSON-RPC namespace that XPHERE nodes serve alongside the Ethereum-compatible eth_* methods.
+
+## Official links
+
+- X: https://x.com/Xphere_official
+- Telegram: https://t.me/Xphere_official
+- Discord: https://discord.gg/xphere
+- GitHub: https://github.com/xpherechain
+- Explorer: https://xpscan.io
+- Contact: contact@x-phere.com
