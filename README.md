@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
-      <img alt="XPHERE — Official website and documentation of the XPHERE Foundation" src=".github/assets/banner-light.svg" width="100%">
+      <img alt="XPHERE — the XPHERE Foundation's official website and documentation" src=".github/assets/banner-light.svg" width="100%">
     </picture>
   </a>
 
@@ -15,12 +15,28 @@
     <a href="https://xpscan.io">Explorer</a> ·
     <a href="https://x-phere.com/security.html">Security</a>
   </p>
+
+  <p>
+    <a href="https://x-phere.com"><img alt="x-phere.com status" src="https://img.shields.io/website?url=https%3A%2F%2Fx-phere.com&label=x-phere.com&labelColor=161110"></a>
+    <a href="https://x-phere.com/docs/network-info.html"><img alt="Mainnet chain ID 20250217" src="https://img.shields.io/badge/Mainnet-20250217-b8001f?labelColor=161110"></a>
+    <a href="https://x-phere.com/docs/testnet-faucet.html"><img alt="Testnet chain ID 1998991" src="https://img.shields.io/badge/Testnet-1998991-6e6664?labelColor=161110"></a>
+    <a href="https://x-phere.com/docs/evm-compatibility.html"><img alt="EVM Cancun" src="https://img.shields.io/badge/EVM-Cancun-6e6664?labelColor=161110"></a>
+  </p>
 </div>
 
 XPHERE is an EVM-compatible Layer 1: an Optimized PBFT **Main Chain** finalizes what an xpHash PoW **Proof Chain** produces, with blocks about every second.
 This repository is the source of **x-phere.com** — the Foundation's website and its developer documentation.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/stats-light.svg">
+  <img alt="Block time ~1 s · Max supply 5.5B XP · EVM Cancun · Chain ID 20250217" src=".github/assets/stats-light.svg" width="100%">
+</picture>
+
 ## Connect
+
+<a href="https://chainlist.org/chain/20250217"><img alt="Add XPHERE Mainnet to your wallet" src="https://img.shields.io/badge/Add_to_wallet-Mainnet-b8001f?style=for-the-badge&labelColor=161110"></a>
+<a href="https://chainlist.org/chain/1998991"><img alt="Add XPHERE Testnet to your wallet" src="https://img.shields.io/badge/Add_to_wallet-Testnet-6e6664?style=for-the-badge&labelColor=161110"></a>
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
@@ -74,6 +90,14 @@ Full walkthrough: [Developer guide](https://x-phere.com/docs/developer-guide.htm
 </details>
 
 ## Protocol
+
+```mermaid
+flowchart LR
+  MIN["Miners<br/>xpHash PoW · IceRiver XP0"] -- "Proof Chain blocks" --> UNI["XPHERE Union<br/>PBFT · round-robin"]
+  UNI -- "finalizes" --> MC[("Main Chain<br/>accounts · EVM · ~1 s")]
+  MC <-- "JSON-RPC via XEN" --> APP["Wallets · dApps"]
+  style MC stroke:#c8223d,stroke-width:2px
+```
 
 | Spec | Value |
 | --- | --- |
