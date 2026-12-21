@@ -7,4 +7,4 @@ Contact: https://x-phere.com/security.html
 Expires: 2027-08-05T00:00:00.000Z
 Preferred-Languages: en, ko
 Canonical: https://x-phere.com/.well-known/security.txt
-Policy: https://docs.x-phere.com/resources/security
+Policy: https://x-phere.com/docs/security.html

@@ -7,6 +7,578 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs",
+      "statusCode": 301
+    },
+    {
+      "source": "/search{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs",
+      "statusCode": 301
+    },
+    {
+      "source": "/developers/evm-compatibility{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/evm-compatibility.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/developers/quickstart{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/developer-guide.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/developers/smart-contracts{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/smart-contracts.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/developers/token-standards{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/token-standards.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/developers/wallet-setup{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/wallet-setup.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/directory{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/ecosystem-directory.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/grants{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/grant-program.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/faucet{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/testnet-faucet.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/mining{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/mining.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/mining/getting-started{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/mining-getting-started.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/mining/requirements{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/mining-requirements.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/mining/rewards{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/mining-rewards.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/mining/xphash-fork{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/mining-xphash-fork.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes/downloads{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes-downloads.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes/Install-XEN-Guide{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes-install-xen.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes/json-RPC-APIs{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes-json-rpc.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes/requirements{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes-requirements.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes/Use-Chaindata-Snapshots{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes-snapshots.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes/validator-node{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes-validator-node.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes/xen-cli-commands{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes-xen-cli.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/nodes/Xphere-Endpoint-Node{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/nodes-endpoint-node.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/references{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/references.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/references/explorer-api{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/explorer-api.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/references/gas-and-fees{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/gas-and-fees.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/references/javascript-api{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/javascript-api.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/references/json-rpc{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/json-rpc.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/references/network-info{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/network-info.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/references/public-en{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/public-endpoints.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/references/xphere-rpc{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/xphere-rpc.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/bridge{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/bridge.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/faq{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/faq.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/glossary{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/glossary.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/governance{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/governance.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/network-upgrades{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/network-upgrades.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/security{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/security.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/staking{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/union-staking.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/tokenomics{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/tokenomics.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/staking/contracts{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/staking-contracts.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/staking/faq{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/staking-faq.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/staking/fees-and-risks{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/staking-fees-and-risks.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/staking/for-partners{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/staking-for-partners.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/staking/how-it-works{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/staking-how-it-works.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/staking/overview{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/staking.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/staking/user-guide{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/staking-user-guide.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/union{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/union-membership.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/union/members{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs/union-members.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/whitepaper{/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/whitepaper.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "docs.x-phere.com"
+        }
+      ],
+      "destination": "https://x-phere.com/docs",
+      "statusCode": 301
+    },
+    {
       "source": "/staking",
       "destination": "/stake.html",
       "statusCode": 301

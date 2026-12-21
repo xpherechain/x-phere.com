@@ -19,8 +19,9 @@
   /* ---------- layout ---------- */
   var W = 1, H = 1, dpr = 1, cx = 0, cy = 0, R1 = 60, R2 = 90, small = false, markS = 60, markY = 0;
   function resize() {
-    var r = stage.getBoundingClientRect();
-    W = Math.max(1, r.width); H = Math.max(1, r.height); small = W < 200;
+    /* 12/21: layout size, not getBoundingClientRect — the footer reveal (.ft-pre) scales the stage to .9, and measuring
+       then baked a smaller ring with the mark pushed up-left until the next window resize */
+    W = Math.max(1, stage.offsetWidth); H = Math.max(1, stage.offsetHeight); small = W < 200;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     [cb, cf].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
     R2 = Math.min((W / 2 - 6) / 1.16, H / (K0 * 2 + .72)); R1 = R2 * .64;   /* the dotted ring (×1.14) + its ticks stay inside */
