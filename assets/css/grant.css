@@ -253,15 +253,14 @@ html.xp-m .g-state.lit .w.on{color:var(--tx)}
 .ga-cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:400px}
 .ga-cal i{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:8px;font-style:normal;font-size:12px;font-weight:500;
   color:var(--tx-3);font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--tx) 6%,transparent);transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease)}
-.ga-cal i.we{color:color-mix(in srgb,var(--tx) 26%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tx) 9%,transparent) 0 1px,transparent 1px 5px);box-shadow:none}
-.ga-cal i.d-past{background:none;color:color-mix(in srgb,var(--tx) 26%,transparent)}
+.ga-cal i.we{color:var(--tx-3);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tx) 9%,transparent) 0 1px,transparent 1px 5px);box-shadow:none}
+.ga-cal i.d-past{background:none;color:var(--tx-3)}
 .ga-cal i.d-today{background:none;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--tx)}
-.ga-cal i.d-fut{background:none;box-shadow:inset 0 0 0 1px var(--line);color:color-mix(in srgb,var(--tx) 30%,transparent)}
+.ga-cal i.d-fut{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--tx-3)}
 .ga-cal i.bd{transition-delay:0s}
 .ga-cal i.bd.on{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--tx)}
 .ga-cal i.bd.on.cur{background:color-mix(in srgb,var(--accent) 52%,transparent);color:var(--tx)}
 .ga-cal i.bd.last.on{background:var(--accent);color:var(--bg)}
-[data-theme="dark"] .ga-cal i.bd.last.on{color:var(--tx)}
 /* reset the old one-shot fill: the calendar is now driven by .on (scroll) */
 .ga-cal.in i.bd{background:color-mix(in srgb,var(--accent) 22%,transparent)}
 .ga-cal.in i.bd.last{background:var(--accent)}

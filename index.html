@@ -10,10 +10,8 @@
 (function(){if(!window.fetch||!window.Promise)return;var P=window.XPPRE={};function pre(b){var k=JSON.stringify(b);P[k]=fetch('https://en-hkg.x-phere.com',{method:'POST',headers:{'Content-Type':'application/json'},body:k}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
 pre(['eth_blockNumber','xp_getCouncilSize','eth_gasPrice'].map(function(m,i){return{jsonrpc:'2.0',id:i+1,method:m,params:[]};}));
 pre({jsonrpc:'2.0',id:9,method:'eth_call',params:[{to:'0x24C5912B63a8B41DA80EBDC2115949fcbb41Fddf',data:'0xd89135cd'},'latest']});})();</script>
-<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<!-- Google Tag Manager; GA4 G-L0CV67NCQN is loaded by this container -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
 <!-- @head -->
 <!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
      Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
@@ -42,13 +40,13 @@ d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: redu
 <!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
 <script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
 if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
-<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/core.css?v=0c76acd75c">
 <noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
 <!-- /@head -->
 <script>/* hero layout: default = L02 split headline (11/26 Mello); ?hero=L01…L10 other variants, ?hero=L00 the earlier left-copy layout (query only, not stored) */
 (function(){var h=null;try{h=new URLSearchParams(location.search).get('hero');}catch(e){}if(h==='L00')return;if(!/^L(0[1-9]|10)$/.test(h||''))h='L02';document.documentElement.setAttribute('data-hero',h);})();</script>
-<link rel="stylesheet" href="assets/css/home.css">
-<link rel="stylesheet" href="assets/css/icons.css">
+<link rel="stylesheet" href="assets/css/home.css?v=568c1219af">
+<link rel="stylesheet" href="assets/css/icons.css?v=a6517248f1">
 <meta name="naver-site-verification" content="fcc681ac265be3c17a1b21737c83250b772ae34c">
 <meta name="twitter:site" content="@Xphere_official">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://x-phere.com/#organization","name":"XPHERE Foundation","alternateName":["XPHERE","Xphere"],"url":"https://x-phere.com/","logo":"https://x-phere.com/assets/brand/favicon-ceramic-512.png","email":"contact@x-phere.com","sameAs":["https://x.com/Xphere_official","https://t.me/Xphere_official","https://discord.gg/NYMUApRKYp","https://github.com/xpherechain"]},{"@type":"WebSite","@id":"https://x-phere.com/#website","url":"https://x-phere.com/","name":"XPHERE","description":"XPHERE is a dual-chain Layer 1: an xpHash proof-of-work Proof Chain and a PBFT Main Chain with one-second finality. EVM-compatible. Build, stake, mine or join the Union.","publisher":{"@id":"https://x-phere.com/#organization"},"inLanguage":"en"}]}</script>
@@ -229,9 +227,9 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
       <div class="apx-stage" aria-hidden="true">
         <div class="shot-frame stage-frame">
                     <div class="sf-view">
-            <figure class="shot on" data-k="xmarket"><img class="th-d" src="assets/media/app-xmarket-dark.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"><img class="th-l" src="assets/media/app-xmarket-light.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
-            <figure class="shot" data-k="phos"><img class="th-d" src="assets/media/app-phos-dark.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"><img class="th-l" src="assets/media/app-phos-light.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
-            <figure class="shot" data-k="xeffy"><img src="assets/media/app-xeffy.webp" alt="" loading="lazy" width="1600" height="1000"></figure>
+            <figure class="shot on" data-k="xmarket"><img class="th-d" src="assets/media/app-xmarket-dark.webp" srcset="assets/media/app-xmarket-dark-800.webp 800w, assets/media/app-xmarket-dark.webp 1600w" sizes="(max-width:760px) 66vw, 700px" alt="" loading="lazy" decoding="async" width="1600" height="1000"><img class="th-l" src="assets/media/app-xmarket-light.webp" srcset="assets/media/app-xmarket-light-800.webp 800w, assets/media/app-xmarket-light.webp 1600w" sizes="(max-width:760px) 66vw, 700px" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+            <figure class="shot" data-k="phos"><img class="th-d" src="assets/media/app-phos-dark.webp" srcset="assets/media/app-phos-dark-800.webp 800w, assets/media/app-phos-dark.webp 1600w" sizes="(max-width:760px) 66vw, 700px" alt="" loading="lazy" decoding="async" width="1600" height="1000"><img class="th-l" src="assets/media/app-phos-light.webp" srcset="assets/media/app-phos-light-800.webp 800w, assets/media/app-phos-light.webp 1600w" sizes="(max-width:760px) 66vw, 700px" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+            <figure class="shot" data-k="xeffy"><img src="assets/media/app-xeffy.webp" srcset="assets/media/app-xeffy-800.webp 800w, assets/media/app-xeffy.webp 1600w" sizes="(max-width:760px) 66vw, 700px" alt="" loading="lazy" width="1600" height="1000"></figure>
           </div>
         </div>
       </div>
@@ -278,7 +276,7 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
       <article class="apr">
         <span class="apr-lg tile pad"><img class="th-d" src="assets/media/eco-vault-ondark.svg" alt="XP Union Vault" loading="lazy"><img class="th-l" src="assets/media/eco-vault-onlight.svg" alt="" loading="lazy"></span>
         <div class="apr-t"><h3>XP Union Vault</h3><p class="kicker">Real-yield staking for XP</p></div>
-        <p class="tags mono"><span>60% to stakers</span><span>40%+ burned</span><span>0% fees</span></p>
+        <p class="tags mono"><span>Up to 60% to stakers</span><span>40%+ burned</span><span>0% fees</span></p>
         <a class="pill" href="https://stake.x-phere.com/" target="_blank" rel="noopener">Open the Vault <animate-icons name="arrow-up-right" size="12"></animate-icons></a>
       </article>
       <article class="apr">
@@ -648,26 +646,26 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
 
 <!-- @scripts -->
 <!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
-<script async src="assets/vendor/animateicons-lucide.js"></script>
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/block-stream.js"></script>
-<script src="assets/js/core.js"></script>
-<script defer src="assets/js/ft-orbit.js"></script>
+<script async src="assets/vendor/animateicons-lucide.js?v=8cf74eab9f"></script>
+<script src="assets/vendor/gsap.min.js?v=28033e449a"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=ad33c2df9a"></script>
+<script src="assets/vendor/lenis.min.js?v=b2958f142f"></script>
+<script src="assets/js/block-stream.js?v=703d0fe204"></script>
+<script src="assets/js/core.js?v=77f02de3d3"></script>
+<script defer src="assets/js/ft-orbit.js?v=25d8a7a36a"></script>
 <!-- /@scripts -->
-<script src="assets/js/xpl-adapter.js"></script>
-<script src="assets/js/home-orbit.js"></script>
-<script src="assets/js/home-mark.js"></script>
-<script src="assets/js/home-hero.js"></script>
-<script src="assets/js/home.js"></script>
-<script src="assets/js/home-gl.js"></script>
+<script src="assets/js/xpl-adapter.js?v=c4d8bd16a9"></script>
+<script src="assets/js/home-orbit.js?v=517972825d"></script>
+<script src="assets/js/home-mark.js?v=88b9f9bde4"></script>
+<script src="assets/js/home-hero.js?v=10c2877210"></script>
+<script src="assets/js/home.js?v=4a335ab4c9"></script>
+<script src="assets/js/home-gl.js?v=acbc9c661f"></script>
 <!-- 11/30: Hairline line figures (Participate + Finance), engine @lucasmarkes/hairline (MIT) -->
-<script defer src="assets/js/hairline.js"></script>
-<script defer src="assets/js/hairline-index.js"></script>
+<script defer src="assets/js/hairline.js?v=a57ea1b9b9"></script>
+<script defer src="assets/js/hairline-index.js?v=4a9bb05809"></script>
 <!-- perf 11/27: Lottie last — home.js builds the icons on DOMContentLoaded, so it no longer waits for these 240 kB -->
-<script src="assets/js/vendor/lottie_light.min.js"></script>
-<script src="assets/lottie/icons-c.js"></script>
-<script src="assets/lottie/icons-a.js"></script>
+<script src="assets/js/vendor/lottie_light.min.js?v=23cd2c01be"></script>
+<script src="assets/lottie/icons-c.js?v=5e8ab2cc30"></script>
+<script src="assets/lottie/icons-a.js?v=2de6d7aced"></script>
 </body>
 </html>

@@ -41,7 +41,7 @@
     {n:'Xeffy',c:'defi',k:'An institutional-grade gateway to vaults and RWA',t:'Vault strategies · Real-world assets · XEF token on XPHERE',u:'https://xeffy.io/',img:'images/xeffy.png'},
     {n:'Faiyah',c:'defi',k:'Multichain DeFi, from swaps to launches',t:'Staking · P2P swap · Burn pools · Launchpad · DEX',u:'https://faiyah.app/',img:'images/faiyah.svg'},
     {n:'PumpkinSwap',c:'defi',k:'Swap tokens on XPHERE in one step',t:'Swap · Pools · Bridge',u:'https://pumpkinswap.app/swap',img:'images/pumpkinswap.svg'},
-    {n:'XP Union Vault',c:'defi',k:'Real-yield staking for XP',t:'60% to stakers · 40%+ burned · 0% fees',u:'https://stake.x-phere.com/',img:'images/eco-vault.png'},
+    {n:'XP Union Vault',c:'defi',k:'Real-yield staking for XP',t:'Up to 60% to stakers · 40%+ burned · 0% fees',u:'https://stake.x-phere.com/',img:'images/eco-vault.png'},
     {n:'ZIGAP',c:'wallets',k:'The wallet with XPHERE built in',t:'Partner wallet · No network setup',u:'https://about.zigap.io/',img:'images/eco-zigap.png'},
     {n:'XPScan',c:'explorers',k:'The XPHERE explorer',t:'Blocks · Contract verification · Union · Burn dashboards',u:'https://xpscan.io/',img:'images/eco-xpscan.png',raw:1},
     {n:'Tamsa Explorer',c:'explorers',k:'Mainnet explorer with a public API',t:'Blocks · Union · Network data',u:'https://xp.tamsa.io/',img:'images/eco-tamsa.png'},
@@ -69,9 +69,9 @@
       : '<img src="' + media(p.img) + '" alt="" style="--s:' + (p.s || 1) + '" loading="lazy" decoding="async">';
     return '<span class="' + cls + (TILE[p.img] ? ' ' + TILE[p.img] : '') + '">' + inner + '</span>';
   }
-  /* final QA 2: the phone card (.apf-m) also offers an 800w copy; the desktop stage keeps the 1600w screen */
+  /* final QA 2: the phone card (.apf-m) also offers an 800w copy; 12/22: so does the desktop stage (≤700px wide; 2x screens still get 1600w) */
   function shotImg(f, cls, phone) {
-    var u = 'assets/media/' + f, set = phone ? ' srcset="' + u.replace(/\.webp$/, '-800.webp') + ' 800w, ' + u + ' 1600w" sizes="(max-width:760px) 72vw, 50vw"' : '';
+    var u = 'assets/media/' + f, set = ' srcset="' + u.replace(/\.webp$/, '-800.webp') + ' 800w, ' + u + ' 1600w" sizes="' + (phone ? '(max-width:760px) 72vw, 50vw' : '700px') + '"';
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + u + '"' + set + ' alt="" loading="lazy" width="1600" height="1000">';
   }
   function shotImgs(n, phone) {

@@ -538,3 +538,6 @@ html.xp-m .sk-bar{clip-path:none;transition:none}
   html.mc-on .mc .sk-steps>li:has(.hl-ic) p{grid-column:2;grid-row:3}
   html.mc-on .mc .sk-steps .st-ic:has(> .hl-ic){grid-column:1}
 }
+
+/* 12/22: smallest phones — the live block height no longer pushes the page 8px wide */
+@media (max-width:350px){ .fg{padding-left:10px;padding-right:6px} .fg dd{font-size:22px} }

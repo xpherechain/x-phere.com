@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Staking FAQ | XPHERE Docs</title>
 <meta name="description" content="Frequently asked questions about XP staking in the Union Vault: where the yield comes from, how the daily amount is calculated and what is burned.">
-<!-- Google Tag Manager + GA4 (same IDs as the previous x-phere.com) -->
+<!-- Google Tag Manager; GA4 G-L0CV67NCQN is loaded by this container -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTJFG43B');</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0CV67NCQN"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0CV67NCQN');</script>
 <!-- @head -->
 <!-- link previews (Slack, Telegram, KakaoTalk, X). Title/description fall back to the page's own <title> and meta description.
      Absolute URLs use https://x-phere.com: build.py ORIGIN (preview) — pack_domain.py rebuilds with https://x-phere.com for the live repo. -->
@@ -37,10 +35,10 @@ d.setAttribute('data-theme',t);try{if(!matchMedia('(prefers-reduced-motion: redu
 <!-- perf (11/27): the one font file starts with the HTML; early handshakes for the CDN libraries + live RPC (pack_offline strips preconnects) -->
 <script>/* font preload over http(s) only: a crossorigin preload from file:// (offline zip) is blocked by CORS and logs an error */
 if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="../assets/fonts/Outfit-Variable.woff2";document.head.appendChild(l);}</script>
-<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/core.css?v=0c76acd75c">
 <noscript><style>.mark-fb{opacity:1!important}.rv,[data-rv]{opacity:1!important;transform:none!important}</style></noscript>
 <!-- /@head -->
-<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="stylesheet" href="../assets/css/docs.css?v=cf23df1157">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://x-phere.com/docs/staking-faq.html#faq","url":"https://x-phere.com/docs/staking-faq.html","mainEntity":[{"@type":"Question","name":"Where does the yield come from?","acceptedAnswer":{"@type":"Answer","text":"From validator rewards the Foundation's Union validator node actually earned. Nothing is newly minted to pay stakers — this is real yield."}},{"@type":"Question","name":"Is the APR guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. The rate moves with the node's earnings. Every figure shown in the interface or these docs is illustrative, not a promise. See Fees & Risks."}},{"@type":"Question","name":"How is the daily amount calculated?","acceptedAnswer":{"@type":"Answer","text":"At each daily settlement: staker allocation = inflow × 60% × (staked ÷ cap) everything else = burned See How It Works."}},{"@type":"Question","name":"Does my APR fall when more people stake?","acceptedAnswer":{"@type":"Answer","text":"No. Each staker is paid for their own seat against the cap, so your rate is independent of how many others join or leave."}},{"@type":"Question","name":"When do rewards arrive?","acceptedAnswer":{"@type":"Answer","text":"They stream over 24 hours, accruing every second, rather than landing as a daily lump sum. That also means depositing right before a settlement cannot capture a whole day of rewards."}},{"@type":"Question","name":"Does claiming rewards affect my principal?","acceptedAnswer":{"@type":"Answer","text":"No. Principal and rewards are on separate ledgers. Claiming does not touch your stake or start a cooldown."}},{"@type":"Question","name":"How much is burned?","acceptedAnswer":{"@type":"Answer","text":"At least 40% of every day's rewards. At a full cap the split is exactly 60% stakers / 40% burn; the emptier the vault, the more is burned. With no stakers, 100% is burned."}},{"@type":"Question","name":"Where do burned tokens go?","acceptedAnswer":{"@type":"Answer","text":"To 0x000000000000000000000000000000000000dEaD — permanently and publicly, see /burn.html."}},{"@type":"Question","name":"What do I deposit?","acceptedAnswer":{"@type":"Answer","text":"Native XP, as-is. No wrapping and no approval step."}},{"@type":"Question","name":"Is my principal used for anything?","acceptedAnswer":{"@type":"Answer","text":"No. The vault is non-custodial — your principal is not re-deployed or re-staked. It remains yours and is withdrawable in full."}},{"@type":"Question","name":"How do I withdraw?","acceptedAnswer":{"@type":"Answer","text":"Request unstake → 7-day cooldown → claim matured, and you receive 100% of your principal. See the User Guide."}},{"@type":"Question","name":"What if rewards stop?","acceptedAnswer":{"@type":"Answer","text":"Your principal is still fully withdrawable. Principal and rewards are tracked separately."}},{"@type":"Question","name":"Why is there a cap?","acceptedAnswer":{"@type":"Answer","text":"The vault is in guarded launch. Capacity is raised in stages, each step going through the 48-hour on-chain timelock; it currently stands at 70,000,000 XP."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"0% — no deposit, claim, or withdrawal fee. You pay network gas only."}},{"@type":"Question","name":"Do referral links cost me anything?","acceptedAnswer":{"@type":"Answer","text":"No. Staking through a partner link (?ref=…) gives exactly the same rewards as staking directly. See For Partners."}},{"@type":"Question","name":"Can the contracts be upgraded?","acceptedAnswer":{"@type":"Answer","text":"No. The logic is not upgradeable and there is no proxy. Only operational parameters can change, and only through the 48-hour timelock."}},{"@type":"Question","name":"What are shares, and why 1 XP = 1,000?","acceptedAnswer":{"@type":"Answer","text":"Shares are an internal accounting unit of the ERC-4626 vault. The ratio is permanently fixed at 1 XP = 1,000 shares to block share-price inflation attacks; redemption follows an ERC-7540-style asynchronous flow (request, then claim after maturity)."}},{"@type":"Question","name":"How do I check the vault is solvent?","acceptedAnswer":{"@type":"Answer","text":"Open /status.html — it shows live, on-chain solvency (holdings ≥ liabilities), governance, and current parameters. Contract addresses are in Contracts & Verification."}},{"@type":"Question","name":"How do I avoid scams?","acceptedAnswer":{"@type":"Answer","text":"Stake only at https://stake.x-phere.com, verify contract addresses against Contracts & Verification, and remember the Foundation never asks for seed phrases or private keys."}}]}</script>
 </head>
 <body class="pg-docs dx-staking-faq">
@@ -174,14 +172,14 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
 
 <!-- @scripts -->
 <!-- icon library is ~950 kB of JS: async, so it never holds up core.js / page scripts (icon boxes are pre-sized in core.css) -->
-<script async src="../assets/vendor/animateicons-lucide.js"></script>
-<script src="../assets/vendor/gsap.min.js"></script>
-<script src="../assets/vendor/ScrollTrigger.min.js"></script>
-<script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/js/block-stream.js"></script>
-<script src="../assets/js/core.js"></script>
-<script defer src="../assets/js/ft-orbit.js"></script>
+<script async src="../assets/vendor/animateicons-lucide.js?v=8cf74eab9f"></script>
+<script src="../assets/vendor/gsap.min.js?v=28033e449a"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js?v=ad33c2df9a"></script>
+<script src="../assets/vendor/lenis.min.js?v=b2958f142f"></script>
+<script src="../assets/js/block-stream.js?v=703d0fe204"></script>
+<script src="../assets/js/core.js?v=77f02de3d3"></script>
+<script defer src="../assets/js/ft-orbit.js?v=25d8a7a36a"></script>
 <!-- /@scripts -->
-<script src="../assets/js/docs.js"></script>
+<script src="../assets/js/docs.js?v=9d0bd8dff7"></script>
 </body>
 </html>

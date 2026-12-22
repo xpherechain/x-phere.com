@@ -1,5 +1,5 @@
 /* XPHERE site — union.js (union.html only). Runs after core.js (window.XP).
-   Every graphic is built from facts already on the page: 31 slots (30 filled / 1 open — Foundation-confirmed 2026-11-27, = live xp_getCouncilSize), 35M XP stake (1M at application),
+   Every graphic is built from facts already on the page: 31 slots (26 member slots — Tamsa API 2026-12-22 — + 4 Foundation interim nodes = live xp_getCouncilSize 30; 1 empty), 35M XP stake (1M at application),
    40/40/20 block rewards, 50/20/20/10 fees, a reward every 60 blocks (live block height), −26.28% emission a year.
    Modules: seat/cell builders · live 60-block cycle · role diagram seat sweep · overview word light · section index ·
    reward flow map · emission chart · registration stepper. */
@@ -19,8 +19,8 @@
     return out;
   }
   var seats = cells($('#rlSeats'), 31);
-  cells($('#bnSeats'), 31, function (i) { return i < 30 ? '' : i === 30 ? 'me' : 'o'; });
-  cells($('#cells'), 31, function (i) { return i < 30 ? '' : 'o'; }).forEach(function (c, i) { if (i >= 30) c.style.setProperty('--k', i - 30); });
+  cells($('#bnSeats'), 31, function (i) { return i < 26 ? '' : i === 26 ? 'me' : 'o'; });
+  cells($('#cells'), 31, function (i) { return i < 26 ? '' : i < 30 ? 'im' : 'o'; }).forEach(function (c, i) { if (i >= 30) c.style.setProperty('--k', i - 30); });   /* 26 member slots · 4 interim nodes (hatched) · 1 empty */
   cells($('#qMeter'), 35);
   /* governance votes: one cell per member, not per slot ("Each member holds one vote" — 12 members holding 26 slots,
      docs/union-members.html + docs/faq.html, 2026-11-27) + the Foundation's tie-break cell */
@@ -121,7 +121,7 @@
   })();
 
   /* ---------- hero seat arc (page-local renderer): 31 seats on three arcs (9/10/12).
-     Members = 26 registered member slots (Tamsa API, 2026-11-27) (solid); seats above 26 that the live council fills are the
+     Members = 26 registered member slots (Tamsa API, 2026-12-22) (solid); seats above 26 that the live council fills are the
      Foundation's interim nodes (hatched ember, as in the "4 interim nodes" tile); the rest are open (outline).
      Each new Main Chain block sweeps a validation round across the lit seats. ---------- */
   (function () {
@@ -426,7 +426,7 @@
 /* ==========================================================================
    UPGRADE 1127 (design pass): scroll scenes on the shared progress hook (XP.progress, core.js module 7).
    Rewards: a pinned scene builds the flow map — block rewards first, then transaction fees, then each destination lights.
-   Expansion: the seat bar fills 1 → 30 with the scroll and the 31st (open) seat lights last.
+   Expansion: the figure counts 1 → 26 member slots with the scroll, the 4 interim seats follow and the 31st (open) seat lights last.
    Without JS / reduced motion: XP.progress reports p = 1 → everything is drawn and finished.
    ========================================================================== */
 (function () {
@@ -494,10 +494,10 @@
     if (num) { num.style.display = 'inline-block'; num.style.textAlign = 'right'; num.style.minWidth = num.getBoundingClientRect().width + 'px'; }
     var last = -1;
     XP.progress(mt, function (p) {
-      var k = Math.max(1, Math.min(30, Math.round((p - .18) * 52)));
+      var k = Math.max(1, Math.min(26, Math.round((p - .18) * 52)));
       if (num && k !== last) { last = k; num.textContent = k; }
       sec.classList.toggle('lit', p > .86);
     }, 'center');
-    window.addEventListener('beforeprint', function () { if (num) num.textContent = '30'; });
+    window.addEventListener('beforeprint', function () { if (num) num.textContent = '26'; });
   })();
 })();
