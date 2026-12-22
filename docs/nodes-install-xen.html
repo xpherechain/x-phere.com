@@ -108,7 +108,7 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
     <div class="dx-doc prose">
 <h2 id="download">Download</h2>
 <p>Get the current release from the <a href="nodes-downloads.html">Download page</a>, or fetch it directly:</p>
-<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">curl <span class="token flag">-LO</span> https://docs.x-phere.com/downloads/xen-v0.9.0-amd64-linux.tar.gz</span><br></div><div class="ln"><span class="token plain">curl <span class="token flag">-LO</span> https://docs.x-phere.com/downloads/xen-v0.9.0-amd64-linux.tar.gz.sha256</span><br></div><div class="ln"><span class="token plain">sha256sum <span class="token flag">-c</span> xen-v0.9.0-amd64-linux.tar.gz.sha256</span><br></div></code></pre></div>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="lab"></span><button class="cp" type="button" data-cp="" aria-label="Copy"><animate-icons class="cp-i" name="copy" size="13"></animate-icons></button></div><pre tabindex="0"><code><div class="ln"><span class="token plain">curl <span class="token flag">-LO</span> https://docs.x-phere.com/downloads/xen-v0.9.0-amd64-linux.tar.gz</span><br></div><div class="ln"><span class="token plain">echo "5f9e97a117e9d05b4e1d158b80e838779fb740ed580340a169b410ec72232611  xen-v0.9.0-amd64-linux.tar.gz" | sha256sum <span class="token flag">-c</span></span><br></div></code></pre></div>
 <p>Verify the checksum before extracting — the expected output is
 <code>xen-v0.9.0-amd64-linux.tar.gz: OK</code>.</p>
 <p>Only the <strong>Linux x86-64 (amd64)</strong> build is distributed.</p>
@@ -225,7 +225,7 @@ its number will be lower and should be climbing.</p>
 <script src="../assets/vendor/ScrollTrigger.min.js?v=ad33c2df9a"></script>
 <script src="../assets/vendor/lenis.min.js?v=b2958f142f"></script>
 <script src="../assets/js/block-stream.js?v=703d0fe204"></script>
-<script src="../assets/js/core.js?v=77f02de3d3"></script>
+<script src="../assets/js/core.js?v=6ddfa0bea2"></script>
 <script defer src="../assets/js/ft-orbit.js?v=25d8a7a36a"></script>
 <!-- /@scripts -->
 <script src="../assets/js/docs.js?v=9d0bd8dff7"></script>
