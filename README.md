@@ -165,6 +165,6 @@ Preview locally with any static server, e.g. `python3 -m http.server 8080` — r
 
 ## Community
 
-[X](https://x.com/Xphere_official) · [Telegram](https://t.me/Xphere_official) · [Discord](https://discord.gg/xphere) · [GitHub](https://github.com/xpherechain) · contact@x-phere.com
+[X](https://x.com/Xphere_official) · [Telegram](https://t.me/Xphere_official) · [Discord](https://discord.gg/NYMUApRKYp) · [GitHub](https://github.com/xpherechain) · contact@x-phere.com
 
 <sub>Maintained by the XPHERE Foundation.</sub>
