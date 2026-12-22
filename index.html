@@ -45,7 +45,7 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
 <!-- /@head -->
 <script>/* hero layout: default = L02 split headline (11/26 Mello); ?hero=L01…L10 other variants, ?hero=L00 the earlier left-copy layout (query only, not stored) */
 (function(){var h=null;try{h=new URLSearchParams(location.search).get('hero');}catch(e){}if(h==='L00')return;if(!/^L(0[1-9]|10)$/.test(h||''))h='L02';document.documentElement.setAttribute('data-hero',h);})();</script>
-<link rel="stylesheet" href="assets/css/home.css?v=568c1219af">
+<link rel="stylesheet" href="assets/css/home.css?v=ceffa27343">
 <link rel="stylesheet" href="assets/css/icons.css?v=a6517248f1">
 <meta name="naver-site-verification" content="fcc681ac265be3c17a1b21737c83250b772ae34c">
 <meta name="twitter:site" content="@Xphere_official">
@@ -362,17 +362,16 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
   </div>
 </section>
 
-<!-- ================= 1.0 -> 2.0: before / after, each row shown ================= -->
+<!-- ================= XPHERE 2.0: live block cadence, then what is new (no 1.0 comparison, 12/22) ================= -->
 <section id="evolution" class="sec evo">
   <div class="wrap">
     <div class="hd evo-head">
       <div class="hd-t"><span class="eyebrow">XPHERE 2.0</span> <h2 class="h2" data-gen>The next evolution begins</h2></div>
-      <p class="lede">XPHERE 2.0 was rebuilt around what 1.0 got wrong:<br class="br-d"> closed contracts, dropped transactions and irregular blocks.</p>
+      <p class="lede">XPHERE 2.0 builds on 1.0 with a new foundation:<br class="br-d"> EVM compatibility, one-second finality and regular&nbsp;blocks.</p>
     </div>
     <div class="cad" id="cad" aria-hidden="true" data-rv-fx="clip">
       <div class="cad-lanes">
-        <div class="cad-k cad-k1"><b>XPHERE 1.0</b><em>Schematic</em></div>
-        <div class="cad-k cad-k2"><b>XPHERE 2.0</b><em><i class="cad-dot"></i><span class="cad-avg">Live</span></em></div>
+        <div class="cad-k cad-k2"><b>XPHERE 2.0</b><em><i class="cad-dot"></i><span class="cad-avg">avg —</span></em></div>
         <canvas id="cadCv"></canvas>
       </div>
       <div class="cad-side">
@@ -380,19 +379,17 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
         <div class="cad-hist" id="cadHist"></div>
       </div>
     </div>
-    <div class="evo2" id="evo2" role="table" aria-label="XPHERE 1.0 and 2.0">
-      <div class="er eh" role="row"><span role="columnheader"></span><span class="c1" role="columnheader">XPHERE 1.0</span><span class="c2" role="columnheader">XPHERE 2.0</span></div>
+    <h3 class="evo-t" id="evoT">What's new in 2.0</h3>
+    <div class="evo2" id="evo2" role="table" aria-labelledby="evoT">
       <div class="er" role="row" data-v="arch"><span class="k" role="rowheader">Architecture</span>
-        <span class="c1" role="cell"><span class="ev" aria-hidden="true"><svg viewBox="39 0 81 64" preserveAspectRatio="xMinYMid meet"><rect x="40" y="10" width="44" height="44" rx="4"/><rect x="53" y="31" width="18" height="13" rx="2"/><path d="M56.5 31v-4.5a5.5 5.5 0 0 1 11 0V31"/></svg></span>Proprietary smart contract&nbsp;structure</span>
         <span class="c2" role="cell"><span class="ev" aria-hidden="true"><svg viewBox="31 0 89 64" preserveAspectRatio="xMinYMid meet"><g class="ev-lo"><path d="M60 34 88 46 60 58 32 46z"/></g><path class="ev-cn" d="M44 40v6M76 40v6M60 34v12"/><g class="ev-up"><path class="a" d="M60 6 88 18 60 30 32 18z"/><path class="a" d="M32 18v4l28 12 28-12v-4"/></g></svg></span><span>Dual chain: PBFT Main Chain with an xpHash <span class="nw">proof-of-work</span>&nbsp;Proof&nbsp;Chain</span></span></div>
       <div class="er" role="row" data-v="compat"><span class="k" role="rowheader">Compatibility</span>
-        <span class="c1" role="cell"><span class="ev" aria-hidden="true"><svg viewBox="21 0 99 64" preserveAspectRatio="xMinYMid meet"><rect x="22" y="22" width="24" height="20" rx="3"/><path d="M46 28h8M46 36h8"/><rect x="74" y="22" width="24" height="20" rx="3"/><path d="M66 28h8M66 36h8"/><path class="a ev-x" d="m55 24 10 16M65 24 55 40"/></svg></span>Hard for EVM developers and users to&nbsp;adopt</span>
         <span class="c2" role="cell"><span class="ev ev-tools" aria-hidden="true"><img class="tl tl-sol th-d" src="assets/media/tool-solidity-ondark.svg" alt="" loading="lazy"><img class="tl tl-sol th-l" src="assets/media/tool-solidity.svg" alt="" loading="lazy"><img class="tl" src="assets/media/tool-hardhat.svg" alt="" loading="lazy"><img class="tl tl-fdy" src="assets/media/tool-foundry.png" alt="" loading="lazy"><img class="tl" src="assets/media/tool-metamask.svg" alt="" loading="lazy"></span>Cancun-level EVM. Solidity, Hardhat, Foundry and MetaMask work as&nbsp;they&nbsp;are</span></div>
+      <div class="er" role="row" data-v="tx"><span class="k" role="rowheader">Transactions</span>
+        <span class="c2" role="cell"><span class="ev ev-txb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b><u></u><u></u><u></u><u></u><u></u></b></span>Deterministic PBFT finality in about one&nbsp;second</span></div>
       <div class="er" role="row" data-v="blocks"><span class="k" role="rowheader">Block generation</span>
-        <span class="c1" role="cell"><span class="ev ev-cad ev-cad1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Irregular block times</span>
         <span class="c2" role="cell"><span class="ev ev-cad ev-cad2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>A new block about every&nbsp;second</span></div>
       <div class="er" role="row" data-v="supply"><span class="k" role="rowheader">Supply</span>
-        <span class="c1" role="cell"><span class="ev ev-sup" aria-hidden="true"><i class="sp-t"><i class="sp-a" style="--w:27.27%"></i></i></span>1.5B XP</span>
         <span class="c2" role="cell"><span class="ev ev-sup" aria-hidden="true"><i class="sp-t"><i class="sp-a" style="--w:27.27%"></i><i class="sp-b" style="--w:72.73%"></i></i></span>5.5B hard cap, with 1.5B carried over to 1.0 holders</span></div>
     </div>
   </div>
@@ -658,7 +655,7 @@ if(location.protocol!=="file:"){var l=document.createElement("link");l.rel="prel
 <script src="assets/js/home-orbit.js?v=517972825d"></script>
 <script src="assets/js/home-mark.js?v=88b9f9bde4"></script>
 <script src="assets/js/home-hero.js?v=10c2877210"></script>
-<script src="assets/js/home.js?v=4a335ab4c9"></script>
+<script src="assets/js/home.js?v=14b343c65a"></script>
 <script src="assets/js/home-gl.js?v=acbc9c661f"></script>
 <!-- 11/30: Hairline line figures (Participate + Finance), engine @lucasmarkes/hairline (MIT) -->
 <script defer src="assets/js/hairline.js?v=a57ea1b9b9"></script>

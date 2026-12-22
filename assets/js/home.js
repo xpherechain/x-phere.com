@@ -270,12 +270,12 @@
   document.addEventListener('xp:dual', function () { var o = openKf(); if (window.XPDual) XPDual.focus(o ? o.getAttribute('data-k') : null); });
   once($$('.kf, .fcol, .pt'), 'iv', .55);
 
-  /* ==================== 1.0 → 2.0 ==================== */
+  /* ==================== XPHERE 2.0 ==================== */
   var evo = $('#evo2');
-  function setRun() { $$('.ev-txa, .ev-txb').forEach(function (e) { e.style.setProperty('--run', Math.max(60, e.clientWidth - (mqPhone.matches ? 30 : 40)) + 'px'); }); }
+  function setRun() { $$('.ev-txb').forEach(function (e) { e.style.setProperty('--run', Math.max(60, e.clientWidth - (mqPhone.matches ? 30 : 40)) + 'px'); }); }
   setRun(); window.addEventListener('resize', setRun);
-  /* rows light up as they scroll in; hovering (or tapping) a row replays its before/after motion */
-  $$('.er:not(.eh)', evo).forEach(function (r) {
+  /* rows light up as they scroll in; hovering (or tapping) a row replays its motion */
+  $$('.er', evo).forEach(function (r) {
     inView(r, function (v) { if (v) r.classList.add('lit'); else if (r.getBoundingClientRect().top > innerHeight) r.classList.remove('lit'); }, { threshold: .5 });
     function replay() { if (reduce || r.__rp) return; r.__rp = 1; r.classList.remove('lit'); void r.offsetWidth; r.classList.add('lit'); setTimeout(function () { r.__rp = 0; }, 1600); }
     r.addEventListener('mouseenter', replay);
@@ -290,12 +290,11 @@
        Hover / drag scrubs: time holds, the nearest real block is inspected (number, UTC time, gap to the previous block,
        transactions) and its gap is bracketed; click opens it on XPScan. Every second has a tick on the ruler, so the
        regular one-second rhythm reads at a glance.
-     XPHERE 1.0 lane: an honest SCHEMATIC of irregular block times (labelled as such) — no 1.0 values are shown or claimed. */
+     (12/22: the 1.0 schematic lane was removed together with the 1.0 comparison.) */
   var cad = $('#cad'), cv = $('#cadCv'), ctip = $('#cadTip'), cavg = $('.cad-avg', cad || document);
   var cadTouch = window.matchMedia('(hover: none)').matches;   /* 11/30: touch devices read "Tap the lane to inspect" (CSS shows the matching span) */
   var WIN = 24, skew = null, tDisp = 0, hold = null, ptr = null, hovB = null, cadVis = false, cadRaf = 0, arrived = 0;
-  var PATTERN = [0, .6, .9, 3.7, 4.4, 4.6, 7.8, 8.4, 11.9, 12.3, 12.5, 12.9, 16.8, 18.1, 18.6, 22.4, 23.5, 24.6, 27.4, 27.8];   /* schematic only, repeats every 30 s */
-  var g2 = cv && cv.getContext('2d'), CWd = 1, CHd = 1, dprC = 1, X0 = 0, X1 = 1, Y1 = 0, Y2 = 0, YR = 0, stackedC = false, CC = {};
+  var g2 = cv && cv.getContext('2d'), CWd = 1, CHd = 1, dprC = 1, X0 = 0, X1 = 1, Y2 = 0, YR = 0, stackedC = false, CC = {};
   function cssv(n) { return getComputedStyle(cad).getPropertyValue(n).trim(); }
   function cadTheme() { if (!cad) return; CC = { tx: cssv('--tx'), tx2: cssv('--tx-2'), tx3: cssv('--tx-3'), line: cssv('--line-2'), line3: cssv('--line-3'), acc: cssv('--accent'), surf: cssv('--surface'), f: cssv('--m') || 'sans-serif' }; }
   function cadSize() {
@@ -304,9 +303,8 @@
     cv.width = Math.round(CWd * dprC); cv.height = Math.round(CHd * dprC);
     stackedC = CWd < 640; WIN = stackedC ? 12 : 24;
     X0 = stackedC ? 12 : 150; X1 = CWd - (stackedC ? 30 : 40);
-    Y1 = stackedC ? 44 : 52; Y2 = stackedC ? 112 : 118; YR = Y2 + (stackedC ? 30 : 34);
-    var k1 = $('.cad-k1', cad), k2 = $('.cad-k2', cad);
-    if (k1) k1.style.top = (stackedC ? Y1 - 34 : Y1 - 9) + 'px';
+    YR = CHd - 26; Y2 = YR - (stackedC ? 30 : 34);
+    var k2 = $('.cad-k2', cad);
     if (k2) k2.style.top = (stackedC ? Y2 - 34 : Y2 - 9) + 'px';
     cadKick();
   }
@@ -319,8 +317,8 @@
     if (hold != null) tDisp += (hold - tDisp) * .25; else tDisp = tDisp ? tDisp + (live - tDisp) * (reduce ? 1 : .12) : live;
     g2.setTransform(dprC, 0, 0, dprC, 0, 0); g2.clearRect(0, 0, CWd, CHd);
     g2.font = '500 11px ' + CC.f; g2.textBaseline = 'middle';
-    /* lanes */
-    [Y1, Y2].forEach(function (y, i) { g2.beginPath(); g2.moveTo(X0, y); g2.lineTo(X1, y); g2.strokeStyle = i ? CC.line3 : CC.line; g2.lineWidth = 1; if (!i) g2.setLineDash([2, 4]); g2.stroke(); g2.setLineDash([]); });
+    /* lane */
+    g2.beginPath(); g2.moveTo(X0, Y2); g2.lineTo(X1, Y2); g2.strokeStyle = CC.line3; g2.lineWidth = 1; g2.stroke();
     /* ruler: a tick per second glides with time; labels sit still at −5/−10/−15/−20 s from now */
     var t0 = Math.floor(tDisp);
     for (var k = 0; k <= WIN; k++) {
@@ -334,20 +332,10 @@
     }
     g2.beginPath(); g2.moveTo(X0, YR); g2.lineTo(X1, YR); g2.strokeStyle = CC.line; g2.stroke();
     /* now line */
-    g2.beginPath(); g2.moveTo(X1, Y1 - 22); g2.lineTo(X1, YR); g2.strokeStyle = CC.line3; g2.setLineDash([1, 3]); g2.stroke(); g2.setLineDash([]);
+    g2.beginPath(); g2.moveTo(X1, Y2 - 26); g2.lineTo(X1, YR); g2.strokeStyle = CC.line3; g2.setLineDash([1, 3]); g2.stroke(); g2.setLineDash([]);
     g2.fillStyle = CC.tx3; g2.textAlign = 'center'; g2.fillText(hold != null ? 'paused' : 'now', X1, YR + 12);
     var pulse = reduce ? 0 : Math.max(0, 1 - (performance.now() - arrived) / 700);
     if (pulse > 0) { g2.beginPath(); g2.arc(X1, Y2, 6 + (1 - pulse) * 14, 0, 6.283); g2.strokeStyle = CC.acc; g2.globalAlpha = pulse * .7; g2.stroke(); g2.globalAlpha = 1; }
-    /* 1.0 — schematic: hollow blocks at irregular gaps, dashed links */
-    var base = Math.floor(tDisp / 30) * 30, xs = [];
-    for (var r = -1; r <= 0; r++) PATTERN.forEach(function (pp) { var t = base + r * 30 + pp; if (t <= tDisp && tDisp - t <= WIN + 1) xs.push(t); });
-    xs.sort(function (a, b) { return a - b; });
-    var px = null;
-    xs.forEach(function (t) {
-      var x = xOf(t), y = Y1 + drop(tDisp - t); if (x < X0) { px = x; return; }
-      if (px != null && px >= X0) { g2.beginPath(); g2.moveTo(px + 5, Y1); g2.lineTo(x - 5, Y1); g2.strokeStyle = CC.line3; g2.setLineDash([2, 3]); g2.stroke(); g2.setLineDash([]); }
-      sq(x, y, 8, null, CC.tx3, 1.2); px = x;
-    });
     /* 2.0 — real blocks */
     var list = blocks.filter(function (b) { return tDisp - b.ts <= WIN + 1 && b.ts <= tDisp + .5; }), prev = null, nearest = null, nd = 1e9;
     list.forEach(function (b, i) {
@@ -362,7 +350,7 @@
     hovB = ptr && nearest && nd < 40 ? nearest : null;
     if (hovB) {
       var hb = hovB, x2 = hb.x;
-      g2.beginPath(); g2.moveTo(x2, Y1 - 18); g2.lineTo(x2, YR); g2.strokeStyle = CC.acc; g2.globalAlpha = .5; g2.stroke(); g2.globalAlpha = 1;
+      g2.beginPath(); g2.moveTo(x2, Y2 - 26); g2.lineTo(x2, YR); g2.strokeStyle = CC.acc; g2.globalAlpha = .5; g2.stroke(); g2.globalAlpha = 1;
       sq(x2, Y2, 20, null, CC.acc, 1.2);
       if (hb.prev) {
         var xa = xOf(hb.prev.ts), yb = Y2 + 17;
