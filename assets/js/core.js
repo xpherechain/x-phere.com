@@ -195,7 +195,7 @@
   }
   function getBlocks(from, to) {
     var calls = []; for (var n = from; n <= to; n++) calls.push(['eth_getBlockByNumber', ['0x' + n.toString(16), false]]);
-    return calls.length ? batch(calls).then(function (r) { return r.filter(function (b) { return b && b.hash; }); }) : Promise.resolve([]);
+    return calls.length ? batch(calls).then(function (r) { return r.filter(function (b) { return b && /^0x[0-9a-f]{64}$/i.test(b.hash); }); }) : Promise.resolve([]);
   }
   XP.rpc = { post: post, batch: batch, getBlocks: getBlocks, hex: hex, endpoint: function () { return RPC[idx % RPC.length]; } };
   XP.group = group;
@@ -267,9 +267,18 @@
       .catch(function () {})
       .then(function () { enqueue(h); });
   }
+  /* block height every poll; council and gas once a minute */
+  var slowAt = 0, lastC = null, lastG = null;
   function refresh() {
-    batch(['eth_blockNumber', 'xp_getCouncilSize', 'eth_gasPrice']).then(function (o) {
-      var h = hex(o[0]), c = typeof o[1] === 'number' ? o[1] : hex(o[1]), g = hex(o[2]), gs = null;
+    var slow = Date.now() - slowAt >= 60000;
+    batch(slow ? ['eth_blockNumber', 'xp_getCouncilSize', 'eth_gasPrice'] : ['eth_blockNumber']).then(function (o) {
+      if (slow) {
+        var nc = typeof o[1] === 'number' ? o[1] : hex(o[1]), ng = hex(o[2]);
+        if (nc > 0 && nc <= 1000) lastC = nc;
+        if (ng !== null) lastG = ng;
+        if (nc !== null && ng !== null) slowAt = Date.now();
+      }
+      var h = hex(o[0]), c = lastC, g = lastG, gs = null;
       if (h !== null) onBlock(h);
       if (c !== null) { set('council', String(c)); if (window.XPStream) XPStream.setCouncil(c); }
       if (g !== null) { var gw = g / 1e9; gs = (gw < 10 ? gw.toFixed(2) : gw.toFixed(1)) + ' gwei'; set('gas', gs); }
