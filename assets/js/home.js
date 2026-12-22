@@ -539,7 +539,7 @@
     /* axis: first, middle, last settlement dates */
     var ix = [0, Math.floor((n - 1) / 2), n - 1];
     bhAxis.innerHTML = ix.map(function (i) { return '<span style="left:' + ((i + .5) / n * 100) + '%">' + dstr(rows[i].ts, true) + '</span>'; }).join('');
-    var sum = $('#bhSum'); if (sum) sum.innerHTML = '<b>' + fmt(tot) + ' XP</b> · ' + n + ' settlements';
+    var sum = $('#bhSum'); if (sum) sum.innerHTML = '<b>' + fmt(Math.floor(tot)) + ' XP</b> · ' + n + ' settlements';
     if (bh.src === 'chain') bhSrc.innerHTML = 'Source: <a href="https://xpscan.io/address/' + DIST + '" target="_blank" rel="noopener">RewardDistributor ' + short(DIST) + '</a> Settled events, read live from Mainnet';
     else bhSrc.innerHTML = 'Source: <a href="https://stake.x-phere.com/burn.html" target="_blank" rel="noopener">stake.x-phere.com</a> settlement feed';
     bhCols = $$('.col .bb', bhSvg); bhCum = $('.cum', bhSvg); bhLen = 0;

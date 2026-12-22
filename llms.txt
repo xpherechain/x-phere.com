@@ -69,7 +69,7 @@ Official website of the XPHERE Foundation: https://x-phere.com/
 
 - X: https://x.com/Xphere_official
 - Telegram: https://t.me/Xphere_official
-- Discord: https://discord.gg/xphere
+- Discord: https://discord.gg/NYMUApRKYp
 - GitHub: https://github.com/xpherechain
 - Explorer: https://xpscan.io
 - Contact: contact@x-phere.com

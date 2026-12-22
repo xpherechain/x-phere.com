@@ -471,3 +471,10 @@ html.xp-m .lw[data-progress]{background-image:linear-gradient(90deg,var(--accent
 .join:has(.join-hl) .join-ic{display:none}
 .join-hl{width:160px;align-self:center;margin:-24px -4px -24px -14px}
 @media (max-width:760px){.join-hl{width:min(100%,180px);margin:-10px auto -12px}}
+
+/* 12/22: phone directory rows show the whole line and every tag (they were cut with "…"), like the home directory */
+@media (max-width:760px){
+  .apr-l{grid-template-columns:minmax(0,1fr);gap:2px}
+  .apr-k{white-space:normal;overflow:visible;text-overflow:clip}
+  .apr-tg .tg{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}
+}

@@ -74,7 +74,11 @@ var HOMEMARK_BASE = (document.currentScript && document.currentScript.src || '')
     for (var i = 2; i + 5 < nums.length; i += 6) fn('C', nums[i], nums[i + 1], nums[i + 2], nums[i + 3], nums[i + 4], nums[i + 5]);
   }
 
-  if (mode === 'm3') engraved(); else gl();
+  if (mode === 'm3') engraved();
+  else {   /* 12/22 perf: the flat official mark is already on screen — build the 3D one only after the page has loaded and is idle */
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 200); }, later = function () { idle(gl, { timeout: 1500 }); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+  }
 
   /* =================================================================== m3 — engraved contour lines (canvas 2D) */
   function engraved() {
