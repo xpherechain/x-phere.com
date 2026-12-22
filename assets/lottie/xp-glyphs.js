@@ -1,8 +1,8 @@
 /* XPHERE site — xp-glyphs.js (11/27 designer picks). Plays the icon slots that are not Lottie, with the Lottie slots' behaviour.
    Slot markup (inside the usual <span class="ico-slot …" aria-hidden="true">):
      A  <span class="lot xg" [data-xn="block"] [data-seq="k"]><animate-icons name="box" size="30" is-animated="false"></animate-icons></span>
-        Lucide Animated = AnimateIcons (@animateicons/vanilla 0.2.0, MIT; Lucide shapes ISC). Uses the page's own CDN bundle; when that
-        is unreachable (offline zip, file:// without network) the vendored copy assets/vendor/animateicons-lucide-0.2.0.js is loaded.
+        Lucide Animated = AnimateIcons (@animateicons/vanilla 0.2.0, MIT; Lucide shapes ISC). Uses the page's
+        own assets/vendor/animateicons-lucide.js.
      st <span class="lot xg xg-st"><svg viewBox="0 0 24 24">…</svg></span>  a static Lucide / Hugeicons-free glyph, line-draw motion (WAAPI).
    Behaviour: rest pose; plays once when scrolled into view (staggered like the Lottie loaders, data-seq honoured); replays on host
    hover/focus; live beats by name (wraps XP.lot.play / XPLot.play, so data-xn="block|time|validators" follow the chain like before);
@@ -13,25 +13,17 @@
   if (window.XPG) return;
   var XPG = window.XPG = { play: playName, all: [] };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var base = window.__xpgBase || 'assets/lottie/';
   var HOSTS = '.kf, .pt, .fcol, .hs, .tk-s, .u-it, .uh, .fx-it, .q-big, .mt-top, .g-tr, .ga-st, .bn-it, .lh, .fg, .wl > li, .sc-never > li, .sc-imp, .sc-au-top, .es, .join';
   var reg = {};
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-  /* ---------- AnimateIcons availability (+ offline fallback) ---------- */
+  /* ---------- AnimateIcons availability ---------- */
   var CE = window.customElements, waiting = [];
   function aiReady() { return !!(CE && CE.get('animate-icons')); }
   function whenAI(fn) { if (aiReady()) fn(); else waiting.push(fn); }
   if (CE) CE.whenDefined('animate-icons').then(function () {
     setTimeout(function () { var w = waiting; waiting = []; w.forEach(function (f) { try { f(); } catch (e) {} }); }, 30);
   });
-  function fallback() {
-    if (aiReady() || !document.querySelector('.lot.xg animate-icons') || document.querySelector('script[data-xpg-ai]')) return;
-    var s = document.createElement('script'); s.src = base + '../vendor/animateicons-lucide-0.2.0.js'; s.setAttribute('data-xpg-ai', '');
-    (document.head || document.documentElement).appendChild(s);
-  }
-  if (document.readyState === 'complete') setTimeout(fallback, 1200);
-  else window.addEventListener('load', function () { setTimeout(fallback, 1200); });
 
   /* ---------- players ---------- */
   function aiPlayer(el) {
